@@ -1,0 +1,5275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+
+<title>FOR THE SAKE OF PURITY</title>
+
+<link rel="preload" as="image" href="sake1.jpg">
+<link rel="preload" as="image" href="chapter4.jpg">
+<link rel="preload" as="image" href="sake2.jpg">
+
+<link rel="preload" as="image" href="sk11.jpg">
+<link rel="preload" as="image" href="sk22.jpg">
+<link rel="preload" as="image" href="sk33.jpg">
+<link rel="preload" as="image" href="sk44.jpg">
+
+<link rel="preload" as="image" href="skaa.jpg">
+<link rel="preload" as="image" href="skbb.jpg">
+<link rel="preload" as="image" href="skcc.jpg">
+<link rel="preload" as="image" href="skdd.jpg">
+
+<link rel="preload" as="image" href="s1.jpg">
+<link rel="preload" as="image" href="s2.jpg">
+<link rel="preload" as="image" href="s3.jpg">
+<link rel="preload" as="image" href="s4.jpg">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    --pink: #e44692;
+    --bubble-pink: #c82d76;
+    --message-pink: #cb3b81;
+    --blue-outline: rgba(117,162,255,.85);
+
+    --tab-width: min(65vw,960px);
+    --expanded-width: min(72vw,1040px);
+    --tab-height: 52%;
+
+    --bubble-width: 72px;
+    --bubble-height: 38px;
+
+    --ios-font: "Helvetica Neue",Helvetica,Arial,sans-serif;
+
+    --visual-padding: 20px;
+    --visual-gap: 8px;
+    --visual-radius: 16px;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: #000;
+}
+
+body {
+    font-family: var(--ios-font);
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+}
+
+button, a {
+    font-family: inherit;
+}
+
+button {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+
+button:focus {
+    outline: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 1px solid var(--blue-outline);
+    outline-offset: 3px;
+}
+
+.screen {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: #000;
+}
+
+/* ORIGINAL BACK BUTTON */
+
+.back-link {
+    position: absolute;
+    top: 20px;
+    left: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--pink);
+    text-decoration: none;
+    font-size: 13px;
+    z-index: 350;
+}
+
+.back-link svg {
+    width: 13px;
+    height: 18px;
+}
+
+/* ORIGINAL TAB STACK */
+
+.stack {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: var(--tab-width);
+    transform: translateX(-50%);
+}
+
+.photo-tab {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: var(--tab-height);
+
+    cursor: grab;
+    touch-action: none;
+
+    user-select: none;
+    -webkit-user-select: none;
+
+    transform: translate3d(0,0,0);
+    transform-origin: center top;
+
+    transition:
+        transform .55s cubic-bezier(.22,1,.36,1),
+        opacity .35s ease;
+
+    filter: drop-shadow(
+        0 -2px 2px rgba(0,0,0,.3)
+    );
+}
+
+.photo-tab[data-index="0"] {
+    top: 0;
+    z-index: 1;
+}
+
+.photo-tab[data-index="1"] {
+    top: 33.333333%;
+    z-index: 2;
+}
+
+.photo-tab[data-index="2"] {
+    top: 66.666666%;
+    bottom: 0;
+    height: auto;
+    z-index: 3;
+}
+
+.tab-surface {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #bdbdbd;
+
+    clip-path: polygon(
+        0% 0%,
+        100% 0%,
+        94.2% 100%,
+        5.8% 100%
+    );
+
+    isolation: isolate;
+    pointer-events: none;
+}
+
+.photo-tab[data-index="2"] .tab-surface {
+    clip-path: polygon(
+        0% 0%,
+        100% 0%,
+        96.28% 100%,
+        3.72% 100%
+    );
+}
+
+.tab-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: 50% 50%;
+
+    filter: contrast(1.08) saturate(1.04);
+
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.photo-tab[data-index="0"] .tab-image,
+.photo-tab[data-index="1"] .tab-image {
+    object-position: 50% 50%;
+    transform: scale(1);
+}
+
+/* ORIGINAL SAKE2 PRE-CROPPED TAB */
+
+.photo-tab[data-index="2"] .tab-image {
+    object-fit: cover;
+    object-position: 50% 50%;
+    transform: none;
+}
+
+.photo-tab[data-index="2"]:not(.crop-ready) .tab-image {
+    opacity: 0;
+}
+
+.photo-tab[data-index="2"]:not(.crop-ready) .tab-surface {
+    background: #000;
+}
+
+.photo-tab[data-index="2"].crop-ready .tab-image {
+    opacity: 1;
+}
+
+/* ORIGINAL VINTAGE GLASS */
+
+.tab-glass {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,.16) 0%,
+        rgba(255,255,255,.04) 8%,
+        transparent 18%,
+        transparent 80%,
+        rgba(0,0,0,.10) 100%
+    );
+
+    pointer-events: none;
+    z-index: 2;
+}
+
+.tab-edge {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,.08),
+        transparent 9%,
+        transparent 91%,
+        rgba(0,0,0,.08)
+    );
+
+    pointer-events: none;
+    z-index: 3;
+}
+
+.tab-lines {
+    position: absolute;
+    inset: 0;
+
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0,0,0,.02) 0px,
+        rgba(0,0,0,.02) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+
+    pointer-events: none;
+    z-index: 4;
+}
+
+.tab-surface::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 1px;
+
+    background: rgba(255,255,255,.48);
+
+    z-index: 5;
+}
+
+/* ORIGINAL SMALL X */
+
+.tab-x {
+    position: absolute;
+    top: 1px;
+    left: 10px;
+
+    width: 24px;
+    height: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: rgba(28,28,28,.72);
+
+    z-index: 10;
+    pointer-events: none;
+}
+
+.tab-x svg {
+    width: 12px;
+    height: 12px;
+}
+
+/* ORIGINAL DRAGGING */
+
+.photo-tab.dragging {
+    cursor: grabbing;
+    transition: none;
+    z-index: 200 !important;
+
+    filter: drop-shadow(
+        0 18px 28px rgba(0,0,0,.6)
+    );
+}
+
+.photo-tab.returning {
+    z-index: 150 !important;
+}
+
+.photo-tab.absorbing {
+    opacity: 0;
+    pointer-events: none;
+
+    z-index: 230 !important;
+
+    transition:
+        transform .45s cubic-bezier(.4,0,.2,1),
+        opacity .4s ease;
+}
+
+/* ORIGINAL TYPING BUBBLES */
+
+.typing-target {
+    position: absolute;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 106px;
+    height: 78px;
+
+    transform: translateY(-50%);
+
+    z-index: 80;
+    opacity: 0;
+
+    animation: bubbleArrival .6s ease forwards;
+}
+
+.typing-target[data-index="0"] {
+    top: 16.666666%;
+    right: calc(100% + 10px);
+    animation-delay: .45s;
+}
+
+.typing-target[data-index="1"] {
+    top: 50%;
+    left: calc(100% + 10px);
+    animation-delay: .85s;
+}
+
+.typing-target[data-index="2"] {
+    top: 83.333333%;
+    right: calc(100% + 10px);
+    animation-delay: 1.25s;
+}
+
+@keyframes bubbleArrival {
+    from {
+        opacity: 0;
+        transform: translateY(-50%) scale(.82);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(-50%) scale(1);
+    }
+}
+
+.typing-bubble {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    width: var(--bubble-width);
+    height: var(--bubble-height);
+
+    border-radius: 30px;
+    background: var(--bubble-pink);
+
+    opacity: 1;
+
+    transition:
+        opacity .4s ease,
+        transform .35s cubic-bezier(.22,1,.36,1),
+        box-shadow .25s ease;
+}
+
+.typing-bubble::before,
+.typing-bubble::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: var(--bubble-pink);
+}
+
+.typing-bubble::before {
+    width: 12px;
+    height: 12px;
+    bottom: -4px;
+}
+
+.typing-bubble::after {
+    width: 6px;
+    height: 6px;
+    bottom: -10px;
+}
+
+.typing-target.left .typing-bubble::before {
+    right: 1px;
+}
+
+.typing-target.left .typing-bubble::after {
+    right: -5px;
+}
+
+.typing-target.right .typing-bubble::before {
+    left: 1px;
+}
+
+.typing-target.right .typing-bubble::after {
+    left: -5px;
+}
+
+.typing-dot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: rgba(255,235,246,.65);
+
+    animation: typingPulse 1.3s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: .17s;
+}
+
+.typing-dot:nth-child(3) {
+    animation-delay: .34s;
+}
+
+@keyframes typingPulse {
+    0%,60%,100% {
+        background: rgba(255,235,246,.35);
+        transform: scale(.9);
+    }
+
+    30% {
+        background: rgba(255,245,250,.98);
+        transform: scale(1.08);
+    }
+}
+
+.typing-target.receiving {
+    z-index: 240;
+}
+
+.typing-target.receiving .typing-bubble {
+    transform: scale(1.12);
+    box-shadow: 0 0 18px rgba(200,45,118,.25);
+}
+
+.typing-target.hovered .typing-bubble {
+    transform: scale(1.45);
+    box-shadow: 0 0 30px rgba(200,45,118,.5);
+}
+
+.typing-target.accepted .typing-bubble {
+    transform: scale(1.6);
+}
+
+.typing-target.message-open {
+    pointer-events: none;
+}
+
+.typing-target.message-open .typing-bubble {
+    opacity: 0;
+    transform: scale(.75);
+    box-shadow: none;
+}
+
+/* =========================================
+   ORIGINAL PAGE5 UNSENT ATTACHMENT ICON
+   ========================================= */
+
+.unsent-attachment {
+    position: absolute;
+
+    right: clamp(14px,3.5vw,54px);
+    bottom: 28px;
+
+    width: 106px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+
+    z-index: 90;
+
+    transition:
+        opacity .65s ease,
+        transform .75s cubic-bezier(.22,1,.36,1),
+        visibility 0s;
+}
+
+.unsent-attachment.suspended {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(7px);
+
+    transition:
+        opacity .3s ease,
+        transform .35s ease,
+        visibility 0s linear .3s;
+}
+
+.attachment-thumbnail {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 4 / 3;
+
+    overflow: hidden;
+    background: #111;
+
+    border: 1px solid rgba(117,162,255,.75);
+
+    transform: perspective(500px) rotateX(-9deg);
+
+    box-shadow:
+        0 0 0 1px rgba(117,162,255,.18),
+        0 7px 14px rgba(0,0,0,.45);
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+}
+
+.attachment-thumbnail img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    filter: contrast(1.08) saturate(1.04);
+
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.attachment-thumbnail::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        180deg,
+        rgba(255,255,255,.15),
+        transparent 25%,
+        transparent 85%,
+        rgba(0,0,0,.10)
+    );
+
+    pointer-events: none;
+}
+
+.attachment-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+
+    color: var(--pink);
+    font-family: var(--ios-font);
+    font-size: 11px;
+    font-weight: 400;
+
+    letter-spacing: .015em;
+    text-transform: lowercase;
+    white-space: nowrap;
+
+    transition: color .3s ease;
+}
+
+.attachment-label svg {
+    flex-shrink: 0;
+    width: 11px;
+    height: 13px;
+}
+
+.unsent-attachment:hover .attachment-thumbnail {
+    transform:
+        perspective(500px)
+        rotateX(-9deg)
+        translateY(-4px);
+
+    box-shadow:
+        0 0 0 1px rgba(117,162,255,.4),
+        0 0 16px rgba(117,162,255,.18);
+}
+
+.unsent-attachment:hover .attachment-label {
+    color: #ff85ba;
+}
+
+/* ORIGINAL EXPANDED PHOTOGRAPHS */
+
+.expanded-photo {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+
+    background: transparent;
+
+    transform: none;
+    transform-origin: center center;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    z-index: 300;
+
+    border: 2px solid var(--blue-outline);
+
+    box-shadow:
+        0 0 0 1px rgba(117,162,255,.25),
+        0 18px 30px rgba(0,0,0,.65);
+
+    transition:
+        top .6s cubic-bezier(.22,1,.36,1),
+        left .6s cubic-bezier(.22,1,.36,1),
+        width .6s cubic-bezier(.22,1,.36,1),
+        height .6s cubic-bezier(.22,1,.36,1),
+        opacity .3s ease,
+        visibility 0s linear .6s;
+
+    overflow: hidden;
+}
+
+.expanded-photo.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+}
+
+.expanded-photo > img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    background: #111;
+
+    filter: contrast(1.08) saturate(1.04);
+
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+
+    transform: none;
+}
+
+.expanded-photo[data-index="0"] > img {
+    object-fit: contain;
+    object-position: center;
+    transform: none;
+}
+
+/* ORIGINAL CHAPTER4 CROP */
+
+.expanded-photo[data-index="1"] > img {
+    object-fit: cover;
+    object-position: 50% 42%;
+
+    transform:
+        translateX(-1%)
+        scale(1.03);
+
+    transform-origin: 50% 42%;
+}
+
+/* ORIGINAL SAKE2 PRE-CROP */
+
+.expanded-photo[data-index="2"] > img {
+    object-fit: contain;
+    object-position: center;
+    transform: none;
+}
+
+.expanded-photo[data-index="2"].crop-fallback > img {
+    object-fit: cover;
+    object-position: 0% 50%;
+    transform: scale(1.045);
+    transform-origin: left center;
+}
+
+.expanded-photo.fixed-crop {
+    transition:
+        transform .6s cubic-bezier(.22,1,.36,1),
+        opacity .3s ease,
+        visibility 0s linear .6s;
+}
+
+.expanded-photo.fixed-crop.show {
+    transition-delay: 0s;
+}
+
+.expanded-photo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        180deg,
+        rgba(255,255,255,.12),
+        transparent 14%,
+        transparent 85%,
+        rgba(0,0,0,.08)
+    );
+
+    pointer-events: none;
+    z-index: 2;
+}
+
+.expanded-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0,0,0,.02) 0px,
+        rgba(0,0,0,.02) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+
+    pointer-events: none;
+    z-index: 3;
+}
+
+.expanded-photo-close {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    cursor: zoom-out;
+    z-index: 5;
+}
+
+.expanded-photo .tab-x {
+    color: #333;
+    z-index: 10;
+}
+
+/* ORIGINAL REVEAL MESSAGE TEXT */
+
+.reveal-ui {
+    position: absolute;
+
+    left: 50%;
+    bottom: 12px;
+
+    transform: translateX(-50%);
+
+    z-index: 22;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity .35s ease,
+        visibility .35s ease;
+}
+
+.reveal-ui.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.reveal-button {
+    display: block;
+    padding: 5px 8px;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    color: var(--pink);
+
+    font-family: var(--ios-font);
+    font-size: 13px;
+    font-weight: 400;
+
+    letter-spacing: .015em;
+
+    text-transform: lowercase;
+    text-align: center;
+
+    text-shadow:
+        0 1px 3px rgba(0,0,0,.7);
+
+    white-space: nowrap;
+
+    transition: color .2s ease;
+}
+
+.reveal-button:hover {
+    color: #ff85ba;
+}
+
+/* =========================================
+   ORIGINAL PAGE5 CINEMATIC PANORAMA
+
+   NO FULLSCREEN OVERLAY
+   ORIGINAL FLOATING WINDOW
+   ========================================= */
+
+.panorama-window {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    background: transparent;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    z-index: 310;
+
+    transform: perspective(1600px) rotateX(-3deg);
+    transform-origin: center center;
+
+    transition:
+        top .65s cubic-bezier(.22,1,.36,1),
+        left .65s cubic-bezier(.22,1,.36,1),
+        width .65s cubic-bezier(.22,1,.36,1),
+        height .65s cubic-bezier(.22,1,.36,1),
+        opacity .35s ease,
+        visibility 0s linear .65s;
+}
+
+.panorama-window.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+}
+
+/* ORIGINAL PAGE5 650MS DISSOLVE */
+
+.film-frame {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    opacity: 0;
+    background: transparent;
+
+    transform: translate3d(0,0,0);
+
+    pointer-events: none;
+
+    transition:
+        opacity .65s cubic-bezier(.4,0,.2,1),
+        top 1s cubic-bezier(.22,1,.36,1),
+        left 1s cubic-bezier(.22,1,.36,1),
+        width 1s cubic-bezier(.22,1,.36,1),
+        height 1s cubic-bezier(.22,1,.36,1);
+
+    will-change: opacity, left, width, height;
+}
+
+.film-frame img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    filter: contrast(1.08) saturate(1.04);
+
+    user-select: none;
+    -webkit-user-drag: none;
+
+    pointer-events: none;
+
+    transform: scale(1);
+
+    transition:
+        transform 1.4s cubic-bezier(.22,1,.36,1);
+
+    will-change: transform;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.film-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0,0,0,.02) 0px,
+        rgba(0,0,0,.02) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+
+    pointer-events: none;
+}
+
+/* ORIGINAL BLUE OUTLINE */
+
+.panorama-window:not(.assembled)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    border: 2px solid var(--blue-outline);
+
+    box-shadow:
+        0 0 0 1px rgba(117,162,255,.25),
+        0 18px 30px rgba(0,0,0,.65);
+
+    z-index: 20;
+    pointer-events: none;
+}
+
+/* ORIGINAL CINEMATIC ZOOM */
+
+.film-frame.active {
+    opacity: 1;
+    z-index: 6;
+}
+
+.film-frame.active img {
+    transform: scale(1.025);
+}
+
+.film-frame.underneath {
+    opacity: 1;
+    z-index: 5;
+}
+
+.film-frame.underneath img {
+    transform: scale(1.025);
+}
+
+.film-frame.incoming {
+    opacity: 0;
+    z-index: 8;
+}
+
+.film-frame.incoming img {
+    transform: scale(1);
+}
+
+.film-frame.dissolving {
+    opacity: 1;
+    z-index: 8;
+}
+
+.film-frame.dissolving img {
+    transform: scale(1.025);
+}
+
+/* ORIGINAL PANORAMA UNFOLDING */
+
+.panorama-window.assembling {
+    transition:
+        top 1s cubic-bezier(.22,1,.36,1),
+        left 1s cubic-bezier(.22,1,.36,1),
+        width 1s cubic-bezier(.22,1,.36,1),
+        height 1s cubic-bezier(.22,1,.36,1),
+        opacity .35s ease;
+}
+
+.panorama-window.assembled {
+    outline: 2px solid var(--blue-outline);
+    outline-offset: -2px;
+
+    box-shadow:
+        0 0 0 1px rgba(117,162,255,.25),
+        0 18px 30px rgba(0,0,0,.65);
+}
+
+/* FOUR EQUAL PANELS INSTEAD OF FIVE */
+
+.panorama-window.assembled .film-frame {
+    opacity: 1;
+
+    top: 0;
+    width: 25%;
+    height: 100%;
+
+    transform: translate3d(0,0,0);
+
+    outline: none;
+    box-shadow: none;
+
+    z-index: 1;
+
+    transition:
+        opacity .7s ease,
+        left 1s cubic-bezier(.22,1,.36,1),
+        width 1s cubic-bezier(.22,1,.36,1),
+        height 1s cubic-bezier(.22,1,.36,1);
+}
+
+.panorama-window.assembled .film-frame img {
+    transform: scale(1);
+}
+
+.panorama-window.assembled .film-frame:nth-child(1) {
+    left: 0%;
+}
+
+.panorama-window.assembled .film-frame:nth-child(2) {
+    left: 25%;
+}
+
+.panorama-window.assembled .film-frame:nth-child(3) {
+    left: 50%;
+}
+
+.panorama-window.assembled .film-frame:nth-child(4) {
+    left: 75%;
+}
+
+/* ORIGINAL X INSIDE PHOTOGRAPH */
+
+.panorama-close {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    cursor: zoom-out;
+    z-index: 30;
+}
+
+.panorama-close .tab-x {
+    color: rgba(35,35,35,.85);
+}
+
+/* ORIGINAL FLOATING DRAFTS BOX */
+
+.floating-draft {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: min(32vw,460px);
+
+    display: flex;
+    flex-direction: column;
+
+    background: transparent;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateX(22px);
+
+    z-index: 400;
+
+    filter: drop-shadow(
+        0 12px 20px rgba(0,0,0,.28)
+    );
+
+    transition:
+        opacity .45s ease,
+        transform .55s cubic-bezier(.22,1,.36,1),
+        top .7s cubic-bezier(.22,1,.36,1),
+        visibility 0s linear .45s;
+}
+
+.floating-draft.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateX(0);
+    transition-delay: 0s;
+}
+
+.drafts-topbar {
+    position: relative;
+    flex-shrink: 0;
+
+    width: 100%;
+    height: 56px;
+
+    border-radius: 12px 12px 0 0;
+
+    background: linear-gradient(
+        180deg,
+        #ed8ab9 0%,
+        #db609c 48%,
+        #c44485 50%,
+        #ac2c6c 100%
+    );
+
+    border: 1px solid #8c2859;
+    border-bottom: 1px solid #a32a65;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.26),
+        inset 0 -1px 0 rgba(0,0,0,.08);
+}
+
+.drafts-title {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%,-50%);
+
+    color: #000;
+
+    font-family: var(--ios-font);
+    font-size: 24px;
+    font-weight: 700;
+
+    letter-spacing: -.035em;
+    line-height: 1;
+
+    white-space: nowrap;
+
+    text-shadow:
+        0 1px 0 rgba(255,255,255,.12);
+}
+
+.drafts-count {
+    position: absolute;
+
+    top: 50%;
+    right: 17px;
+
+    transform: translateY(-50%);
+
+    color: #000;
+
+    font-size: 19px;
+    font-weight: 400;
+    letter-spacing: -.02em;
+}
+
+.drafts-back {
+    position: absolute;
+
+    top: 50%;
+    left: 10px;
+
+    transform: translateY(-50%);
+
+    width: 83px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding-left: 9px;
+
+    color: #000;
+
+    font-family: var(--ios-font);
+    font-size: 17px;
+    font-weight: 700;
+
+    letter-spacing: -.025em;
+
+    isolation: isolate;
+}
+
+.drafts-back svg {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: -1;
+}
+
+.drafts-back:active {
+    filter: brightness(.85);
+}
+
+.drafts-message {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-height: 0;
+
+    background: var(--message-pink);
+
+    border-radius: 0 0 24px 24px;
+}
+
+.draft-bubble {
+    padding: 20px 23px 23px;
+
+    color: #fff7fb;
+
+    font-family: var(--ios-font);
+    font-size: 17px;
+    font-weight: 400;
+
+    line-height: 1.48;
+    letter-spacing: normal;
+
+    text-align: left;
+    white-space: normal;
+
+    overflow-wrap: anywhere;
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0,0,0,.3) transparent;
+
+    overscroll-behavior: contain;
+
+    border-radius: inherit;
+}
+
+.draft-bubble::-webkit-scrollbar {
+    width: 5px;
+}
+
+.draft-bubble::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.draft-bubble::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,.25);
+    border-radius: 10px;
+}
+
+.drafts-message::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 3px;
+    left: -10px;
+
+    width: 28px;
+    height: 27px;
+
+    background: var(--message-pink);
+
+    clip-path: polygon(
+        100% 0,
+        100% 70%,
+        20% 100%,
+        0 94%,
+        48% 58%,
+        55% 0
+    );
+
+    pointer-events: none;
+}
+
+/* =========================================
+   ORIGINAL PHOTOGRAPHIC DRAFTS 01 AND 03
+
+   NATURAL PHOTO PROPORTIONS
+   ROUNDED CORNERS
+   VISIBLE PINK EDGES
+   ========================================= */
+
+.draft-visual {
+    position: relative;
+
+    display: none;
+
+    width: 100%;
+    min-height: 0;
+
+    overflow: hidden;
+
+    background: var(--message-pink);
+
+    border-radius: 0 0 24px 24px;
+
+    transition:
+        height .7s cubic-bezier(.22,1,.36,1);
+}
+
+.floating-draft.visual-mode .draft-bubble {
+    display: none;
+}
+
+.floating-draft.visual-mode .draft-visual {
+    display: block;
+}
+
+.draft-visual-stage {
+    position: relative;
+
+    width: calc(
+        100% - var(--visual-padding) * 2
+    );
+
+    margin: var(--visual-padding) auto;
+
+    height: 0;
+
+    overflow: hidden;
+
+    border-radius: var(--visual-radius);
+    background: transparent;
+
+    isolation: isolate;
+
+    transition:
+        height .7s cubic-bezier(.22,1,.36,1);
+}
+
+.draft-visual-frame {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: auto;
+
+    overflow: hidden;
+
+    border-radius: var(--visual-radius);
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition:
+        opacity .65s cubic-bezier(.4,0,.2,1),
+        top 1s cubic-bezier(.22,1,.36,1),
+        left 1s cubic-bezier(.22,1,.36,1),
+        width 1s cubic-bezier(.22,1,.36,1),
+        height 1s cubic-bezier(.22,1,.36,1);
+
+    -webkit-mask-image:
+        -webkit-radial-gradient(white,black);
+
+    mask-image:
+        radial-gradient(white,black);
+}
+
+.draft-visual-frame img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    border-radius: inherit;
+
+    filter: contrast(1.08) saturate(1.04);
+
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+
+    transform: none;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.draft-visual-frame::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border-radius: inherit;
+
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0,0,0,.02) 0px,
+        rgba(0,0,0,.02) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+
+    pointer-events: none;
+}
+
+.draft-visual-frame.active {
+    opacity: 1;
+    z-index: 6;
+}
+
+.draft-visual-frame.underneath {
+    opacity: 1;
+    z-index: 5;
+}
+
+.draft-visual-frame.incoming {
+    opacity: 0;
+    z-index: 8;
+}
+
+.draft-visual-frame.dissolving {
+    opacity: 1;
+    z-index: 8;
+}
+
+.draft-visual-stage.assembled
+.draft-visual-frame {
+    opacity: 1;
+    z-index: 2;
+
+    transition:
+        opacity .65s ease,
+        top 1s cubic-bezier(.22,1,.36,1),
+        left 1s cubic-bezier(.22,1,.36,1),
+        width 1s cubic-bezier(.22,1,.36,1),
+        height 1s cubic-bezier(.22,1,.36,1);
+}
+
+.draft-visual-frame.assembly-background {
+    opacity: 1;
+    z-index: 1;
+    transition: opacity .45s ease;
+}
+
+.draft-visual-stage.assembled
+.draft-visual-frame.assembly-background {
+    z-index: 1;
+}
+
+.draft-visual-stage.assembled
+.draft-visual-frame.assembly-background.fading {
+    opacity: 0;
+    transition: opacity .45s ease;
+}
+
+/* ORIGINAL TABLET SETTINGS */
+
+@media (min-width:681px) and (max-width:1000px) {
+
+    :root {
+        --bubble-width: 58px;
+        --bubble-height: 33px;
+    }
+
+    .typing-target {
+        width: 70px;
+        height: 65px;
+    }
+
+    .typing-target[data-index="0"],
+    .typing-target[data-index="2"] {
+        right: calc(100% + 2px);
+    }
+
+    .typing-target[data-index="1"] {
+        left: calc(100% + 2px);
+    }
+
+    .floating-draft {
+        width: 37vw;
+    }
+
+    .draft-bubble {
+        font-size: 15px;
+        padding: 18px 19px;
+    }
+
+    .unsent-attachment {
+        width: 78px;
+        right: 10px;
+        bottom: 22px;
+    }
+
+    .attachment-label {
+        font-size: 9px;
+    }
+}
+
+/* ORIGINAL MOBILE SETTINGS */
+
+@media (max-width:680px) {
+
+    :root {
+        --tab-width: 74vw;
+        --expanded-width: 74vw;
+
+        --bubble-width: 42px;
+        --bubble-height: 27px;
+
+        --visual-padding: 15px;
+        --visual-gap: 6px;
+        --visual-radius: 12px;
+    }
+
+    .back-link {
+        top: 12px;
+        left: 10px;
+        font-size: 10px;
+    }
+
+    .back-link svg {
+        width: 9px;
+        height: 13px;
+    }
+
+    .tab-x {
+        left: 6px;
+    }
+
+    .typing-target {
+        width: 44px;
+        height: 55px;
+    }
+
+    .typing-target[data-index="0"],
+    .typing-target[data-index="2"] {
+        right: calc(100% + 1px);
+    }
+
+    .typing-target[data-index="1"] {
+        left: calc(100% + 1px);
+    }
+
+    .typing-bubble {
+        gap: 4px;
+    }
+
+    .typing-dot {
+        width: 5px;
+        height: 5px;
+    }
+
+    .typing-bubble::before {
+        width: 9px;
+        height: 9px;
+        bottom: -3px;
+    }
+
+    .typing-bubble::after {
+        width: 4px;
+        height: 4px;
+        bottom: -7px;
+    }
+
+    .reveal-ui {
+        bottom: 9px;
+    }
+
+    .reveal-button {
+        font-size: 11px;
+    }
+
+    .floating-draft {
+        width: 73vw;
+    }
+
+    .drafts-topbar {
+        height: 48px;
+    }
+
+    .drafts-title {
+        font-size: 21px;
+    }
+
+    .drafts-count {
+        font-size: 16px;
+        right: 12px;
+    }
+
+    .drafts-back {
+        width: 70px;
+        height: 30px;
+        font-size: 14px;
+    }
+
+    .draft-bubble {
+        font-size: 14px;
+        padding: 16px 18px;
+        line-height: 1.45;
+    }
+
+    .unsent-attachment {
+        width: 42px;
+        right: 5px;
+        bottom: 20px;
+        gap: 5px;
+    }
+
+    .attachment-label {
+        font-size: 9px;
+        line-height: 1.2;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .attachment-label svg {
+        display: none;
+    }
+}
+
+@media (max-width:370px) {
+
+    :root {
+        --tab-width: 72vw;
+        --expanded-width: 72vw;
+        --bubble-width: 35px;
+        --bubble-height: 24px;
+    }
+
+    .typing-target {
+        width: 36px;
+    }
+
+    .reveal-button {
+        font-size: 10px;
+    }
+
+    .unsent-attachment {
+        width: 35px;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="screen" id="screen">
+
+    <a class="back-link" href="page2.html">
+
+        <svg viewBox="0 0 16 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <path d="M12 3L3 12l9 9"/>
+
+        </svg>
+
+        Back
+
+    </a>
+
+    <div class="stack" id="stack"></div>
+
+    <!-- ORIGINAL PAGE5 ATTACHMENT ICON -->
+
+    <button class="unsent-attachment"
+            id="unsentAttachment"
+            type="button"
+            aria-label="Open unsent photographic sequence"
+            aria-hidden="false"
+            tabindex="0">
+
+        <span class="attachment-thumbnail"
+              id="attachmentThumbnail">
+
+            <img src="s1.jpg"
+                 id="attachmentImage"
+                 alt="Unsent attachment"
+                 draggable="false">
+
+        </span>
+
+        <span class="attachment-label">
+
+            <svg viewBox="0 0 20 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.6"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <path d="M7 17L15 9
+                         C20 4 13 -2 9 3
+                         L2 11
+                         C-3 17 5 25 11 19
+                         L18 12"/>
+
+            </svg>
+
+            unsent attachment
+
+        </span>
+
+    </button>
+
+    <!-- ORIGINAL EXPANDED PHOTOGRAPH -->
+
+    <div class="expanded-photo"
+         id="expandedPhoto"
+         aria-hidden="true"
+         inert>
+
+        <img id="expandedImage"
+             alt="Expanded photograph"
+             draggable="false">
+
+        <button class="expanded-photo-close"
+                id="expandedPhotoClose"
+                type="button"
+                aria-label="Close photograph">
+
+            <span class="tab-x">
+
+                <svg viewBox="0 0 16 16"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     stroke-linecap="round">
+
+                    <path d="M3 3L13 13M3 13L13 3"/>
+
+                </svg>
+
+            </span>
+
+        </button>
+
+        <div class="reveal-ui" id="revealUI">
+
+            <button class="reveal-button"
+                    id="revealButton"
+                    type="button">
+
+                click to reveal unsent message
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ORIGINAL PAGE5 PANORAMA WINDOW -->
+
+    <div class="panorama-window"
+         id="panoramaWindow"
+         aria-hidden="true"
+         inert>
+
+        <div class="film-frame">
+
+            <img src="s1.jpg"
+                 alt="Photographic sequence 1"
+                 draggable="false"
+                 loading="eager">
+
+        </div>
+
+        <div class="film-frame">
+
+            <img src="s2.jpg"
+                 alt="Photographic sequence 2"
+                 draggable="false"
+                 loading="eager">
+
+        </div>
+
+        <div class="film-frame">
+
+            <img src="s3.jpg"
+                 alt="Photographic sequence 3"
+                 draggable="false"
+                 loading="eager">
+
+        </div>
+
+        <div class="film-frame">
+
+            <img src="s4.jpg"
+                 alt="Photographic sequence 4"
+                 draggable="false"
+                 loading="eager">
+
+        </div>
+
+        <button class="panorama-close"
+                id="panoramaClose"
+                type="button"
+                aria-label="Close unsent attachment">
+
+            <span class="tab-x">
+
+                <svg viewBox="0 0 16 16"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     stroke-linecap="round">
+
+                    <path d="M3 3L13 13M3 13L13 3"/>
+
+                </svg>
+
+            </span>
+
+        </button>
+
+    </div>
+
+    <!-- ORIGINAL FLOATING DRAFTS -->
+
+    <section class="floating-draft"
+             id="floatingDraft"
+             aria-label="Unsent message"
+             aria-hidden="true"
+             inert>
+
+        <header class="drafts-topbar">
+
+            <button class="drafts-back"
+                    id="draftsBack"
+                    type="button">
+
+                <svg viewBox="0 0 190 76"
+                     preserveAspectRatio="none"
+                     aria-hidden="true">
+
+                    <defs>
+
+                        <linearGradient id="backGradient"
+                                        x1="0"
+                                        y1="0"
+                                        x2="0"
+                                        y2="1">
+
+                            <stop offset="0%"
+                                  stop-color="#ed91bd"/>
+
+                            <stop offset="48%"
+                                  stop-color="#d86a9f"/>
+
+                            <stop offset="50%"
+                                  stop-color="#c04983"/>
+
+                            <stop offset="100%"
+                                  stop-color="#a92d68"/>
+
+                        </linearGradient>
+
+                    </defs>
+
+                    <path d="M2 38 L28 3 H175
+                             Q187 3 187 15
+                             V61
+                             Q187 73 175 73
+                             H28 Z"
+
+                          fill="url(#backGradient)"
+                          stroke="#85234f"
+                          stroke-width="3"/>
+
+                </svg>
+
+                Back
+
+            </button>
+
+            <div class="drafts-title">
+                Drafts
+            </div>
+
+            <div class="drafts-count"
+                 id="draftsCount">
+                01
+            </div>
+
+        </header>
+
+        <div class="drafts-message">
+
+            <div class="draft-bubble"
+                 id="draftBubble"
+                 tabindex="0"></div>
+
+            <div class="draft-visual"
+                 id="draftVisual">
+
+                <div class="draft-visual-stage"
+                     id="draftVisualStage">
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+/* ORIGINAL PAGE6 CONTENT */
+
+const photographs = [
+    "sake1.jpg",
+    "chapter4.jpg",
+    "sake2.jpg"
+];
+
+const drafts = [
+
+    {
+        type: "visual",
+        text: "",
+
+        images: [
+            "sk11.jpg",
+            "sk22.jpg",
+            "sk33.jpg",
+            "sk44.jpg"
+        ]
+    },
+
+    {
+        type: "text",
+
+        text: `Repression is a fucking illness, if you really think about it. We’re taught to suppress our desires, as if wanting sex is something to be ashamed of. Sex releases oxytocin and dopamine, chemicals that play a role in pleasure, leading to emotional well-being, and I never understood how much that could mean to me until I experienced it myself. Not to get too caught up in the biological aspects, but it genuinely changed the way I felt about myself. I felt more comfortable in my own skin, more appreciative of my body and what it was capable of. My skin cleared up, I had more energy, and for once, I could actually relax. I felt less anxious, less tense, and less at war with my own body. Maybe it wasn’t sex itself that changed everything, but the freedom of finally allowing myself to want something without feeling guilty about it. Looking back, I think so much of my stress came from years of denying myself pleasure, all for the sake of some bullshit idea of purity.`,
+
+        images: []
+    },
+
+    {
+        type: "visual",
+        text: "",
+
+        images: [
+            "skaa.jpg",
+            "skbb.jpg",
+            "skcc.jpg",
+            "skdd.jpg"
+        ]
+    }
+
+];
+
+/* ELEMENTS */
+
+const screen = document.getElementById("screen");
+const stack = document.getElementById("stack");
+
+const expandedPhoto =
+    document.getElementById("expandedPhoto");
+
+const expandedImage =
+    document.getElementById("expandedImage");
+
+const expandedPhotoClose =
+    document.getElementById("expandedPhotoClose");
+
+const revealUI =
+    document.getElementById("revealUI");
+
+const revealButton =
+    document.getElementById("revealButton");
+
+const floatingDraft =
+    document.getElementById("floatingDraft");
+
+const draftsBack =
+    document.getElementById("draftsBack");
+
+const draftsCount =
+    document.getElementById("draftsCount");
+
+const draftBubble =
+    document.getElementById("draftBubble");
+
+const draftVisual =
+    document.getElementById("draftVisual");
+
+const draftVisualStage =
+    document.getElementById("draftVisualStage");
+
+const unsentAttachment =
+    document.getElementById("unsentAttachment");
+
+const attachmentThumbnail =
+    document.getElementById("attachmentThumbnail");
+
+const attachmentImage =
+    document.getElementById("attachmentImage");
+
+const panoramaWindow =
+    document.getElementById("panoramaWindow");
+
+const panoramaClose =
+    document.getElementById("panoramaClose");
+
+const filmFrames =
+    Array.from(
+        document.querySelectorAll(".film-frame")
+    );
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+/* ORIGINAL EXPANDED WIDTH */
+
+const expandedWidthMeasure =
+    document.createElement("div");
+
+expandedWidthMeasure.style.cssText = `
+    position:absolute;
+    width:var(--expanded-width);
+    height:0;
+    visibility:hidden;
+    pointer-events:none;
+`;
+
+screen.appendChild(expandedWidthMeasure);
+
+/* STATE */
+
+let expandedIndex = null;
+let draftsOpen = false;
+let attachmentOpen = false;
+let activeDrag = null;
+let transitioning = false;
+
+let expansionVersion = 0;
+let panoramaVersion = 0;
+
+let revealTimer = null;
+let absorptionTimer = null;
+
+let panoramaTimers = [];
+let filmIndex = 0;
+let filmAssembled = false;
+
+const returnTimers = new WeakMap();
+
+const tabs = [];
+const targets = [];
+
+/* ORIGINAL SAKE2 CROP STATE */
+
+let sake2CroppedSource = null;
+let sake2CropReady = false;
+let sake2CropPromise = null;
+
+/* ORIGINAL VISUAL DRAFT STATE */
+
+let visualVersion = 0;
+let visualTimers = [];
+let visualFrames = [];
+let visualIndex = 0;
+let visualAssembled = false;
+let visualBodyHeight = null;
+
+/* PRELOAD VISUAL DRAFT PHOTOGRAPHS */
+
+const preloadedVisualImages = new Map();
+
+function preloadImage(src) {
+
+    if (preloadedVisualImages.has(src)) {
+
+        return preloadedVisualImages.get(src);
+    }
+
+    const image = new Image();
+
+    image.loading = "eager";
+    image.decoding = "async";
+
+    const ready = new Promise(resolve => {
+
+        image.addEventListener(
+            "load",
+            async () => {
+
+                if (
+                    typeof image.decode === "function"
+                ) {
+
+                    try {
+                        await image.decode();
+                    } catch (error) {}
+                }
+
+                resolve();
+
+            },
+            { once:true }
+        );
+
+        image.addEventListener(
+            "error",
+            resolve,
+            { once:true }
+        );
+    });
+
+    image.src = src;
+
+    const entry = { image, ready };
+
+    preloadedVisualImages.set(src,entry);
+
+    return entry;
+}
+
+drafts.forEach(draft => {
+
+    draft.images.forEach(preloadImage);
+});
+
+/* =========================================
+   ORIGINAL SAKE2 PRE-CROP
+   SHARED BY TAB AND EXPANDED VIEW
+   ========================================= */
+
+function prepareSake2Crop() {
+
+    if (sake2CropPromise) {
+
+        return sake2CropPromise;
+    }
+
+    sake2CropPromise = new Promise(resolve => {
+
+        const original = new Image();
+
+        original.decoding = "async";
+
+        original.onload = async () => {
+
+            try {
+
+                if (
+                    typeof original.decode === "function"
+                ) {
+
+                    try {
+                        await original.decode();
+                    } catch (error) {}
+                }
+
+                const sourceWidth =
+                    original.naturalWidth;
+
+                const sourceHeight =
+                    original.naturalHeight;
+
+                const cropRatio =
+                    1376 / 1105;
+
+                const originalZoom =
+                    1.045;
+
+                let cropWidth;
+                let cropHeight;
+
+                if (
+                    sourceWidth / sourceHeight >
+                    cropRatio
+                ) {
+
+                    cropHeight = sourceHeight;
+                    cropWidth = cropHeight * cropRatio;
+
+                } else {
+
+                    cropWidth = sourceWidth;
+                    cropHeight = cropWidth / cropRatio;
+                }
+
+                cropWidth /= originalZoom;
+                cropHeight /= originalZoom;
+
+                const cropX = 0;
+
+                const cropY =
+                    (sourceHeight - cropHeight) / 2;
+
+                const canvas =
+                    document.createElement("canvas");
+
+                canvas.width = 2752;
+                canvas.height = 2210;
+
+                const context =
+                    canvas.getContext("2d");
+
+                if (!context) {
+
+                    throw new Error("Canvas unavailable.");
+                }
+
+                context.imageSmoothingEnabled = true;
+                context.imageSmoothingQuality = "high";
+
+                context.drawImage(
+                    original,
+                    cropX,
+                    cropY,
+                    cropWidth,
+                    cropHeight,
+                    0,
+                    0,
+                    canvas.width,
+                    canvas.height
+                );
+
+                const croppedSource =
+                    canvas.toDataURL(
+                        "image/jpeg",
+                        0.98
+                    );
+
+                const croppedImage =
+                    new Image();
+
+                croppedImage.src =
+                    croppedSource;
+
+                if (
+                    typeof croppedImage.decode === "function"
+                ) {
+
+                    try {
+                        await croppedImage.decode();
+                    } catch (error) {}
+                }
+
+                sake2CroppedSource =
+                    croppedSource;
+
+                const sake2Tab = tabs[2];
+
+                if (sake2Tab) {
+
+                    const tabImage =
+                        sake2Tab.querySelector(".tab-image");
+
+                    tabImage.src =
+                        sake2CroppedSource;
+
+                    if (
+                        typeof tabImage.decode === "function"
+                    ) {
+
+                        try {
+                            await tabImage.decode();
+                        } catch (error) {}
+                    }
+
+                    sake2Tab.classList.add("crop-ready");
+                }
+
+                sake2CropReady = true;
+
+                resolve();
+
+            } catch (error) {
+
+                sake2CroppedSource = null;
+                sake2CropReady = true;
+
+                tabs[2]?.classList.add("crop-ready");
+
+                resolve();
+            }
+        };
+
+        original.onerror = () => {
+
+            sake2CropReady = true;
+
+            tabs[2]?.classList.add("crop-ready");
+
+            resolve();
+        };
+
+        original.src = photographs[2];
+    });
+
+    return sake2CropPromise;
+}
+
+/* CREATE ORIGINAL PHOTOGRAPH TABS */
+
+photographs.forEach((src,index) => {
+
+    const tab = document.createElement("button");
+
+    tab.type = "button";
+    tab.className = "photo-tab";
+    tab.dataset.index = index;
+
+    tab.setAttribute(
+        "aria-label",
+        `Open photograph ${index + 1} or drag toward its message`
+    );
+
+    tab.innerHTML = `
+
+        <div class="tab-surface">
+
+            <img class="tab-image"
+                 src="${src}"
+                 alt=""
+                 draggable="false"
+                 loading="eager">
+
+            <div class="tab-glass"></div>
+            <div class="tab-edge"></div>
+            <div class="tab-lines"></div>
+
+            <span class="tab-x">
+
+                <svg viewBox="0 0 16 16"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     stroke-linecap="round">
+
+                    <path d="M3 3L13 13M3 13L13 3"/>
+
+                </svg>
+
+            </span>
+
+        </div>
+
+    `;
+
+    stack.appendChild(tab);
+    tabs.push(tab);
+});
+
+prepareSake2Crop();
+
+/* CREATE ORIGINAL TYPING BUBBLES */
+
+photographs.forEach((src,index) => {
+
+    const target = document.createElement("button");
+
+    target.type = "button";
+
+    target.className =
+        "typing-target " +
+        (index % 2 === 0 ? "left" : "right");
+
+    target.dataset.index = index;
+
+    target.setAttribute(
+        "aria-label",
+        `Reveal unsent message ${index + 1}`
+    );
+
+    target.innerHTML = `
+
+        <span class="typing-bubble">
+
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+
+        </span>
+
+    `;
+
+    stack.appendChild(target);
+    targets.push(target);
+});
+
+/* ORIGINAL ATTACHMENT VISIBILITY */
+
+function updateAttachmentVisibility() {
+
+    const suspended =
+        expandedIndex !== null ||
+        draftsOpen ||
+        attachmentOpen;
+
+    unsentAttachment.classList.toggle(
+        "suspended",
+        suspended
+    );
+
+    unsentAttachment.inert = suspended;
+
+    unsentAttachment.tabIndex =
+        suspended ? -1 : 0;
+
+    unsentAttachment.setAttribute(
+        "aria-hidden",
+        suspended ? "true" : "false"
+    );
+}
+
+/* ORIGINAL TYPING BUBBLE VISIBILITY */
+
+function updateTypingBubbleVisibility() {
+
+    targets.forEach((target,index) => {
+
+        const messageIsOpen =
+            draftsOpen &&
+            expandedIndex === index;
+
+        target.classList.toggle(
+            "message-open",
+            messageIsOpen
+        );
+
+        target.inert =
+            messageIsOpen || attachmentOpen;
+
+        target.setAttribute(
+            "aria-hidden",
+            messageIsOpen || attachmentOpen
+                ? "true"
+                : "false"
+        );
+
+        target.tabIndex =
+            messageIsOpen || attachmentOpen
+                ? -1
+                : 0;
+    });
+
+    updateAttachmentVisibility();
+}
+
+updateTypingBubbleVisibility();
+
+/* ORIGINAL EXPANDED PHOTO DIMENSIONS */
+
+function getExpandedDimensions(index) {
+
+    const image =
+        tabs[index]?.querySelector(".tab-image");
+
+    if (!image) return null;
+
+    const naturalWidth = image.naturalWidth;
+    const naturalHeight = image.naturalHeight;
+
+    if (!naturalWidth || !naturalHeight) {
+
+        return null;
+    }
+
+    const viewportWidth = screen.clientWidth;
+    const viewportHeight = screen.clientHeight;
+
+    const maxWidth = Math.min(
+        expandedWidthMeasure.clientWidth,
+        viewportWidth * .88
+    );
+
+    const maxHeight = Math.max(
+        60,
+        Math.min(
+            viewportHeight * .88,
+            viewportHeight - 112
+        )
+    );
+
+    let aspectRatio =
+        naturalWidth / naturalHeight;
+
+    if (index === 1) {
+
+        aspectRatio = 886 / 1366;
+    }
+
+    if (index === 2) {
+
+        aspectRatio = 1376 / 1105;
+    }
+
+    let width = Math.min(
+        maxWidth,
+        maxHeight * aspectRatio
+    );
+
+    if (index === 2) {
+
+        width *= 0.85;
+    }
+
+    const height =
+        width / aspectRatio;
+
+    return {
+        width,
+        height,
+        left: (viewportWidth - width) / 2,
+        top: (viewportHeight - height) / 2
+    };
+}
+
+function applyExpandedDimensions(dimensions) {
+
+    if (!dimensions) return;
+
+    expandedPhoto.style.width =
+        dimensions.width + "px";
+
+    expandedPhoto.style.height =
+        dimensions.height + "px";
+
+    expandedPhoto.style.left =
+        dimensions.left + "px";
+
+    expandedPhoto.style.top =
+        dimensions.top + "px";
+}
+
+function positionExpandedPhoto(index) {
+
+    applyExpandedDimensions(
+        getExpandedDimensions(index)
+    );
+}
+
+/* ORIGINAL FIXED-CROP EXPANSION */
+
+function getFixedCropTransform(index,rect) {
+
+    const dimensions =
+        getExpandedDimensions(index);
+
+    if (!dimensions) return "none";
+
+    const sourceCenterX =
+        rect.left + rect.width / 2;
+
+    const sourceCenterY =
+        rect.top + rect.height / 2;
+
+    const finalCenterX =
+        dimensions.left + dimensions.width / 2;
+
+    const finalCenterY =
+        dimensions.top + dimensions.height / 2;
+
+    const scale = Math.min(
+        rect.width / dimensions.width,
+        rect.height / dimensions.height
+    );
+
+    const dx =
+        sourceCenterX - finalCenterX;
+
+    const dy =
+        sourceCenterY - finalCenterY;
+
+    return `
+        translate3d(${dx}px,${dy}px,0)
+        scale(${scale})
+    `;
+}
+
+/* ORIGINAL DRAFT BOX SIZING */
+
+function getAvailableDraftHeight() {
+
+    const viewportHeight =
+        screen.clientHeight;
+
+    const mobile =
+        screen.clientWidth <= 680;
+
+    const headerHeight =
+        floatingDraft.querySelector(".drafts-topbar")
+        .offsetHeight;
+
+    return Math.max(
+        60,
+        mobile
+            ? viewportHeight * .76 - headerHeight
+            : viewportHeight - headerHeight - 64
+    );
+}
+
+function fitDraftText() {
+
+    const availableHeight =
+        getAvailableDraftHeight();
+
+    draftBubble.style.fontSize = "";
+    draftBubble.style.lineHeight = "";
+    draftBubble.style.height = "auto";
+
+    draftBubble.style.maxHeight =
+        availableHeight + "px";
+
+    draftBubble.style.overflowY = "auto";
+
+    draftVisual.style.maxHeight =
+        availableHeight + "px";
+}
+
+/* ORIGINAL DRAFT POSITION */
+
+function positionDraft() {
+
+    if (
+        expandedIndex === null ||
+        attachmentOpen
+    ) return;
+
+    const viewportWidth =
+        screen.clientWidth;
+
+    const viewportHeight =
+        screen.clientHeight;
+
+    const mobile =
+        viewportWidth <= 680;
+
+    fitDraftText();
+
+    const messageWidth =
+        floatingDraft.offsetWidth;
+
+    const originalRightSpacing =
+        viewportWidth * .08 + 55;
+
+    const rightSpacing = mobile
+
+        ? 14
+
+        : originalRightSpacing -
+          (
+              expandedIndex === 0 ? 20 :
+              expandedIndex === 2 ? 45 :
+              0
+          );
+
+    const left = Math.max(
+        14,
+        viewportWidth -
+        messageWidth -
+        rightSpacing
+    );
+
+    floatingDraft.style.left =
+        left + "px";
+
+    const headerHeight =
+        floatingDraft.querySelector(".drafts-topbar")
+        .offsetHeight;
+
+    const panelHeight =
+        floatingDraft.classList.contains("visual-mode") &&
+        visualBodyHeight !== null
+
+            ? headerHeight + visualBodyHeight
+
+            : floatingDraft.offsetHeight;
+
+    let top = mobile
+
+        ? viewportHeight - panelHeight - 24
+
+        : (viewportHeight - panelHeight) / 2;
+
+    top = Math.max(
+        18,
+        Math.min(
+            viewportHeight - panelHeight - 18,
+            top
+        )
+    );
+
+    floatingDraft.style.top =
+        top + "px";
+}
+
+/* ORIGINAL NATURAL PHOTO DIMENSIONS */
+
+function getVisualPadding() {
+
+    return parseFloat(
+        getComputedStyle(draftVisual)
+        .getPropertyValue("--visual-padding")
+    ) || 20;
+}
+
+function getVisualGap() {
+
+    return parseFloat(
+        getComputedStyle(draftVisual)
+        .getPropertyValue("--visual-gap")
+    ) || 8;
+}
+
+function getVisualRatio(frame) {
+
+    const image =
+        frame.querySelector("img");
+
+    const cached =
+        preloadedVisualImages.get(
+            frame.dataset.src
+        )?.image;
+
+    const width =
+        cached?.naturalWidth ||
+        image.naturalWidth;
+
+    const height =
+        cached?.naturalHeight ||
+        image.naturalHeight;
+
+    if (!width || !height) {
+
+        return 3 / 4;
+    }
+
+    return width / height;
+}
+
+function getVisualArea() {
+
+    const padding =
+        getVisualPadding();
+
+    const width = Math.max(
+        20,
+        floatingDraft.offsetWidth -
+        padding * 2
+    );
+
+    const maxHeight = Math.max(
+        20,
+        getAvailableDraftHeight() -
+        padding * 2
+    );
+
+    return {
+        padding,
+        width,
+        maxHeight
+    };
+}
+
+function getSingleVisualLayout(frame) {
+
+    const area =
+        getVisualArea();
+
+    const ratio =
+        getVisualRatio(frame);
+
+    const width = Math.min(
+        area.width,
+        area.maxHeight * ratio
+    );
+
+    const height =
+        width / ratio;
+
+    return {
+        width,
+        height,
+        left: (area.width - width) / 2,
+        top: 0
+    };
+}
+
+function applyFrameLayout(frame,layout) {
+
+    frame.style.width =
+        layout.width + "px";
+
+    frame.style.height =
+        layout.height + "px";
+
+    frame.style.left =
+        layout.left + "px";
+
+    frame.style.top =
+        layout.top + "px";
+}
+
+/* ORIGINAL AUTOMATIC PINK BOX HEIGHT */
+
+function setVisualStageHeight(
+    height,
+    immediate = false
+) {
+
+    const padding =
+        getVisualPadding();
+
+    if (immediate) {
+
+        draftVisual.style.transition = "none";
+        draftVisualStage.style.transition = "none";
+        floatingDraft.style.transition = "none";
+    }
+
+    visualBodyHeight =
+        height + padding * 2;
+
+    draftVisualStage.style.height =
+        height + "px";
+
+    draftVisual.style.height =
+        visualBodyHeight + "px";
+
+    positionDraft();
+
+    if (immediate) {
+
+        void draftVisual.offsetWidth;
+
+        draftVisual.style.transition = "";
+        draftVisualStage.style.transition = "";
+        floatingDraft.style.transition = "";
+    }
+}
+
+function layoutSingleVisual(
+    index,
+    immediate = false
+) {
+
+    const activeFrame =
+        visualFrames[index];
+
+    if (!activeFrame) return;
+
+    const activeLayout =
+        getSingleVisualLayout(activeFrame);
+
+    visualFrames.forEach(frame => {
+
+        const layout =
+            getSingleVisualLayout(frame);
+
+        layout.top =
+            (activeLayout.height - layout.height) / 2;
+
+        if (immediate) {
+
+            frame.style.transition = "none";
+        }
+
+        applyFrameLayout(frame,layout);
+    });
+
+    setVisualStageHeight(
+        activeLayout.height,
+        immediate
+    );
+
+    if (immediate) {
+
+        void draftVisualStage.offsetWidth;
+
+        visualFrames.forEach(frame => {
+
+            frame.style.transition = "";
+        });
+    }
+}
+
+/* ORIGINAL NATURAL COLLAGE */
+
+function getNaturalCollageLayout() {
+
+    const area =
+        getVisualArea();
+
+    const gap =
+        getVisualGap();
+
+    const rows = [];
+
+    for (
+        let i = 0;
+        i < visualFrames.length;
+        i += 2
+    ) {
+
+        rows.push(
+            visualFrames.slice(i,i + 2)
+        );
+    }
+
+    const rowData = rows.map(row => {
+
+        const ratios =
+            row.map(getVisualRatio);
+
+        const ratioSum =
+            ratios.reduce(
+                (sum,ratio) => sum + ratio,
+                0
+            );
+
+        const rowWidth =
+            area.width -
+            gap * (row.length - 1);
+
+        const height =
+            rowWidth / ratioSum;
+
+        return {
+            frames: row,
+            ratios,
+            height
+        };
+    });
+
+    const naturalHeight =
+        rowData.reduce(
+            (sum,row) => sum + row.height,
+            0
+        ) +
+        gap * Math.max(0,rows.length - 1);
+
+    const scale = Math.min(
+        1,
+
+        Math.max(
+            1,
+            area.maxHeight -
+            gap * Math.max(0,rows.length - 1)
+        ) /
+
+        Math.max(
+            1,
+            naturalHeight -
+            gap * Math.max(0,rows.length - 1)
+        )
+    );
+
+    const layouts = [];
+
+    let top = 0;
+
+    rowData.forEach(row => {
+
+        const height =
+            row.height * scale;
+
+        const widths =
+            row.ratios.map(
+                ratio => ratio * height
+            );
+
+        const totalWidth =
+            widths.reduce(
+                (sum,width) => sum + width,
+                0
+            ) +
+            gap * (widths.length - 1);
+
+        let left =
+            (area.width - totalWidth) / 2;
+
+        row.frames.forEach((frame,index) => {
+
+            const width = widths[index];
+
+            layouts.push({
+                frame,
+                width,
+                height,
+                left,
+                top
+            });
+
+            left += width + gap;
+        });
+
+        top += height + gap;
+    });
+
+    return {
+        layouts,
+        height: Math.max(0,top - gap)
+    };
+}
+
+function layoutNaturalCollage(
+    immediate = false
+) {
+
+    const result =
+        getNaturalCollageLayout();
+
+    result.layouts.forEach(layout => {
+
+        if (immediate) {
+
+            layout.frame.style.transition = "none";
+        }
+
+        applyFrameLayout(
+            layout.frame,
+            layout
+        );
+    });
+
+    setVisualStageHeight(
+        result.height,
+        immediate
+    );
+
+    if (immediate) {
+
+        void draftVisualStage.offsetWidth;
+
+        result.layouts.forEach(layout => {
+
+            layout.frame.style.transition = "";
+        });
+    }
+}
+
+/* ORIGINAL VISUAL DRAFT ANIMATION */
+
+function stopVisualAnimation() {
+
+    visualVersion++;
+
+    visualTimers.forEach(timer => {
+
+        clearTimeout(timer);
+    });
+
+    visualTimers = [];
+}
+
+function resetVisualDraft() {
+
+    stopVisualAnimation();
+
+    draftVisualStage.classList.remove("assembled");
+
+    draftVisualStage.replaceChildren();
+
+    draftVisualStage.style.height = "0px";
+    draftVisual.style.height = "";
+
+    visualFrames = [];
+    visualIndex = 0;
+    visualAssembled = false;
+
+    visualBodyHeight = null;
+}
+
+function scheduleVisualStep(
+    callback,
+    delay,
+    version
+) {
+
+    const timer = setTimeout(() => {
+
+        if (
+            !draftsOpen ||
+            version !== visualVersion
+        ) return;
+
+        callback();
+
+    },reducedMotion ? 0 : delay);
+
+    visualTimers.push(timer);
+}
+
+function prepareVisualDraft(index) {
+
+    resetVisualDraft();
+
+    const images =
+        drafts[index].images;
+
+    if (!images.length) {
+
+        const height = Math.min(
+            floatingDraft.offsetWidth,
+            getAvailableDraftHeight()
+        );
+
+        visualBodyHeight = height;
+
+        draftVisual.style.height =
+            height + "px";
+
+        return;
+    }
+
+    images.forEach((src,imageIndex) => {
+
+        const frame =
+            document.createElement("div");
+
+        frame.className =
+            "draft-visual-frame";
+
+        frame.dataset.index =
+            imageIndex;
+
+        frame.dataset.src =
+            src;
+
+        frame.style.transition =
+            "none";
+
+        const cached =
+            preloadedVisualImages.get(src);
+
+        const image = cached
+
+            ? cached.image.cloneNode(false)
+
+            : document.createElement("img");
+
+        image.src = src;
+
+        image.alt =
+            `Photographic draft ${imageIndex + 1}`;
+
+        image.draggable = false;
+        image.loading = "eager";
+
+        frame.appendChild(image);
+
+        if (imageIndex === 0) {
+
+            frame.classList.add("active");
+
+            frame.style.opacity = "1";
+        }
+
+        draftVisualStage.appendChild(frame);
+
+        visualFrames.push(frame);
+    });
+
+    layoutSingleVisual(0,true);
+
+    void draftVisualStage.offsetWidth;
+
+    visualFrames.forEach(frame => {
+
+        frame.style.transition = "";
+    });
+
+    visualFrames[0].style.opacity = "";
+}
+
+/* ORIGINAL DRAFT CROSS DISSOLVE */
+
+function flipVisualFrame(index,version) {
+
+    if (
+        !draftsOpen ||
+        visualAssembled ||
+        version !== visualVersion
+    ) return;
+
+    const current =
+        visualFrames[visualIndex];
+
+    const next =
+        visualFrames[index];
+
+    if (!current || !next) return;
+
+    visualFrames.forEach(frame => {
+
+        if (
+            frame !== current &&
+            frame !== next
+        ) {
+
+            frame.style.transition = "none";
+
+            frame.classList.remove(
+                "active",
+                "incoming",
+                "underneath",
+                "dissolving"
+            );
+
+            void frame.offsetWidth;
+
+            frame.style.transition = "";
+        }
+    });
+
+    current.classList.remove(
+        "active",
+        "incoming",
+        "dissolving"
+    );
+
+    current.classList.add("underneath");
+
+    next.style.transition = "none";
+
+    next.classList.remove(
+        "active",
+        "underneath",
+        "dissolving"
+    );
+
+    next.classList.add("incoming");
+
+    applyFrameLayout(
+        next,
+        getSingleVisualLayout(next)
+    );
+
+    void next.offsetWidth;
+
+    next.style.transition = "";
+
+    requestAnimationFrame(() => {
+
+        if (
+            !draftsOpen ||
+            version !== visualVersion
+        ) return;
+
+        layoutSingleVisual(index);
+
+        next.classList.remove("incoming");
+        next.classList.add("dissolving");
+
+        scheduleVisualStep(() => {
+
+            next.style.transition = "none";
+            current.style.transition = "none";
+
+            next.classList.remove(
+                "incoming",
+                "dissolving"
+            );
+
+            next.classList.add("active");
+
+            current.classList.remove(
+                "active",
+                "underneath",
+                "dissolving"
+            );
+
+            void draftVisualStage.offsetWidth;
+
+            next.style.transition = "";
+            current.style.transition = "";
+
+            visualIndex = index;
+
+        },690,version);
+    });
+}
+
+/* ORIGINAL FINAL DRAFT COLLAGE */
+
+function assembleVisualCollage(version) {
+
+    if (
+        !draftsOpen ||
+        version !== visualVersion ||
+        !visualFrames.length ||
+        visualAssembled
+    ) return;
+
+    visualAssembled = true;
+
+    const lastFrame =
+        visualFrames[visualIndex];
+
+    const background =
+        lastFrame.cloneNode(true);
+
+    background.className =
+        "draft-visual-frame assembly-background";
+
+    background.removeAttribute("data-index");
+
+    background.style.transition = "none";
+
+    draftVisualStage.prepend(background);
+
+    void draftVisualStage.offsetWidth;
+
+    background.style.transition = "";
+
+    visualFrames.forEach(frame => {
+
+        frame.classList.remove(
+            "active",
+            "incoming",
+            "underneath",
+            "dissolving"
+        );
+    });
+
+    draftVisualStage.classList.add("assembled");
+
+    layoutNaturalCollage(reducedMotion);
+
+    scheduleVisualStep(() => {
+
+        background.classList.add("fading");
+
+    },600,version);
+
+    scheduleVisualStep(() => {
+
+        background.remove();
+
+    },1050,version);
+}
+
+/* ORIGINAL DRAFT PLAYBACK SPEED */
+
+function startVisualSequence(index) {
+
+    if (!visualFrames.length) return;
+
+    const version =
+        visualVersion;
+
+    const imageReadiness =
+        drafts[index].images.map(src => {
+
+            return preloadedVisualImages.get(src)?.ready
+                || Promise.resolve();
+        });
+
+    Promise.all(imageReadiness).then(() => {
+
+        if (
+            !draftsOpen ||
+            expandedIndex !== index ||
+            version !== visualVersion
+        ) return;
+
+        layoutSingleVisual(0,true);
+
+        if (reducedMotion) {
+
+            assembleVisualCollage(version);
+            return;
+        }
+
+        const firstHold = 650;
+        const frameDuration = 1000;
+
+        for (
+            let frameIndex = 1;
+            frameIndex < visualFrames.length;
+            frameIndex++
+        ) {
+
+            scheduleVisualStep(
+
+                () => flipVisualFrame(
+                    frameIndex,
+                    version
+                ),
+
+                firstHold +
+                (frameIndex - 1) * frameDuration,
+
+                version
+            );
+        }
+
+        const assemblyTime =
+            firstHold +
+            Math.max(
+                0,
+                visualFrames.length - 2
+            ) *
+            frameDuration +
+            1050;
+
+        scheduleVisualStep(
+
+            () => assembleVisualCollage(version),
+
+            assemblyTime,
+
+            version
+        );
+    });
+}
+
+/* OPEN ORIGINAL DRAFT */
+
+function openDraft(index) {
+
+    if (
+        attachmentOpen ||
+        !Number.isInteger(index) ||
+        index < 0 ||
+        index >= drafts.length
+    ) return;
+
+    if (expandedIndex !== index) {
+
+        openPhoto(index,false,true);
+        return;
+    }
+
+    clearTimeout(revealTimer);
+
+    draftsOpen = true;
+
+    revealUI.classList.remove("show");
+
+    floatingDraft.dataset.index = index;
+
+    const draft = drafts[index];
+
+    draftsCount.textContent =
+        String(index + 1).padStart(2,"0");
+
+    resetVisualDraft();
+
+    if (draft.type === "text") {
+
+        floatingDraft.classList.remove("visual-mode");
+
+        draftBubble.textContent =
+            draft.text.replace(/\s+/g," ").trim();
+
+        draftBubble.scrollTop = 0;
+
+    } else {
+
+        floatingDraft.classList.add("visual-mode");
+
+        draftBubble.textContent = "";
+
+        prepareVisualDraft(index);
+    }
+
+    floatingDraft.style.transition = "none";
+
+    positionDraft();
+
+    void floatingDraft.offsetWidth;
+
+    floatingDraft.style.transition = "";
+
+    floatingDraft.inert = false;
+
+    floatingDraft.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+    floatingDraft.classList.add("show");
+
+    updateTypingBubbleVisibility();
+
+    if (
+        draft.type === "visual" &&
+        draft.images.length
+    ) {
+
+        startVisualSequence(index);
+    }
+}
+
+/* CLOSE ORIGINAL DRAFT */
+
+function closeDraft(restoreReveal = true) {
+
+    draftsOpen = false;
+
+    stopVisualAnimation();
+
+    floatingDraft.classList.remove("show");
+
+    if (
+        floatingDraft.contains(
+            document.activeElement
+        )
+    ) {
+
+        document.activeElement.blur();
+    }
+
+    floatingDraft.inert = true;
+
+    floatingDraft.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    if (
+        restoreReveal &&
+        expandedIndex !== null
+    ) {
+
+        revealUI.classList.add("show");
+    }
+
+    updateTypingBubbleVisibility();
+}
+
+/* OPEN ORIGINAL CENTERED PHOTOGRAPH */
+
+function openPhoto(
+    index,
+    keyboard = false,
+    revealImmediately = false
+) {
+
+    if (
+        activeDrag ||
+        transitioning ||
+        attachmentOpen
+    ) return;
+
+    clearTimeout(revealTimer);
+
+    closeDraft(false);
+
+    const version =
+        ++expansionVersion;
+
+    if (
+        index === 2 &&
+        !sake2CropReady
+    ) {
+
+        prepareSake2Crop().then(() => {
+
+            if (
+                version !== expansionVersion ||
+                attachmentOpen
+            ) return;
+
+            openPhoto(
+                index,
+                keyboard,
+                revealImmediately
+            );
+        });
+
+        return;
+    }
+
+    const image =
+        tabs[index].querySelector(".tab-image");
+
+    if (!image.naturalWidth) {
+
+        if (image.complete) return;
+
+        image.addEventListener(
+            "load",
+            () => {
+
+                if (
+                    version !== expansionVersion ||
+                    attachmentOpen
+                ) return;
+
+                openPhoto(
+                    index,
+                    keyboard,
+                    revealImmediately
+                );
+
+            },
+            { once:true }
+        );
+
+        return;
+    }
+
+    expandedIndex = index;
+
+    expandedPhoto.dataset.index = index;
+
+    updateAttachmentVisibility();
+
+    revealUI.classList.remove("show");
+
+    const originalRect =
+        tabs[index].getBoundingClientRect();
+
+    expandedImage.src =
+
+        index === 2 &&
+        sake2CroppedSource
+
+            ? sake2CroppedSource
+
+            : photographs[index];
+
+    expandedPhoto.classList.toggle(
+        "crop-fallback",
+        index === 2 &&
+        !sake2CroppedSource
+    );
+
+    expandedImage.alt =
+        `Expanded photograph ${index + 1}`;
+
+    expandedPhoto.style.transition = "none";
+
+    const useFixedCrop =
+        index === 2;
+
+    expandedPhoto.classList.toggle(
+        "fixed-crop",
+        useFixedCrop
+    );
+
+    if (useFixedCrop) {
+
+        applyExpandedDimensions(
+            getExpandedDimensions(index)
+        );
+
+        expandedPhoto.style.transform =
+            getFixedCropTransform(
+                index,
+                originalRect
+            );
+
+    } else {
+
+        expandedPhoto.style.transform = "none";
+
+        expandedPhoto.style.left =
+            originalRect.left + "px";
+
+        expandedPhoto.style.top =
+            originalRect.top + "px";
+
+        expandedPhoto.style.width =
+            originalRect.width + "px";
+
+        expandedPhoto.style.height =
+            originalRect.height + "px";
+    }
+
+    expandedPhoto.classList.add("show");
+
+    expandedPhoto.inert = false;
+
+    expandedPhoto.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+    void expandedPhoto.offsetWidth;
+
+    expandedPhoto.style.transition = "";
+
+    requestAnimationFrame(() => {
+
+        if (
+            version !== expansionVersion
+        ) return;
+
+        if (useFixedCrop) {
+
+            expandedPhoto.style.transform =
+                "none";
+
+        } else {
+
+            positionExpandedPhoto(index);
+        }
+
+        if (keyboard) {
+
+            expandedPhotoClose.focus({
+                preventScroll:true
+            });
+        }
+
+        revealTimer = setTimeout(() => {
+
+            if (
+                version !== expansionVersion ||
+                expandedIndex !== index ||
+                attachmentOpen
+            ) return;
+
+            if (revealImmediately) {
+
+                openDraft(index);
+
+            } else {
+
+                revealUI.classList.add("show");
+            }
+
+        },reducedMotion ? 0 : 600);
+    });
+}
+
+/* CLOSE ORIGINAL PHOTOGRAPH */
+
+function closePhoto(immediate = false) {
+
+    clearTimeout(revealTimer);
+
+    expansionVersion++;
+
+    closeDraft(false);
+
+    revealUI.classList.remove("show");
+
+    if (expandedIndex === null) {
+
+        updateAttachmentVisibility();
+
+        return;
+    }
+
+    const index =
+        expandedIndex;
+
+    expandedIndex = null;
+
+    updateTypingBubbleVisibility();
+
+    const originalRect =
+        tabs[index].getBoundingClientRect();
+
+    if (immediate) {
+
+        expandedPhoto.style.transition = "none";
+    }
+
+    if (index === 2) {
+
+        expandedPhoto.style.transform =
+            getFixedCropTransform(
+                index,
+                originalRect
+            );
+
+    } else {
+
+        expandedPhoto.style.transform = "none";
+
+        expandedPhoto.style.left =
+            originalRect.left + "px";
+
+        expandedPhoto.style.top =
+            originalRect.top + "px";
+
+        expandedPhoto.style.width =
+            originalRect.width + "px";
+
+        expandedPhoto.style.height =
+            originalRect.height + "px";
+    }
+
+    expandedPhoto.classList.remove("show");
+
+    if (
+        expandedPhoto.contains(
+            document.activeElement
+        )
+    ) {
+
+        document.activeElement.blur();
+    }
+
+    expandedPhoto.inert = true;
+
+    expandedPhoto.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    if (immediate) {
+
+        void expandedPhoto.offsetWidth;
+
+        expandedPhoto.style.transition = "";
+    }
+}
+
+/* =========================================
+   ORIGINAL PAGE5 CINEMATIC FILM SEQUENCE
+   ========================================= */
+
+function clearPanoramaTimers() {
+
+    panoramaTimers.forEach(timer => {
+
+        clearTimeout(timer);
+    });
+
+    panoramaTimers = [];
+}
+
+function scheduleFilmStep(
+    callback,
+    delay,
+    version
+) {
+
+    const timer = setTimeout(() => {
+
+        if (
+            !attachmentOpen ||
+            version !== panoramaVersion
+        ) return;
+
+        callback();
+
+    },reducedMotion ? 0 : delay);
+
+    panoramaTimers.push(timer);
+}
+
+/* PRELOAD AND DECODE ALL FOUR PHOTOGRAPHS */
+
+const filmImagesReady = Promise.all(
+
+    filmFrames.map(frame => {
+
+        const image =
+            frame.querySelector("img");
+
+        if (
+            typeof image.decode === "function"
+        ) {
+
+            return image.decode().catch(() => {});
+        }
+
+        if (image.complete) {
+
+            return Promise.resolve();
+        }
+
+        return new Promise(resolve => {
+
+            image.addEventListener(
+                "load",
+                resolve,
+                { once:true }
+            );
+
+            image.addEventListener(
+                "error",
+                resolve,
+                { once:true }
+            );
+        });
+    })
+);
+
+/* ORIGINAL RESET FILM FRAMES */
+
+function resetFilmFrames() {
+
+    filmIndex = 0;
+    filmAssembled = false;
+
+    panoramaWindow.classList.remove(
+        "assembled",
+        "assembling"
+    );
+
+    filmFrames.forEach((frame,index) => {
+
+        const image =
+            frame.querySelector("img");
+
+        frame.style.transition = "none";
+        image.style.transition = "none";
+
+        frame.classList.remove(
+            "active",
+            "incoming",
+            "underneath",
+            "dissolving"
+        );
+
+        if (index === 0) {
+
+            frame.classList.add("active");
+        }
+    });
+
+    void panoramaWindow.offsetWidth;
+
+    filmFrames.forEach(frame => {
+
+        frame.style.transition = "";
+
+        frame.querySelector("img")
+            .style.transition = "";
+    });
+}
+
+/* ORIGINAL PAGE5 SINGLE PHOTO DIMENSIONS */
+
+function getSingleFilmDimensions() {
+
+    const viewportWidth =
+        screen.clientWidth;
+
+    const viewportHeight =
+        screen.clientHeight;
+
+    const mobile =
+        viewportWidth <= 680;
+
+    const firstImage =
+        filmFrames[0].querySelector("img");
+
+    const aspectRatio =
+        firstImage.naturalWidth &&
+        firstImage.naturalHeight
+
+        ? firstImage.naturalWidth /
+          firstImage.naturalHeight
+
+        : 3 / 4;
+
+    const maxWidth = Math.min(
+        expandedWidthMeasure.clientWidth,
+        viewportWidth * .88
+    );
+
+    const maxHeight = Math.max(
+        60,
+        Math.min(
+            viewportHeight * .88,
+            viewportHeight - (mobile ? 80 : 112)
+        )
+    );
+
+    const width = Math.min(
+        maxWidth,
+        maxHeight * aspectRatio
+    );
+
+    const height =
+        width / aspectRatio;
+
+    return {
+        width,
+        height,
+        left: (viewportWidth - width) / 2,
+        top: (viewportHeight - height) / 2
+    };
+}
+
+/* ORIGINAL PAGE5 FINAL FILM STRIP DIMENSIONS */
+
+function getFilmStripDimensions() {
+
+    const viewportWidth =
+        screen.clientWidth;
+
+    const viewportHeight =
+        screen.clientHeight;
+
+    const mobile =
+        viewportWidth <= 680;
+
+    const firstImage =
+        filmFrames[0].querySelector("img");
+
+    const singleAspectRatio =
+        firstImage.naturalWidth &&
+        firstImage.naturalHeight
+
+        ? firstImage.naturalWidth /
+          firstImage.naturalHeight
+
+        : 3 / 4;
+
+    /* FOUR PHOTOS INSTEAD OF FIVE */
+
+    const stripAspectRatio =
+        singleAspectRatio * filmFrames.length;
+
+    const maxWidth = mobile
+
+        ? viewportWidth * .94
+
+        : Math.min(
+            viewportWidth * .88,
+            1440
+        );
+
+    const maxHeight =
+        viewportHeight * .68;
+
+    const width = Math.min(
+        maxWidth,
+        maxHeight * stripAspectRatio
+    );
+
+    const height =
+        width / stripAspectRatio;
+
+    return {
+        width,
+        height,
+        left: (viewportWidth - width) / 2,
+        top: (viewportHeight - height) / 2
+    };
+}
+
+function setPanoramaDimensions(dimensions) {
+
+    panoramaWindow.style.width =
+        dimensions.width + "px";
+
+    panoramaWindow.style.height =
+        dimensions.height + "px";
+
+    panoramaWindow.style.left =
+        dimensions.left + "px";
+
+    panoramaWindow.style.top =
+        dimensions.top + "px";
+}
+
+function positionPanorama() {
+
+    if (filmAssembled) {
+
+        setPanoramaDimensions(
+            getFilmStripDimensions()
+        );
+
+    } else {
+
+        setPanoramaDimensions(
+            getSingleFilmDimensions()
+        );
+    }
+}
+
+/* ORIGINAL PAGE5 SMOOTH MORPH-LIKE DISSOLVE */
+
+function flipToFilmFrame(index,version) {
+
+    if (
+        !attachmentOpen ||
+        filmAssembled ||
+        version !== panoramaVersion
+    ) return;
+
+    const current =
+        filmFrames[filmIndex];
+
+    const next =
+        filmFrames[index];
+
+    const nextImage =
+        next.querySelector("img");
+
+    filmFrames.forEach(frame => {
+
+        if (
+            frame !== current &&
+            frame !== next
+        ) {
+
+            frame.style.transition = "none";
+
+            frame.classList.remove(
+                "active",
+                "incoming",
+                "underneath",
+                "dissolving"
+            );
+
+            void frame.offsetWidth;
+
+            frame.style.transition = "";
+        }
+    });
+
+    current.classList.remove(
+        "active",
+        "incoming",
+        "dissolving"
+    );
+
+    current.classList.add("underneath");
+
+    next.style.transition = "none";
+    nextImage.style.transition = "none";
+
+    next.classList.remove(
+        "active",
+        "underneath",
+        "dissolving"
+    );
+
+    next.classList.add("incoming");
+
+    void next.offsetWidth;
+
+    next.style.transition = "";
+    nextImage.style.transition = "";
+
+    requestAnimationFrame(() => {
+
+        if (
+            !attachmentOpen ||
+            version !== panoramaVersion
+        ) return;
+
+        next.classList.remove("incoming");
+        next.classList.add("dissolving");
+
+        scheduleFilmStep(() => {
+
+            next.style.transition = "none";
+
+            next.classList.remove(
+                "incoming",
+                "dissolving"
+            );
+
+            next.classList.add("active");
+
+            current.style.transition = "none";
+
+            current.classList.remove(
+                "active",
+                "underneath",
+                "dissolving"
+            );
+
+            void panoramaWindow.offsetWidth;
+
+            next.style.transition = "";
+            current.style.transition = "";
+
+            filmIndex = index;
+
+        },690,version);
+    });
+}
+
+/* ORIGINAL PAGE5 FINAL PANORAMA UNFOLDING */
+
+function assembleFilmStrip() {
+
+    if (!attachmentOpen) return;
+
+    const version =
+        panoramaVersion;
+
+    filmAssembled = true;
+
+    panoramaWindow.classList.add("assembling");
+
+    filmFrames.forEach(frame => {
+
+        frame.classList.remove(
+            "active",
+            "underneath",
+            "incoming",
+            "dissolving"
+        );
+    });
+
+    panoramaWindow.classList.add("assembled");
+
+    positionPanorama();
+
+    scheduleFilmStep(() => {
+
+        panoramaWindow.classList.remove(
+            "assembling"
+        );
+
+    },1050,version);
+}
+
+/* ORIGINAL PAGE5 PLAYBACK TIMING */
+
+function startFilmSequence(version) {
+
+    if (
+        !attachmentOpen ||
+        version !== panoramaVersion
+    ) return;
+
+    if (reducedMotion) {
+
+        assembleFilmStrip();
+        return;
+    }
+
+    const firstHold = 650;
+    const frameDuration = 1000;
+
+    for (
+        let index = 1;
+        index < filmFrames.length;
+        index++
+    ) {
+
+        scheduleFilmStep(
+
+            () => flipToFilmFrame(
+                index,
+                version
+            ),
+
+            firstHold +
+            (index - 1) * frameDuration,
+
+            version
+        );
+    }
+
+    const assemblyTime =
+        firstHold +
+        (filmFrames.length - 2) *
+        frameDuration +
+        1050;
+
+    scheduleFilmStep(
+
+        () => assembleFilmStrip(),
+
+        assemblyTime,
+
+        version
+    );
+}
+
+/* ORIGINAL PAGE5 OPEN ATTACHMENT ANIMATION */
+
+function openAttachment() {
+
+    if (
+        activeDrag ||
+        transitioning ||
+        attachmentOpen ||
+        expandedIndex !== null
+    ) return;
+
+    clearPanoramaTimers();
+
+    const version =
+        ++panoramaVersion;
+
+    const originalRect =
+        attachmentThumbnail.getBoundingClientRect();
+
+    attachmentOpen = true;
+
+    resetFilmFrames();
+
+    panoramaWindow.style.transition = "none";
+
+    panoramaWindow.style.left =
+        originalRect.left + "px";
+
+    panoramaWindow.style.top =
+        originalRect.top + "px";
+
+    panoramaWindow.style.width =
+        originalRect.width + "px";
+
+    panoramaWindow.style.height =
+        originalRect.height + "px";
+
+    panoramaWindow.classList.add("show");
+
+    panoramaWindow.inert = false;
+
+    panoramaWindow.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+    void panoramaWindow.offsetWidth;
+
+    panoramaWindow.style.transition = "";
+
+    updateAttachmentVisibility();
+
+    updateTypingBubbleVisibility();
+
+    requestAnimationFrame(() => {
+
+        if (
+            version !== panoramaVersion ||
+            !attachmentOpen
+        ) return;
+
+        positionPanorama();
+
+        scheduleFilmStep(() => {
+
+            filmImagesReady.then(() => {
+
+                if (
+                    version !== panoramaVersion ||
+                    !attachmentOpen
+                ) return;
+
+                positionPanorama();
+
+                panoramaClose.focus({
+                    preventScroll:true
+                });
+
+                startFilmSequence(version);
+            });
+
+        },650,version);
+    });
+}
+
+/* ORIGINAL PAGE5 CLOSE PANORAMA */
+
+function closePanorama(immediate = false) {
+
+    if (!attachmentOpen) return;
+
+    clearPanoramaTimers();
+
+    const version =
+        ++panoramaVersion;
+
+    attachmentOpen = false;
+
+    updateAttachmentVisibility();
+
+    updateTypingBubbleVisibility();
+
+    const originalRect =
+        attachmentThumbnail.getBoundingClientRect();
+
+    if (immediate) {
+
+        panoramaWindow.style.transition = "none";
+    }
+
+    resetFilmFrames();
+
+    panoramaWindow.style.left =
+        originalRect.left + "px";
+
+    panoramaWindow.style.top =
+        originalRect.top + "px";
+
+    panoramaWindow.style.width =
+        originalRect.width + "px";
+
+    panoramaWindow.style.height =
+        originalRect.height + "px";
+
+    panoramaWindow.classList.remove("show");
+
+    if (
+        panoramaWindow.contains(
+            document.activeElement
+        )
+    ) {
+
+        document.activeElement.blur();
+    }
+
+    panoramaWindow.inert = true;
+
+    panoramaWindow.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    if (immediate) {
+
+        void panoramaWindow.offsetWidth;
+
+        panoramaWindow.style.transition = "";
+
+    } else {
+
+        const timer = setTimeout(() => {
+
+            if (
+                version !== panoramaVersion ||
+                attachmentOpen
+            ) return;
+
+            resetFilmFrames();
+
+        },650);
+
+        panoramaTimers.push(timer);
+    }
+}
+
+/* ORIGINAL CLICK EVENTS */
+
+expandedPhotoClose.addEventListener(
+    "click",
+    event => {
+
+        event.stopPropagation();
+
+        closePhoto();
+    }
+);
+
+revealButton.addEventListener(
+    "click",
+    event => {
+
+        event.stopPropagation();
+
+        if (expandedIndex === null) return;
+
+        openDraft(expandedIndex);
+    }
+);
+
+draftsBack.addEventListener(
+    "click",
+    event => {
+
+        event.stopPropagation();
+
+        closeDraft(true);
+
+        if (expandedIndex !== null) {
+
+            revealButton.focus({
+                preventScroll:true
+            });
+        }
+    }
+);
+
+unsentAttachment.addEventListener(
+    "click",
+    event => {
+
+        event.stopPropagation();
+
+        openAttachment();
+    }
+);
+
+panoramaClose.addEventListener(
+    "click",
+    event => {
+
+        event.stopPropagation();
+
+        closePanorama();
+    }
+);
+
+/* ORIGINAL DRAGGING */
+
+function moveTab(tab,x,y,scale = 1) {
+
+    tab.style.transform =
+        `translate3d(${x}px,${y}px,0)
+         scale(${scale})`;
+}
+
+function clearTargets() {
+
+    targets.forEach(target => {
+
+        target.classList.remove(
+            "receiving",
+            "hovered",
+            "accepted"
+        );
+    });
+}
+
+function returnTab(tab) {
+
+    clearTimeout(
+        returnTimers.get(tab)
+    );
+
+    tab.classList.remove(
+        "dragging",
+        "absorbing"
+    );
+
+    tab.classList.add("returning");
+
+    moveTab(tab,0,0);
+
+    const timer = setTimeout(() => {
+
+        tab.classList.remove("returning");
+
+    },reducedMotion ? 0 : 580);
+
+    returnTimers.set(tab,timer);
+}
+
+function photographTouchesBubble(drag,dx,dy) {
+
+    const index =
+        drag.index;
+
+    const bubble =
+        targets[index].querySelector(".typing-bubble");
+
+    const bubbleRect =
+        bubble.getBoundingClientRect();
+
+    const photoRect =
+        drag.originalRect;
+
+    const isLeft =
+        index % 2 === 0;
+
+    const minimumMovement =
+        window.innerWidth <= 680 ? 12 : 20;
+
+    const correctDirection = isLeft
+
+        ? dx < -minimumMovement
+
+        : dx > minimumMovement;
+
+    if (!correctDirection) return false;
+
+    const bubbleCenterY =
+        bubbleRect.top +
+        bubbleRect.height / 2;
+
+    const movedTop =
+        photoRect.top + dy;
+
+    const movedBottom =
+        photoRect.bottom + dy;
+
+    if (
+        bubbleCenterY < movedTop - 28 ||
+        bubbleCenterY > movedBottom + 28
+    ) return false;
+
+    const relativeY = Math.max(
+        0,
+        Math.min(
+            1,
+            (bubbleCenterY - movedTop) /
+            photoRect.height
+        )
+    );
+
+    const slant =
+        index === 2 ? .0372 : .058;
+
+    const inset =
+        photoRect.width *
+        slant *
+        relativeY;
+
+    const movedLeft =
+        photoRect.left + dx + inset;
+
+    const movedRight =
+        photoRect.right + dx - inset;
+
+    const tolerance =
+        window.innerWidth <= 680 ? 20 : 36;
+
+    return (
+        movedLeft <= bubbleRect.right + tolerance &&
+        movedRight >= bubbleRect.left - tolerance
+    );
+}
+
+/* ORIGINAL ABSORPTION ANIMATION */
+
+function absorbPhotograph(
+    tab,
+    index,
+    originalRect
+) {
+
+    if (transitioning) return;
+
+    transitioning = true;
+
+    clearTargets();
+
+    targets[index].classList.add("accepted");
+
+    const bubbleRect =
+        targets[index]
+        .querySelector(".typing-bubble")
+        .getBoundingClientRect();
+
+    const finalScale = .08;
+
+    const destinationX =
+        bubbleRect.left +
+        bubbleRect.width / 2 -
+        originalRect.left -
+        originalRect.width / 2;
+
+    const destinationY =
+        bubbleRect.top +
+        bubbleRect.height / 2 -
+        originalRect.top -
+        originalRect.height * finalScale / 2;
+
+    tab.classList.remove("dragging");
+
+    tab.classList.add("absorbing");
+
+    void tab.offsetWidth;
+
+    moveTab(
+        tab,
+        destinationX,
+        destinationY,
+        finalScale
+    );
+
+    absorptionTimer = setTimeout(() => {
+
+        tab.style.transition = "none";
+
+        tab.classList.remove(
+            "absorbing",
+            "dragging",
+            "returning"
+        );
+
+        moveTab(tab,0,0);
+
+        void tab.offsetWidth;
+
+        tab.style.transition = "";
+
+        clearTargets();
+
+        transitioning = false;
+
+        openPhoto(index,false,true);
+
+    },reducedMotion ? 0 : 450);
+}
+
+/* ORIGINAL CLICK AND DRAG INTERACTIONS */
+
+tabs.forEach((tab,index) => {
+
+    tab.addEventListener(
+        "pointerdown",
+        event => {
+
+            if (
+                transitioning ||
+                activeDrag ||
+                event.button !== 0
+            ) return;
+
+            event.preventDefault();
+
+            if (attachmentOpen) {
+
+                closePanorama(true);
+            }
+
+            if (expandedIndex !== null) {
+
+                closePhoto(true);
+            }
+
+            clearTimeout(
+                returnTimers.get(tab)
+            );
+
+            tab.classList.remove("returning");
+
+            tab.style.transition = "none";
+
+            moveTab(tab,0,0);
+
+            const originalRect =
+                tab.getBoundingClientRect();
+
+            tab.style.transition = "";
+
+            activeDrag = {
+                tab,
+                index,
+                pointerId: event.pointerId,
+                startX: event.clientX,
+                startY: event.clientY,
+                originalRect,
+                distance: 0,
+                dragging: false
+            };
+
+            tab.setPointerCapture(
+                event.pointerId
+            );
+        }
+    );
+
+    tab.addEventListener(
+        "pointermove",
+        event => {
+
+            if (
+                !activeDrag ||
+                activeDrag.tab !== tab ||
+                activeDrag.pointerId !== event.pointerId
+            ) return;
+
+            const dx =
+                event.clientX - activeDrag.startX;
+
+            const dy =
+                event.clientY - activeDrag.startY;
+
+            activeDrag.distance =
+                Math.max(
+                    activeDrag.distance,
+                    Math.hypot(dx,dy)
+                );
+
+            if (
+                activeDrag.distance < 8
+            ) return;
+
+            event.preventDefault();
+
+            if (!activeDrag.dragging) {
+
+                activeDrag.dragging = true;
+
+                tab.classList.add("dragging");
+
+                targets[index].classList.add(
+                    "receiving"
+                );
+            }
+
+            moveTab(tab,dx,dy);
+
+            targets[index].classList.toggle(
+                "hovered",
+
+                photographTouchesBubble(
+                    activeDrag,
+                    dx,
+                    dy
+                )
+            );
+        }
+    );
+
+    tab.addEventListener(
+        "pointerup",
+        event => {
+
+            if (
+                !activeDrag ||
+                activeDrag.tab !== tab ||
+                activeDrag.pointerId !== event.pointerId
+            ) return;
+
+            const drag =
+                activeDrag;
+
+            const dx =
+                event.clientX - drag.startX;
+
+            const dy =
+                event.clientY - drag.startY;
+
+            activeDrag = null;
+
+            if (
+                tab.hasPointerCapture(
+                    event.pointerId
+                )
+            ) {
+
+                tab.releasePointerCapture(
+                    event.pointerId
+                );
+            }
+
+            if (
+                !drag.dragging &&
+                Math.hypot(dx,dy) < 8
+            ) {
+
+                clearTargets();
+
+                moveTab(tab,0,0);
+
+                openPhoto(index);
+
+                return;
+            }
+
+            if (
+                photographTouchesBubble(
+                    drag,
+                    dx,
+                    dy
+                )
+            ) {
+
+                absorbPhotograph(
+                    tab,
+                    index,
+                    drag.originalRect
+                );
+
+            } else {
+
+                clearTargets();
+
+                returnTab(tab);
+            }
+        }
+    );
+
+    function cancelDrag() {
+
+        if (
+            !activeDrag ||
+            activeDrag.tab !== tab
+        ) return;
+
+        activeDrag = null;
+
+        clearTargets();
+
+        returnTab(tab);
+    }
+
+    tab.addEventListener(
+        "pointercancel",
+        cancelDrag
+    );
+
+    tab.addEventListener(
+        "lostpointercapture",
+        cancelDrag
+    );
+
+    tab.addEventListener(
+        "keydown",
+        event => {
+
+            if (
+                event.key === "Enter" ||
+                event.key === " "
+            ) {
+
+                event.preventDefault();
+
+                if (!event.repeat) {
+
+                    if (attachmentOpen) {
+
+                        closePanorama(true);
+                    }
+
+                    openPhoto(index,true);
+                }
+            }
+        }
+    );
+});
+
+/* ORIGINAL TYPING BUBBLE CLICKS */
+
+targets.forEach((target,index) => {
+
+    target.addEventListener(
+        "click",
+        () => {
+
+            if (
+                attachmentOpen ||
+                transitioning ||
+                activeDrag
+            ) return;
+
+            if (expandedIndex === index) {
+
+                openDraft(index);
+
+            } else {
+
+                openPhoto(
+                    index,
+                    false,
+                    true
+                );
+            }
+        }
+    );
+});
+
+/* CLICK OUTSIDE TO CLOSE */
+
+screen.addEventListener(
+    "click",
+    event => {
+
+        if (attachmentOpen) {
+
+            if (
+                !event.target.closest(".panorama-window") &&
+                !event.target.closest(".unsent-attachment")
+            ) {
+
+                closePanorama();
+            }
+
+            return;
+        }
+
+        const clickedOutside =
+
+            !event.target.closest(
+                ".expanded-photo"
+            ) &&
+
+            !event.target.closest(
+                ".floating-draft"
+            ) &&
+
+            !event.target.closest(
+                ".panorama-window"
+            ) &&
+
+            !event.target.closest("button") &&
+
+            !event.target.closest("a");
+
+        if (!clickedOutside) return;
+
+        if (expandedIndex !== null) {
+
+            closePhoto();
+        }
+    }
+);
+
+/* ESCAPE KEY */
+
+window.addEventListener(
+    "keydown",
+    event => {
+
+        if (event.key !== "Escape") return;
+
+        if (attachmentOpen) {
+
+            closePanorama();
+
+        } else if (draftsOpen) {
+
+            closeDraft(true);
+
+        } else if (expandedIndex !== null) {
+
+            closePhoto();
+        }
+    }
+);
+
+/* RESPONSIVE POSITIONING */
+
+window.addEventListener(
+    "resize",
+    () => {
+
+        if (attachmentOpen) {
+
+            positionPanorama();
+        }
+
+        if (expandedIndex !== null) {
+
+            if (expandedIndex === 2) {
+
+                expandedPhoto.style.transition =
+                    "none";
+
+                positionExpandedPhoto(
+                    expandedIndex
+                );
+
+                expandedPhoto.style.transform =
+                    "none";
+
+                void expandedPhoto.offsetWidth;
+
+                expandedPhoto.style.transition = "";
+
+            } else {
+
+                positionExpandedPhoto(
+                    expandedIndex
+                );
+            }
+
+            if (draftsOpen) {
+
+                if (
+                    floatingDraft.classList.contains(
+                        "visual-mode"
+                    )
+                ) {
+
+                    if (visualAssembled) {
+
+                        layoutNaturalCollage(true);
+
+                    } else if (visualFrames.length) {
+
+                        layoutSingleVisual(
+                            visualIndex,
+                            true
+                        );
+
+                    } else {
+
+                        visualBodyHeight =
+                            Math.min(
+                                floatingDraft.offsetWidth,
+                                getAvailableDraftHeight()
+                            );
+
+                        draftVisual.style.height =
+                            visualBodyHeight + "px";
+                    }
+                }
+
+                positionDraft();
+            }
+        }
+
+        updateTypingBubbleVisibility();
+    }
+);
+
+if (
+    document.fonts &&
+    document.fonts.ready
+) {
+
+    document.fonts.ready.then(() => {
+
+        if (draftsOpen) {
+
+            positionDraft();
+        }
+    });
+}
+
+/* RESET WHEN LEAVING THE PAGE */
+
+window.addEventListener(
+    "pagehide",
+    () => {
+
+        clearTimeout(revealTimer);
+        clearTimeout(absorptionTimer);
+
+        clearPanoramaTimers();
+
+        stopVisualAnimation();
+
+        closePanorama(true);
+        closePhoto(true);
+
+        resetVisualDraft();
+        resetFilmFrames();
+
+        activeDrag = null;
+        transitioning = false;
+
+        tabs.forEach(tab => {
+
+            clearTimeout(
+                returnTimers.get(tab)
+            );
+
+            tab.style.transition = "none";
+
+            tab.classList.remove(
+                "dragging",
+                "absorbing",
+                "returning"
+            );
+
+            moveTab(tab,0,0);
+
+            void tab.offsetWidth;
+
+            tab.style.transition = "";
+        });
+
+        clearTargets();
+
+        updateTypingBubbleVisibility();
+    }
+);
+
+window.addEventListener(
+    "pageshow",
+    () => {
+
+        updateTypingBubbleVisibility();
+    }
+);
+
+/* PREVENT NATIVE IMAGE DRAGGING */
+
+document.addEventListener(
+    "dragstart",
+    event => event.preventDefault()
+);
+
+</script>
+
+</body>
+</html>

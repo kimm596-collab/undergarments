@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+
+<link rel="preload" as="image" href="morningafter.jpg">
+<link rel="preload" as="image" href="pink-lace.png">
+
+<title>UNDERGARMENTS</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    --background: #000000;
+    --incoming: #c82d76;
+    --outgoing: #c82d76;
+    --accent-pink: #e63f8f;
+    --secondary: #9f9f9f;
+
+    --message-size: 18px;
+    --side-padding: 27px;
+    --header-height: 126px;
+    --composer-height: 57px;
+
+    --lace-darkness: 0.30;
+
+    --tail-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M8 0H20V12C14 12 10 20 1 21C0 21 0 20 1 19C6 14 8 8 8 0Z' fill='black'/%3E%3C/svg%3E");
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--background);
+}
+
+body {
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Text",
+        "Helvetica Neue",
+        Helvetica,
+        Arial,
+        sans-serif;
+
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+button, textarea {
+    font-family: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* FULL SCREEN CONVERSATION */
+
+.conversation {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    background: var(--background);
+    color: #fff;
+    overflow: hidden;
+
+    animation: arrival .65s ease both;
+}
+
+@keyframes arrival {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* CONTACT HEADER */
+
+.contact-header {
+    position: relative;
+    flex-shrink: 0;
+
+    width: 100%;
+    height: var(--header-height);
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding-top: 30px;
+
+    background: var(--background);
+
+    z-index: 20;
+}
+
+.contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar {
+    position: relative;
+
+    width: 54px;
+    height: 54px;
+
+    border-radius: 50%;
+    background: #171717;
+
+    overflow: hidden;
+
+    z-index: 2;
+}
+
+.avatar svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+}
+
+.contact-name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 116px;
+
+    margin-top: -3px;
+    padding: 7px 18px;
+
+    background: #000000;
+    border: 1px solid #343434;
+    border-radius: 24px;
+
+    font-size: 18px;
+    font-weight: 650;
+    line-height: 1.1;
+
+    text-align: center;
+    color: #fff;
+}
+
+/* SCROLLABLE CONVERSATION */
+
+.messages {
+    position: relative;
+
+    flex: 1;
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 0 var(--side-padding) 22px;
+
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+}
+
+.messages::-webkit-scrollbar {
+    display: none;
+}
+
+.message-thread {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+
+    width: 100%;
+
+    padding-top: 83px;
+}
+
+.conversation-date {
+    text-align: center;
+
+    color: var(--secondary);
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+
+    margin-bottom: 28px;
+}
+
+/* MESSAGE ROWS */
+
+.message-row {
+    position: relative;
+
+    display: flex;
+    align-items: flex-end;
+
+    width: 100%;
+
+    margin-bottom: 5px;
+}
+
+.message-row.incoming {
+    justify-content: flex-start;
+}
+
+.message-row.outgoing {
+    justify-content: flex-end;
+}
+
+/* MESSAGE BUBBLES */
+
+.bubble {
+    position: relative;
+
+    width: fit-content;
+    max-width: min(46%, 610px);
+
+    padding: 10px 17px;
+
+    border-radius: 21px;
+
+    font-size: var(--message-size);
+    font-weight: 400;
+    line-height: 1.32;
+    letter-spacing: -.1px;
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+
+    color: #fff;
+}
+
+.incoming .bubble {
+    background: var(--incoming);
+}
+
+.outgoing .bubble {
+    background: var(--outgoing);
+}
+
+/* CURVED MESSAGE TAILS */
+
+.bubble.tail::after {
+    content: "";
+
+    position: absolute;
+
+    width: 19px;
+    height: 21px;
+
+    bottom: -5px;
+
+    background-color: inherit;
+
+    pointer-events: none;
+
+    -webkit-mask-image: var(--tail-shape);
+    mask-image: var(--tail-shape);
+
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+.incoming .bubble.tail::after {
+    left: -2px;
+}
+
+.outgoing .bubble.tail::after {
+    right: -2px;
+    transform: scaleX(-1);
+}
+
+/* PHOTO MESSAGE */
+
+.photo-row {
+    margin-top: 0;
+    margin-bottom: 13px;
+}
+
+.photo-message {
+    position: relative;
+    display: block;
+
+    width: min(29vw, 420px);
+    max-width: 100%;
+
+    padding: 0;
+    border: 0;
+
+    background: transparent;
+
+    border-radius: 8px;
+
+    cursor: zoom-in;
+
+    outline: none;
+    box-shadow: none;
+
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.photo-message:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.photo-message:focus-visible {
+    outline: 1px solid #777;
+    outline-offset: 4px;
+}
+
+.photo-message > img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    border-radius: 8px;
+
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+.photo-message::after {
+    content: "";
+
+    position: absolute;
+
+    left: -2px;
+    bottom: -5px;
+
+    width: 19px;
+    height: 21px;
+
+    background-image: url("morningafter.jpg");
+
+    background-size: min(29vw, 420px) auto;
+    background-position: left bottom;
+
+    -webkit-mask-image: var(--tail-shape);
+    mask-image: var(--tail-shape);
+
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+
+    pointer-events: none;
+}
+
+/* PHOTO VIEWER */
+
+.photo-viewer {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+    max-height: none;
+
+    margin: 0;
+    padding: 34px;
+
+    border: 0;
+    outline: none;
+
+    background: rgba(0,0,0,.44);
+
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+
+    transition: opacity .32s ease;
+
+    cursor: zoom-out;
+
+    z-index: 1000;
+}
+
+.photo-viewer,
+.photo-viewer:focus,
+.photo-viewer:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.photo-viewer::backdrop {
+    background: transparent;
+}
+
+.photo-viewer:not([open]) {
+    display: none;
+}
+
+.photo-viewer.active {
+    opacity: 1;
+}
+
+.enlarged-photo {
+    display: block;
+
+    width: auto;
+    height: auto;
+
+    max-width: 48vw;
+
+    max-height: 55vh;
+    max-height: 55dvh;
+
+    object-fit: contain;
+
+    border: 0;
+    outline: none;
+
+    border-radius: 3px;
+
+    box-shadow: 0 15px 45px rgba(0,0,0,.25);
+
+    transform: scale(.96);
+
+    opacity: 0;
+
+    transition:
+        transform .35s cubic-bezier(.22,1,.36,1),
+        opacity .28s ease;
+
+    cursor: default;
+
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.enlarged-photo:focus,
+.enlarged-photo:focus-visible {
+    outline: none;
+    box-shadow: 0 15px 45px rgba(0,0,0,.25);
+}
+
+.photo-viewer.active .enlarged-photo {
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* USER MESSAGES */
+
+#userMessages {
+    width: 100%;
+}
+
+#userMessages:not(:empty) {
+    margin-top: 15px;
+}
+
+.delivery-status {
+    text-align: right;
+
+    padding-right: 17px;
+
+    margin-top: 7px;
+    margin-bottom: 8px;
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+
+    color: var(--secondary);
+}
+
+.new-message {
+    animation: messageArrival .2s ease both;
+}
+
+@keyframes messageArrival {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SOLID PINK TYPING INDICATOR */
+
+.typing-row {
+    position: relative;
+
+    display: flex;
+    justify-content: flex-start;
+
+    width: 100%;
+
+    margin-top: 10px;
+    margin-bottom: 12px;
+
+    animation: typingArrival .2s ease both;
+}
+
+.typing-bubble {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    width: 72px;
+    height: 37px;
+
+    background: var(--outgoing);
+
+    border-radius: 23px;
+}
+
+.typing-bubble::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -4px;
+
+    width: 12px;
+    height: 12px;
+
+    background: var(--outgoing);
+
+    border-radius: 50%;
+}
+
+.typing-bubble::after {
+    content: "";
+
+    position: absolute;
+
+    left: -5px;
+    bottom: -10px;
+
+    width: 6px;
+    height: 6px;
+
+    background: var(--outgoing);
+
+    border-radius: 50%;
+}
+
+.typing-dot {
+    position: relative;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: rgba(255,235,246,.65);
+
+    animation: typingPulse 1.25s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: .17s;
+}
+
+.typing-dot:nth-child(3) {
+    animation-delay: .34s;
+}
+
+@keyframes typingPulse {
+
+    0%, 60%, 100% {
+        background: rgba(255,235,246,.45);
+        transform: scale(.9);
+    }
+
+    30% {
+        background: rgba(255,245,250,.95);
+        transform: scale(1.06);
+    }
+}
+
+@keyframes typingArrival {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.typing-row.disappearing {
+    animation: typingDisappear .25s ease forwards;
+}
+
+@keyframes typingDisappear {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* BOTTOM MESSAGE COMPOSER */
+
+.composer {
+    position: relative;
+
+    display: flex;
+    align-items: flex-end;
+    flex-shrink: 0;
+
+    gap: 13px;
+
+    width: 100%;
+    min-height: var(--composer-height);
+
+    padding:
+        7px
+        13px
+        calc(10px + env(safe-area-inset-bottom, 0px));
+
+    background: var(--background);
+
+    z-index: 25;
+}
+
+.composer-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    width: 41px;
+    height: 41px;
+
+    border: 1px solid #353535;
+    border-radius: 50%;
+
+    background: #000000;
+
+    color: #ededed;
+
+    pointer-events: none;
+}
+
+.composer-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.input-container {
+    position: relative;
+
+    display: flex;
+    align-items: flex-end;
+
+    flex: 1;
+
+    min-width: 0;
+    min-height: 41px;
+
+    padding: 3px 11px 3px 15px;
+
+    border: 1px solid #383838;
+    border-radius: 23px;
+
+    background: #000000;
+}
+
+.message-input {
+    display: block;
+
+    flex: 1;
+    min-width: 0;
+
+    height: 33px;
+    max-height: 120px;
+
+    padding: 6px 0;
+
+    border: 0;
+    outline: 0;
+
+    resize: none;
+
+    background: transparent;
+
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 400;
+
+    line-height: 21px;
+
+    color: #fff;
+
+    caret-color: var(--accent-pink);
+
+    overflow-y: auto;
+}
+
+.message-input::placeholder {
+    color: #747474;
+    opacity: 1;
+}
+
+.input-container.empty:not(:focus-within)::before {
+    content: "";
+
+    position: absolute;
+
+    left: 15px;
+    top: 10px;
+
+    width: 2px;
+    height: 21px;
+
+    background: var(--accent-pink);
+
+    border-radius: 1px;
+
+    pointer-events: none;
+
+    animation: cursorBlink 1s steps(1) infinite;
+}
+
+@keyframes cursorBlink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+.audio-icon {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 29px;
+    height: 33px;
+
+    margin-right: 2px;
+
+    color: #818181;
+
+    pointer-events: none;
+}
+
+.audio-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.send-button {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 29px;
+    height: 29px;
+
+    margin-bottom: 2px;
+
+    flex-shrink: 0;
+
+    background: var(--outgoing);
+
+    border: 0;
+    border-radius: 50%;
+
+    color: #fff;
+
+    cursor: pointer;
+}
+
+.send-button svg {
+    width: 19px;
+    height: 19px;
+}
+
+.send-button:active {
+    transform: scale(.94);
+}
+
+/* VINTAGE IOS ACTION SHEET */
+
+.action-sheet-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0,0,0,.18);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity .22s ease;
+
+    z-index: 2000;
+}
+
+.action-sheet-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.action-sheet {
+    position: absolute;
+
+    left: 50%;
+
+    bottom: calc(
+        18px + env(safe-area-inset-bottom, 0px)
+    );
+
+    transform:
+        translateX(-50%)
+        translateY(20px);
+
+    width: min(92vw, 380px);
+
+    opacity: 0;
+
+    transition:
+        transform .28s ease,
+        opacity .28s ease;
+}
+
+.action-sheet-overlay.active .action-sheet {
+    transform:
+        translateX(-50%)
+        translateY(0);
+
+    opacity: 1;
+}
+
+/* NATURAL FLORAL LACE BUTTONS */
+
+/* No mirrored patterns.
+   No repeating tiles.
+   No cropped letter shapes. */
+
+.sheet-group {
+    position: relative;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    border-radius: 22px;
+
+    background-color: var(--outgoing);
+
+    background-image: url("pink-lace.png");
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.14),
+        inset 0 -1px 0 rgba(0,0,0,.12),
+        0 10px 30px rgba(0,0,0,.18);
+}
+
+/* DIFFERENT CROPS OF THE SAME LACE FABRIC */
+
+.sheet-group:first-child {
+    background-position: center 35%;
+}
+
+.sheet-group:last-child {
+    background-position: center 70%;
+}
+
+/* SUBTLE DARK PINK OVERLAY */
+
+.sheet-group::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: rgba(
+        65,
+        0,
+        29,
+        var(--lace-darkness)
+    );
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+/* VERY SUBTLE VINTAGE GLASS FINISH */
+
+.sheet-group::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        180deg,
+        rgba(255,255,255,.07) 0%,
+        transparent 45%,
+        rgba(0,0,0,.06) 100%
+    );
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+/* ORIGINAL IOS BUTTON TYPOGRAPHY */
+
+.sheet-option {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    min-height: 68px;
+
+    padding: 18px 24px;
+
+    border: 0;
+
+    background: transparent;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Helvetica Neue",
+        Helvetica,
+        Arial,
+        sans-serif;
+
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.2;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    text-shadow:
+        0 1px 3px rgba(50,0,20,.55);
+
+    transition: background .12s ease;
+
+    z-index: 1;
+}
+
+.sheet-option + .sheet-option {
+    border-top: 1px solid rgba(255,255,255,.16);
+}
+
+.sheet-option.destructive {
+    color: #fff5fa;
+    font-weight: 400;
+}
+
+.sheet-option.cancel {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.sheet-spacer {
+    height: 12px;
+}
+
+.sheet-option:hover {
+    background: rgba(255,255,255,.045);
+}
+
+.sheet-option:active {
+    background: rgba(0,0,0,.12);
+}
+
+.sheet-option:focus-visible,
+.send-button:focus-visible,
+.photo-message:focus-visible {
+    outline: 1px solid #999;
+    outline-offset: 4px;
+}
+
+/* PAGE TRANSITION */
+
+.conversation.fade-out {
+    animation: leavePage .8s ease forwards;
+}
+
+@keyframes leavePage {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* MOBILE */
+
+@media (max-width: 680px) {
+
+    :root {
+        --message-size: 16px;
+        --side-padding: 16px;
+        --header-height: 117px;
+        --composer-height: 53px;
+    }
+
+    .contact-header {
+        padding-top: calc(
+            23px + env(safe-area-inset-top, 0px)
+        );
+
+        height: calc(
+            var(--header-height)
+            + env(safe-area-inset-top, 0px)
+        );
+    }
+
+    .avatar {
+        width: 48px;
+        height: 48px;
+    }
+
+    .contact-name {
+        min-width: 103px;
+        font-size: 16px;
+        padding: 6px 15px;
+    }
+
+    .message-thread {
+        padding-top: 58px;
+    }
+
+    .conversation-date {
+        font-size: 12px;
+        margin-bottom: 20px;
+    }
+
+    .bubble {
+        max-width: 82%;
+        padding: 9px 13px;
+        border-radius: 19px;
+    }
+
+    .photo-row {
+        margin-top: 0;
+    }
+
+    .photo-message {
+        width: 72%;
+        max-width: 310px;
+        border-radius: 8px;
+    }
+
+    .photo-message > img {
+        border-radius: 8px;
+    }
+
+    .photo-message::after {
+        background-size: 310px auto;
+    }
+
+    .photo-viewer {
+        padding: 18px;
+    }
+
+    .enlarged-photo {
+        max-width: 76vw;
+        max-height: 55vh;
+        max-height: 55dvh;
+        border-radius: 3px;
+    }
+
+    .delivery-status {
+        font-size: 12px;
+    }
+
+    .composer {
+        gap: 8px;
+
+        padding:
+            7px
+            11px
+            calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .composer-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .composer-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .input-container {
+        min-height: 35px;
+        padding: 2px 8px 2px 12px;
+    }
+
+    .message-input {
+        height: 29px;
+        font-size: 16px;
+        line-height: 21px;
+        padding: 4px 0;
+    }
+
+    .input-container.empty:not(:focus-within)::before {
+        top: 7px;
+        left: 12px;
+    }
+
+    .audio-icon {
+        height: 29px;
+        width: 25px;
+    }
+
+    .audio-icon svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .send-button {
+        width: 25px;
+        height: 25px;
+    }
+
+    .typing-bubble {
+        width: 64px;
+        height: 34px;
+    }
+
+    .action-sheet {
+        width: calc(100vw - 20px);
+
+        bottom: calc(
+            10px + env(safe-area-inset-bottom, 0px)
+        );
+    }
+
+    .sheet-group {
+        border-radius: 18px;
+    }
+
+    .sheet-option {
+        min-height: 62px;
+        font-size: 18px;
+        padding: 16px 20px;
+    }
+
+    .sheet-spacer {
+        height: 10px;
+    }
+}
+
+/* SHORT DESKTOP */
+
+@media (min-width: 681px) and (max-height: 650px) {
+
+    :root {
+        --header-height: 118px;
+    }
+
+    .message-thread {
+        padding-top: 57px;
+    }
+
+    .conversation-date {
+        margin-bottom: 18px;
+    }
+
+    .photo-message {
+        width: min(27vw, 350px);
+    }
+
+    .photo-message::after {
+        background-size: min(27vw, 350px) auto;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .conversation,
+    .new-message,
+    .typing-row,
+    .typing-row.disappearing,
+    .typing-dot,
+    .input-container::before {
+        animation: none;
+    }
+
+    .conversation.fade-out {
+        animation: none;
+        opacity: 0;
+    }
+
+    .photo-viewer,
+    .enlarged-photo,
+    .action-sheet-overlay,
+    .action-sheet,
+    .sheet-option {
+        transition: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="conversation" id="conversation">
+
+    <header class="contact-header">
+
+        <div class="contact">
+
+            <div class="avatar">
+
+                <svg viewBox="0 0 64 64"
+                     aria-hidden="true">
+
+                    <circle
+                        cx="32"
+                        cy="23"
+                        r="11.5"
+                        fill="#ffffff"/>
+
+                    <ellipse
+                        cx="32"
+                        cy="56"
+                        rx="23"
+                        ry="14"
+                        fill="#ffffff"/>
+
+                </svg>
+
+            </div>
+
+            <div class="contact-name">
+                Unknown
+            </div>
+
+        </div>
+
+    </header>
+
+    <section class="messages"
+             id="messages"
+             role="log"
+             aria-label="Fictional conversation with Unknown">
+
+        <div class="message-thread">
+
+            <div class="conversation-date">
+                Today
+            </div>
+
+            <!-- PHOTO MESSAGE ONLY -->
+
+            <div class="message-row incoming photo-row">
+
+                <button class="photo-message"
+                        id="photoButton"
+                        type="button"
+                        aria-label="Enlarge photograph">
+
+                    <img src="morningafter.jpg"
+                         id="receivedPhoto"
+                         alt="Photograph sent by Unknown"
+                         loading="eager">
+
+                </button>
+
+            </div>
+
+            <div id="userMessages"></div>
+
+            <!-- SOLID PINK TYPING INDICATOR -->
+
+            <div class="typing-row"
+                 id="typingIndicator"
+                 aria-label="Unknown is typing"
+                 hidden>
+
+                <div class="typing-bubble"
+                     aria-hidden="true">
+
+                    <span class="typing-dot"></span>
+                    <span class="typing-dot"></span>
+                    <span class="typing-dot"></span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <form class="composer" id="composer">
+
+        <div class="composer-icon"
+             aria-hidden="true">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round">
+
+                <path d="M12 4v16M4 12h16"/>
+
+            </svg>
+
+        </div>
+
+        <div class="input-container empty"
+             id="inputContainer">
+
+            <textarea
+                class="message-input"
+                id="messageInput"
+                placeholder="iMessage"
+                aria-label="Write a response"
+                rows="1"
+                maxlength="2000"
+                autocomplete="off"
+                spellcheck="true"
+                enterkeyhint="send"></textarea>
+
+            <div class="audio-icon"
+                 id="audioIcon"
+                 aria-hidden="true">
+
+                <svg viewBox="0 0 28 28"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round">
+
+                    <path d="M3 12v4"/>
+                    <path d="M8 8v12"/>
+                    <path d="M13 4v20"/>
+                    <path d="M18 8v12"/>
+                    <path d="M23 11v6"/>
+
+                </svg>
+
+            </div>
+
+            <button class="send-button"
+                    id="sendButton"
+                    type="submit"
+                    aria-label="Send message"
+                    hidden>
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M12 20V4"/>
+                    <path d="M5 11l7-7 7 7"/>
+
+                </svg>
+
+            </button>
+
+        </div>
+
+        <div class="composer-icon"
+             aria-hidden="true">
+
+            <svg viewBox="0 0 24 24">
+
+                <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    fill="#ededed"/>
+
+                <circle
+                    cx="8.5"
+                    cy="9"
+                    r="1.25"
+                    fill="#282828"/>
+
+                <circle
+                    cx="15.5"
+                    cy="9"
+                    r="1.25"
+                    fill="#282828"/>
+
+                <path
+                    d="M7 13q5 7 10 0Z"
+                    fill="#282828"/>
+
+            </svg>
+
+        </div>
+
+    </form>
+
+</main>
+
+<!-- PHOTO VIEWER -->
+
+<dialog class="photo-viewer"
+        id="photoViewer"
+        aria-label="Enlarged photograph. Click outside or press Escape to close.">
+
+    <img class="enlarged-photo"
+         id="enlargedPhoto"
+         src="morningafter.jpg"
+         alt="Enlarged photograph sent by Unknown">
+
+</dialog>
+
+<!-- FLORAL LACE VINTAGE IOS ACTION SHEET -->
+
+<div class="action-sheet-overlay"
+     id="actionSheetOverlay"
+     hidden>
+
+    <div class="action-sheet"
+         role="dialog"
+         aria-modal="true"
+         aria-label="Conversation actions">
+
+        <div class="sheet-group">
+
+            <button class="sheet-option destructive"
+                    id="closeConversationOption"
+                    type="button">
+
+                Close Conversation
+
+            </button>
+
+        </div>
+
+        <div class="sheet-spacer"></div>
+
+        <div class="sheet-group">
+
+            <button class="sheet-option cancel"
+                    id="cancelSheetButton"
+                    type="button">
+
+                Cancel
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const conversation =
+    document.getElementById("conversation");
+
+const messages =
+    document.getElementById("messages");
+
+const userMessages =
+    document.getElementById("userMessages");
+
+const composer =
+    document.getElementById("composer");
+
+const inputContainer =
+    document.getElementById("inputContainer");
+
+const messageInput =
+    document.getElementById("messageInput");
+
+const audioIcon =
+    document.getElementById("audioIcon");
+
+const sendButton =
+    document.getElementById("sendButton");
+
+const typingIndicator =
+    document.getElementById("typingIndicator");
+
+const photoButton =
+    document.getElementById("photoButton");
+
+const photoViewer =
+    document.getElementById("photoViewer");
+
+const actionSheetOverlay =
+    document.getElementById("actionSheetOverlay");
+
+const closeConversationOption =
+    document.getElementById("closeConversationOption");
+
+const cancelSheetButton =
+    document.getElementById("cancelSheetButton");
+
+let conversationStarted = false;
+let navigating = false;
+let photoClosing = false;
+let savedScrollPosition = 0;
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+/* PHOTO OPEN */
+
+function openPhoto() {
+
+    if (
+        photoViewer.open ||
+        photoClosing ||
+        navigating
+    ) return;
+
+    savedScrollPosition = messages.scrollTop;
+
+    messageInput.blur();
+
+    photoViewer.showModal();
+
+    requestAnimationFrame(() => {
+
+        requestAnimationFrame(() => {
+
+            if (
+                photoViewer.open &&
+                !photoClosing
+            ) {
+
+                photoViewer.classList.add("active");
+
+            }
+
+        });
+
+    });
+}
+
+/* PHOTO CLOSE */
+
+function closePhoto() {
+
+    if (
+        !photoViewer.open ||
+        photoClosing
+    ) return;
+
+    photoClosing = true;
+
+    photoViewer.classList.remove("active");
+
+    setTimeout(() => {
+
+        photoViewer.close();
+
+        messages.scrollTop = savedScrollPosition;
+
+        photoClosing = false;
+
+        photoButton.focus({
+            preventScroll: true
+        });
+
+    }, reducedMotion ? 0 : 350);
+}
+
+photoButton.addEventListener(
+    "click",
+    openPhoto
+);
+
+photoViewer.addEventListener("click", event => {
+
+    if (event.target === photoViewer) {
+
+        closePhoto();
+
+    }
+
+});
+
+photoViewer.addEventListener("cancel", event => {
+
+    event.preventDefault();
+
+    closePhoto();
+
+});
+
+/* SCROLL */
+
+function scrollToLatest(smooth = true) {
+
+    requestAnimationFrame(() => {
+
+        if (photoViewer.open) return;
+
+        if (
+            messages.scrollHeight >
+            messages.clientHeight
+        ) {
+
+            messages.scrollTo({
+
+                top: messages.scrollHeight,
+
+                behavior:
+                    smooth && !reducedMotion
+                    ? "smooth"
+                    : "auto"
+
+            });
+
+        }
+
+    });
+}
+
+/* INPUT FOCUS */
+
+window.addEventListener("load", () => {
+
+    messages.scrollTop = 0;
+
+    if (
+        window.matchMedia("(pointer: fine)").matches
+        && !photoViewer.open
+    ) {
+
+        messageInput.focus({
+            preventScroll: true
+        });
+
+    }
+
+});
+
+inputContainer.addEventListener("click", event => {
+
+    if (!event.target.closest("button")) {
+
+        messageInput.focus({
+            preventScroll: true
+        });
+
+    }
+
+});
+
+/* INPUT SIZE */
+
+function updateInput() {
+
+    const hasText =
+        messageInput.value.trim().length > 0;
+
+    inputContainer.classList.toggle(
+        "empty",
+        messageInput.value.length === 0
+    );
+
+    sendButton.hidden = !hasText;
+
+    sendButton.disabled = !hasText;
+
+    audioIcon.hidden = hasText;
+
+    messageInput.style.height = "auto";
+
+    const minimumHeight =
+        window.innerWidth <= 680
+        ? 29
+        : 33;
+
+    messageInput.style.height =
+        Math.min(
+
+            Math.max(
+                messageInput.scrollHeight,
+                minimumHeight
+            ),
+
+            120
+
+        ) + "px";
+}
+
+messageInput.addEventListener(
+    "input",
+    updateInput
+);
+
+/* USER MESSAGE */
+
+function addOutgoingMessage(text) {
+
+    const previousDelivery =
+        userMessages.querySelector(".delivery-status");
+
+    if (previousDelivery) {
+
+        previousDelivery.remove();
+
+    }
+
+    userMessages
+        .querySelectorAll(".bubble.tail")
+        .forEach(bubble => {
+
+            bubble.classList.remove("tail");
+
+        });
+
+    const row =
+        document.createElement("div");
+
+    row.className =
+        "message-row outgoing new-message";
+
+    const bubble =
+        document.createElement("div");
+
+    bubble.className =
+        "bubble tail";
+
+    bubble.textContent = text;
+
+    row.appendChild(bubble);
+
+    userMessages.appendChild(row);
+
+    const delivery =
+        document.createElement("div");
+
+    delivery.className =
+        "delivery-status";
+
+    delivery.textContent =
+        "Delivered";
+
+    userMessages.appendChild(delivery);
+
+    scrollToLatest();
+}
+
+/* WAIT */
+
+function wait(milliseconds) {
+
+    return new Promise(resolve => {
+
+        setTimeout(resolve, milliseconds);
+
+    });
+}
+
+/* TYPING */
+
+function showTyping() {
+
+    typingIndicator.classList.remove(
+        "disappearing"
+    );
+
+    typingIndicator.hidden = false;
+
+    scrollToLatest();
+}
+
+async function hideTyping() {
+
+    typingIndicator.classList.add(
+        "disappearing"
+    );
+
+    await wait(
+        reducedMotion ? 0 : 250
+    );
+
+    typingIndicator.hidden = true;
+
+    typingIndicator.classList.remove(
+        "disappearing"
+    );
+}
+
+/* ACTION SHEET */
+
+function openActionSheet() {
+
+    actionSheetOverlay.hidden = false;
+
+    requestAnimationFrame(() => {
+
+        requestAnimationFrame(() => {
+
+            actionSheetOverlay.classList.add(
+                "active"
+            );
+
+        });
+
+    });
+}
+
+function closeActionSheet() {
+
+    actionSheetOverlay.classList.remove(
+        "active"
+    );
+
+    setTimeout(() => {
+
+        actionSheetOverlay.hidden = true;
+
+    }, reducedMotion ? 0 : 220);
+}
+
+actionSheetOverlay.addEventListener(
+    "click",
+    event => {
+
+        if (
+            event.target === actionSheetOverlay
+        ) {
+
+            closeActionSheet();
+
+        }
+
+    }
+);
+
+cancelSheetButton.addEventListener(
+    "click",
+    () => {
+
+        closeActionSheet();
+
+    }
+);
+
+/* UNKNOWN TYPES TWO TIMES THEN SHEET */
+
+async function beginUnknownSequence() {
+
+    await wait(1800);
+
+    showTyping();
+
+    await wait(3400);
+
+    await hideTyping();
+
+    await wait(1900);
+
+    showTyping();
+
+    await wait(4200);
+
+    await hideTyping();
+
+    await wait(250);
+
+    openActionSheet();
+}
+
+/* SEND MESSAGE */
+
+function sendMessage() {
+
+    if (
+
+        navigating ||
+
+        photoViewer.open ||
+
+        actionSheetOverlay.classList.contains(
+            "active"
+        )
+
+    ) return;
+
+    const text =
+        messageInput.value.trim();
+
+    if (!text) return;
+
+    addOutgoingMessage(text);
+
+    messageInput.value = "";
+
+    updateInput();
+
+    messageInput.focus({
+        preventScroll: true
+    });
+
+    if (!conversationStarted) {
+
+        conversationStarted = true;
+
+        beginUnknownSequence();
+
+    }
+}
+
+composer.addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    sendMessage();
+
+});
+
+messageInput.addEventListener(
+    "keydown",
+    event => {
+
+        if (
+
+            event.key === "Enter" &&
+
+            !event.shiftKey &&
+
+            !event.isComposing
+
+        ) {
+
+            event.preventDefault();
+
+            sendMessage();
+
+        }
+
+    }
+);
+
+/* CLOSE CONVERSATION */
+
+closeConversationOption.addEventListener(
+    "click",
+    () => {
+
+        if (navigating) return;
+
+        navigating = true;
+
+        conversation.classList.add(
+            "fade-out"
+        );
+
+        setTimeout(() => {
+
+            window.location.href =
+                "page2.html";
+
+        }, reducedMotion ? 0 : 800);
+
+    }
+);
+
+/* RESIZE */
+
+window.addEventListener("resize", () => {
+
+    updateInput();
+
+    if (
+        conversationStarted &&
+        !photoViewer.open
+    ) {
+
+        scrollToLatest(false);
+
+    }
+
+});
+
+updateInput();
+
+</script>
+
+</body>
+</html>

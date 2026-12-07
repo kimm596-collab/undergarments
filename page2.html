@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+
+<title>UNDERGARMENTS</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    --background: #000000;
+    --pink: #ff008c;
+
+    --tab-width: min(74vw, 1150px);
+    --tab-height: clamp(180px, 25vh, 290px);
+    --tab-spacing: clamp(100px, 15vh, 160px);
+
+    --title-size: 16px;
+    --archive-title-size: 32px;
+
+    --slant: 5.8%;
+    --lift-distance: 75px;
+    --top-clearance: 24px;
+
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: #000;
+}
+
+body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* ORIGINAL FULL SCREEN */
+
+.safari-screen {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: #000;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity .5s ease;
+}
+
+.safari-screen.ready {
+    opacity: 1;
+}
+
+.safari-screen.fade-out {
+    opacity: 0;
+}
+
+/* ORIGINAL SCROLLABLE STACK */
+
+.tab-scroll {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+    overscroll-behavior: none;
+    scroll-behavior: auto;
+    overflow-anchor: none;
+    background: #000;
+}
+
+.tab-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.tab-stack {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+
+    padding-top: calc(
+        var(--lift-distance) +
+        var(--top-clearance)
+    );
+
+    padding-bottom: 0;
+
+    isolation: isolate;
+}
+
+/* =========================================
+   IDENTICAL TAB DIMENSIONS
+
+   EVERY REGULAR TAB HAS THE EXACT
+   SAME WIDTH, HEIGHT AND OVERLAP.
+
+   ONLY CHAPTER 1 IS EXTENDED.
+   ========================================= */
+
+.safari-tab,
+.archive-tab {
+    position: relative;
+
+    display: block;
+    flex: 0 0 auto;
+
+    width: var(--tab-width);
+    height: var(--tab-height);
+
+    min-height: var(--tab-height);
+
+    margin: 0 0 calc(
+        var(--tab-spacing) -
+        var(--tab-height)
+    );
+
+    padding: 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    transform-origin: center top;
+
+    filter: drop-shadow(
+        0 -2px 2px rgba(0,0,0,.32)
+    );
+
+    transition:
+        transform .5s cubic-bezier(.22,1,.36,1),
+        opacity .35s ease;
+}
+
+.safari-tab:last-child,
+.archive-tab:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================
+   ORIGINAL TRAPEZOID
+
+   WIDE AT TOP
+   NARROWER AT BOTTOM
+
+   SAME SHAPE FOR EVERY TAB
+   ========================================= */
+
+.tab-surface {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+    overflow: hidden;
+
+    background: #b8b8b8;
+
+    clip-path: polygon(
+        0% 0%,
+        100% 0%,
+        calc(100% - var(--slant)) 100%,
+        var(--slant) 100%
+    );
+
+    border-radius: 0;
+
+    isolation: isolate;
+
+    transition:
+        bottom .5s cubic-bezier(.22,1,.36,1);
+}
+
+/* =========================================
+   MESSAGE ARCHIVES
+
+   STRONGER HOT PINK
+   CONTINUOUS GRADIENT
+   NO HORIZONTAL DIVISION
+   ========================================= */
+
+.archive-tab {
+    z-index: 0;
+
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.archive-tab .tab-surface {
+    background: linear-gradient(
+        180deg,
+        #e65b9f 0%,
+        #df4291 28%,
+        #d63285 55%,
+        #c82d76 80%,
+        #ba246b 100%
+    );
+}
+
+/* ARCHIVE TITLE
+
+   LARGE BLACK TEXT
+
+   CENTERED WITHIN THE EXPOSED PORTION
+   OF THE TAB, NOT THE HIDDEN PORTION
+*/
+
+.archive-tab .tab-header {
+    height: var(--tab-spacing);
+}
+
+.archive-tab .tab-title {
+    color: #000;
+
+    font-size: var(--archive-title-size);
+    font-weight: 700;
+
+    letter-spacing: -.025em;
+
+    line-height: 1.1;
+
+    text-transform: none;
+}
+
+.archive-tab:hover .tab-surface {
+    filter: brightness(1.035);
+}
+
+.archive-tab:active .tab-surface {
+    filter: brightness(.95);
+}
+
+.archive-tab:focus-visible .tab-header {
+    background: rgba(255,255,255,.08);
+}
+
+/* =========================================
+   ORIGINAL PHOTOGRAPH SETTINGS
+   ========================================= */
+
+.tab-image {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center center;
+
+    opacity: 1;
+
+    filter:
+        contrast(1.08)
+        saturate(1.04);
+
+    user-select: none;
+    -webkit-user-drag: none;
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+/* =========================================
+   EXACT ORIGINAL CHAPTER CROPS
+
+   NO IMAGE FILES CHANGED
+   ========================================= */
+
+.safari-tab[data-chapter="1"] .tab-image {
+    object-position: center 50%;
+}
+
+.safari-tab[data-chapter="2"] .tab-image {
+    object-position: center 73%;
+
+    transform: scale(1.48);
+    transform-origin: 50% 48%;
+}
+
+.safari-tab[data-chapter="3"] .tab-image {
+    object-position: center 54%;
+}
+
+.safari-tab[data-chapter="4"] .tab-image {
+    object-position: center 34%;
+}
+
+.safari-tab[data-chapter="5"] .tab-image {
+    object-position: center 47%;
+}
+
+.safari-tab[data-chapter="6"] .tab-image {
+    object-position: center 42%;
+}
+
+.safari-tab[data-chapter="7"] .tab-image {
+    object-position: center 65%;
+}
+
+/* =========================================
+   ORIGINAL VINTAGE GLASS REFLECTION
+   ========================================= */
+
+.tab-glass {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,.16) 0%,
+        rgba(255,255,255,.035) 7%,
+        transparent 18%,
+        transparent 78%,
+        rgba(0,0,0,.10) 100%
+    );
+
+    pointer-events: none;
+
+    z-index: 2;
+}
+
+/* ORIGINAL CRISP GLASS EDGE */
+
+.tab-surface::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 1px;
+
+    background: rgba(255,255,255,.48);
+
+    box-shadow:
+        0 1px 1px rgba(0,0,0,.13);
+
+    pointer-events: none;
+
+    z-index: 6;
+}
+
+/* ORIGINAL EDGE SHADING */
+
+.tab-edge-shading {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,.09),
+        transparent 9%,
+        transparent 91%,
+        rgba(0,0,0,.09)
+    );
+
+    pointer-events: none;
+
+    z-index: 3;
+}
+
+/* ORIGINAL VINTAGE GRAIN */
+
+.tab-grain {
+    position: absolute;
+    inset: 0;
+
+    background-image: var(--grain);
+
+    background-size: 130px 130px;
+
+    mix-blend-mode: soft-light;
+
+    opacity: .065;
+
+    pointer-events: none;
+
+    z-index: 4;
+}
+
+/* ORIGINAL VINTAGE SCREEN TEXTURE */
+
+.tab-screen-detail {
+    position: absolute;
+    inset: 0;
+
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0,0,0,.025) 0px,
+        rgba(0,0,0,.025) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+
+    pointer-events: none;
+
+    z-index: 5;
+}
+
+/* =========================================
+   ORIGINAL CHAPTER TITLE POSITION
+
+   TITLES AT TOP OF PHOTOGRAPHIC TABS
+   ========================================= */
+
+.tab-header {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 27px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    background: transparent;
+
+    z-index: 7;
+}
+
+.tab-title {
+    display: block;
+
+    max-width: calc(100% - 70px);
+
+    font-family:
+        "Helvetica Neue",
+        Helvetica,
+        Arial,
+        sans-serif;
+
+    font-size: var(--title-size);
+    font-weight: 500;
+
+    letter-spacing: .05px;
+
+    line-height: 1.1;
+
+    text-align: center;
+
+    color: var(--pink);
+
+    white-space: nowrap;
+
+    user-select: none;
+    pointer-events: none;
+}
+
+/* ORIGINAL X ICON */
+
+.close-tab {
+    position: absolute;
+
+    top: 1px;
+    left: 10px;
+
+    width: 25px;
+    height: 25px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 0;
+    border-radius: 0;
+
+    background: transparent;
+
+    color: rgba(25,25,25,.75);
+
+    cursor: pointer;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    z-index: 10;
+}
+
+.close-tab svg {
+    display: block;
+
+    width: 12px;
+    height: 12px;
+
+    overflow: visible;
+}
+
+.close-tab:hover {
+    color: #000;
+}
+
+.safari-tab:hover .tab-image {
+    filter:
+        contrast(1.1)
+        saturate(1.04);
+}
+
+.safari-tab:focus-visible .tab-header {
+    background: rgba(255,255,255,.12);
+}
+
+/* =========================================
+   ORIGINAL TWO-CLICK INTERACTION
+
+   FIRST CLICK:
+   LIFT TAB WITHOUT REMOVING FROM STACK
+   ========================================= */
+
+.safari-tab.selected {
+    transform: translateY(
+        var(
+            --selected-offset,
+            calc(-1 * var(--lift-distance))
+        )
+    );
+}
+
+.safari-tab.selected .tab-surface {
+    bottom: var(
+        --selected-offset,
+        calc(-1 * var(--lift-distance))
+    );
+}
+
+/* SECOND CLICK */
+
+.safari-tab.entering,
+.archive-tab.entering {
+    pointer-events: none;
+}
+
+/* ORIGINAL CLOSE ANIMATION */
+
+.safari-tab.closing {
+    transform: translateX(-105vw);
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+/* =========================================
+   ORIGINAL LARGE DESKTOP SETTINGS
+   ========================================= */
+
+@media (min-width: 1500px) {
+
+    :root {
+        --tab-width: min(74vw, 1200px);
+
+        --tab-height: clamp(
+            190px,
+            25vh,
+            310px
+        );
+
+        --tab-spacing: clamp(
+            110px,
+            15vh,
+            170px
+        );
+
+        --title-size: 17px;
+
+        --archive-title-size: 34px;
+    }
+
+}
+
+/* ORIGINAL TABLET SETTINGS */
+
+@media (min-width: 681px) and (max-width: 1000px) {
+
+    :root {
+        --tab-width: 88vw;
+
+        --tab-height: 200px;
+
+        --tab-spacing: 115px;
+
+        --title-size: 14px;
+
+        --archive-title-size: 28px;
+
+        --lift-distance: 60px;
+    }
+
+}
+
+/* =========================================
+   ORIGINAL MOBILE SETTINGS
+   ========================================= */
+
+@media (max-width: 680px) {
+
+    :root {
+        --tab-width: calc(100vw - 20px);
+
+        --tab-height: clamp(
+            130px,
+            21vh,
+            200px
+        );
+
+        --tab-spacing: clamp(
+            75px,
+            15vh,
+            125px
+        );
+
+        --title-size: 11px;
+
+        --archive-title-size: 23px;
+
+        --slant: 6%;
+
+        --lift-distance: 45px;
+
+        --top-clearance: 18px;
+    }
+
+    .tab-stack {
+        padding-top: calc(
+            var(--lift-distance) +
+            var(--top-clearance) +
+            env(safe-area-inset-top, 0px)
+        );
+
+        padding-bottom: 0;
+    }
+
+    .tab-header {
+        height: 22px;
+    }
+
+    .tab-title {
+        max-width: calc(100% - 50px);
+
+        letter-spacing: 0;
+    }
+
+    .archive-tab .tab-header {
+        height: var(--tab-spacing);
+    }
+
+    .archive-tab .tab-title {
+        font-size: var(--archive-title-size);
+    }
+
+    .close-tab {
+        top: 0;
+        left: 5px;
+
+        width: 21px;
+        height: 21px;
+    }
+
+    .close-tab svg {
+        width: 10px;
+        height: 10px;
+    }
+
+    .tab-grain {
+        background-size: 100px 100px;
+
+        opacity: .05;
+    }
+
+    .safari-tab[data-chapter="2"] .tab-image {
+        object-position: center 73%;
+
+        transform: scale(1.35);
+
+        transform-origin: 50% 48%;
+    }
+
+}
+
+@media (max-width: 370px) {
+
+    :root {
+        --title-size: 10px;
+
+        --archive-title-size: 21px;
+    }
+
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .safari-screen,
+    .safari-tab,
+    .archive-tab,
+    .tab-surface {
+        transition: none !important;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="safari-screen"
+      id="safariScreen">
+
+    <section class="tab-scroll"
+             id="tabScroll"
+             aria-label="Publication chapters">
+
+        <div class="tab-stack"
+             id="tabStack">
+
+            <!-- MESSAGE ARCHIVES
+                 BEHIND CHAPTER 7 -->
+
+            <button class="archive-tab"
+                    id="archiveTab"
+                    data-page="page10.html"
+                    type="button"
+                    aria-label="Message Archives — write a message">
+
+                <span class="tab-surface">
+
+                    <span class="tab-glass"
+                          aria-hidden="true"></span>
+
+                    <span class="tab-edge-shading"
+                          aria-hidden="true"></span>
+
+                    <span class="tab-grain"
+                          aria-hidden="true"></span>
+
+                    <span class="tab-screen-detail"
+                          aria-hidden="true"></span>
+
+                    <span class="tab-header">
+
+                        <span class="tab-title">
+                            Message Archives
+                        </span>
+
+                    </span>
+
+                </span>
+
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+/* =========================================
+   ELEMENTS
+   ========================================= */
+
+const safariScreen =
+    document.getElementById("safariScreen");
+
+const tabScroll =
+    document.getElementById("tabScroll");
+
+const tabStack =
+    document.getElementById("tabStack");
+
+const archiveTab =
+    document.getElementById("archiveTab");
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+let navigating = false;
+let userInteracted = false;
+let selectedTab = null;
+let navigationTimer = null;
+let scrollAnimation = null;
+
+if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+}
+
+/* =========================================
+   EXACT ORIGINAL CHAPTER ORDER
+
+   ORIGINAL IMAGES
+   ORIGINAL TITLES
+   ORIGINAL PAGE LINKS
+   ========================================= */
+
+const chapters = [
+
+    {
+        number: 7,
+        title: "MAYBE THAT’S ALL I’VE EVER WANTED",
+        image: "chapter7.jpg",
+        page: "page9.html"
+    },
+
+    {
+        number: 6,
+        title: "CAN WE FUCK",
+        image: "chapter6.jpg",
+        page: "page8.html"
+    },
+
+    {
+        number: 5,
+        title: "EAT HER HEART OUT",
+        image: "chapter5.jpg",
+        page: "page7.html"
+    },
+
+    {
+        number: 4,
+        title: "FOR THE SAKE OF PURITY",
+        image: "chapter4.jpg",
+        page: "page6.html"
+    },
+
+    {
+        number: 3,
+        title: "SAINTS AND SINNERS",
+        image: "chapter3.jpg",
+        page: "page5.html"
+    },
+
+    {
+        number: 2,
+        title: "BEAUTIFUL STRANGERS",
+        image: "chapter2.jpg",
+        page: "page4.html"
+    },
+
+    {
+        number: 1,
+        title: "IT WAS NEVER JUST ABOUT SEX",
+        image: "chapter1.jpg",
+        page: "page3.html"
+    }
+
+];
+
+/* =========================================
+   CREATE ORIGINAL PHOTOGRAPHIC TABS
+   ========================================= */
+
+chapters.forEach((chapter, index) => {
+
+    const tab =
+        document.createElement("article");
+
+    tab.className = "safari-tab";
+
+    tab.dataset.page = chapter.page;
+
+    tab.dataset.chapter = chapter.number;
+
+    tab.tabIndex = 0;
+
+    tab.setAttribute("role", "button");
+
+    tab.setAttribute(
+        "aria-label",
+        chapter.title
+    );
+
+    tab.setAttribute(
+        "aria-pressed",
+        "false"
+    );
+
+    tab.style.zIndex = index + 1;
+
+    tab.innerHTML = `
+
+        <div class="tab-surface">
+
+            <img class="tab-image"
+                 src="${chapter.image}"
+                 alt=""
+                 loading="eager"
+                 draggable="false">
+
+            <div class="tab-glass"
+                 aria-hidden="true"></div>
+
+            <div class="tab-edge-shading"
+                 aria-hidden="true"></div>
+
+            <div class="tab-grain"
+                 aria-hidden="true"></div>
+
+            <div class="tab-screen-detail"
+                 aria-hidden="true"></div>
+
+            <div class="tab-header">
+
+                <span class="tab-title">
+                    ${chapter.title}
+                </span>
+
+            </div>
+
+            <button class="close-tab"
+                    type="button"
+                    aria-label="Close chapter ${chapter.number}">
+
+                <svg viewBox="0 0 16 16"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     stroke-linecap="round">
+
+                    <path d="M3 3L13 13M13 3L3 13"/>
+
+                </svg>
+
+            </button>
+
+        </div>
+
+    `;
+
+    tabStack.appendChild(tab);
+
+    const image =
+        tab.querySelector(".tab-image");
+
+    const alternativeImage =
+        `chapter ${chapter.number}.jpg`;
+
+    let triedAlternative = false;
+
+    function handleImageError() {
+
+        if (!triedAlternative) {
+
+            triedAlternative = true;
+
+            image.src = alternativeImage;
+
+        } else {
+
+            image.style.visibility = "hidden";
+
+        }
+
+    }
+
+    image.addEventListener(
+        "error",
+        handleImageError
+    );
+
+    if (
+        image.complete &&
+        image.naturalWidth === 0
+    ) {
+        handleImageError();
+    }
+
+    tab.addEventListener("click", event => {
+
+        if (
+            event.target.closest(".close-tab")
+        ) return;
+
+        if (
+            !event.target.closest(".tab-surface")
+        ) return;
+
+        event.stopPropagation();
+
+        handleTabClick(tab);
+
+    });
+
+    tab.addEventListener("keydown", event => {
+
+        if (
+            event.target === tab &&
+            !event.repeat &&
+            (
+                event.key === "Enter" ||
+                event.key === " "
+            )
+        ) {
+
+            event.preventDefault();
+
+            handleTabClick(tab);
+
+        }
+
+    });
+
+    tab.querySelector(".close-tab")
+        .addEventListener("click", event => {
+
+            event.preventDefault();
+
+            event.stopPropagation();
+
+            closeTab(tab);
+
+        });
+
+});
+
+/* =========================================
+   MESSAGE ARCHIVES CLICK
+   ========================================= */
+
+archiveTab.addEventListener("click", event => {
+
+    event.preventDefault();
+
+    event.stopPropagation();
+
+    if (navigating) return;
+
+    userInteracted = true;
+
+    lowerSelectedTab();
+
+    cancelScrollAnimation();
+
+    navigating = true;
+
+    savePosition();
+
+    try {
+
+        sessionStorage.setItem(
+            "undergarmentsArchiveReturn",
+            "true"
+        );
+
+    } catch (error) {}
+
+    archiveTab.classList.add("entering");
+
+    safariScreen.classList.add("fade-out");
+
+    navigationTimer = setTimeout(() => {
+
+        window.location.href =
+            archiveTab.dataset.page;
+
+    }, reducedMotion ? 0 : 500);
+
+});
+
+/* KEEP ORIGINAL STACK ORDER */
+
+function updateTabOrder() {
+
+    archiveTab.style.zIndex = 0;
+
+    tabStack.querySelectorAll(".safari-tab")
+        .forEach((tab, index) => {
+
+            tab.style.zIndex = index + 1;
+
+        });
+
+}
+
+/* =========================================
+   EXACT SHARED TAB HEIGHT AND SPACING
+
+   RESET ALL REGULAR TABS TO THE SAME
+   DIMENSIONS BEFORE EXTENDING CHAPTER 1
+   ========================================= */
+
+function resetTabDimensions() {
+
+    const tabs = tabStack.querySelectorAll(
+        ".safari-tab, .archive-tab"
+    );
+
+    tabs.forEach(tab => {
+
+        tab.style.height = "";
+
+        tab.style.marginBottom = "";
+
+    });
+
+}
+
+/* ABSOLUTE BOTTOM LIMIT */
+
+function getBottomLimit() {
+
+    const frontTab =
+        tabStack.lastElementChild;
+
+    if (!frontTab) return 0;
+
+    return Math.max(
+        0,
+        frontTab.offsetTop +
+        frontTab.offsetHeight -
+        tabScroll.clientHeight
+    );
+
+}
+
+/* =========================================
+   ORIGINAL OPENING COMPOSITION
+
+   ONLY IT WAS NEVER JUST ABOUT SEX
+   RECEIVES EXTENDED HEIGHT.
+
+   BEAUTIFUL STRANGERS AND ALL OTHER
+   TABS RETAIN EXACTLY THE SAME HEIGHT.
+   ========================================= */
+
+function setInitialPosition() {
+
+    resetTabDimensions();
+
+    const allTabs =
+        tabStack.querySelectorAll(".safari-tab");
+
+    if (!allTabs.length) {
+
+        tabScroll.scrollTop = 0;
+
+        return;
+
+    }
+
+    const frontTab =
+        allTabs[allTabs.length - 1];
+
+    const chapterOne =
+        tabStack.querySelector(
+            '[data-chapter="1"]'
+        );
+
+    const chapterFive =
+        tabStack.querySelector(
+            '[data-chapter="5"]'
+        );
+
+    const chapterSix =
+        tabStack.querySelector(
+            '[data-chapter="6"]'
+        );
+
+    const viewportHeight =
+        tabScroll.clientHeight;
+
+    let targetScroll = 0;
+
+    if (chapterFive && chapterSix) {
+
+        const spacing =
+            chapterFive.offsetTop -
+            chapterSix.offsetTop;
+
+        const topReveal = spacing * .48;
+
+        targetScroll = Math.max(
+            0,
+            chapterFive.offsetTop -
+            topReveal
+        );
+
+    } else {
+
+        targetScroll = getBottomLimit();
+
+    }
+
+    /* ORIGINAL EXTENDED FRONT TAB */
+
+    if (
+        chapterOne &&
+        frontTab === chapterOne
+    ) {
+
+        const requiredHeight =
+            targetScroll +
+            viewportHeight -
+            chapterOne.offsetTop;
+
+        chapterOne.style.height = Math.max(
+            chapterOne.offsetHeight,
+            requiredHeight
+        ) + "px";
+
+    }
+
+    tabScroll.scrollTop =
+        getBottomLimit();
+
+}
+
+/* HARD SCROLL BOUNDARY */
+
+function enforceScrollBoundary() {
+
+    const maximumScroll =
+        getBottomLimit();
+
+    if (
+        tabScroll.scrollTop >
+        maximumScroll
+    ) {
+
+        tabScroll.scrollTop =
+            maximumScroll;
+
+    }
+
+    if (tabScroll.scrollTop < 0) {
+
+        tabScroll.scrollTop = 0;
+
+    }
+
+}
+
+tabScroll.addEventListener(
+    "scroll",
+    enforceScrollBoundary,
+    { passive: true }
+);
+
+/* ORIGINAL SMOOTH SCROLL ADJUSTMENT */
+
+function cancelScrollAnimation() {
+
+    if (scrollAnimation !== null) {
+
+        cancelAnimationFrame(
+            scrollAnimation
+        );
+
+        scrollAnimation = null;
+
+    }
+
+}
+
+function animateScrollTo(target) {
+
+    cancelScrollAnimation();
+
+    const start = tabScroll.scrollTop;
+
+    const destination = Math.max(
+        0,
+        Math.min(
+            target,
+            getBottomLimit()
+        )
+    );
+
+    const difference =
+        destination - start;
+
+    if (
+        reducedMotion ||
+        Math.abs(difference) < 1
+    ) {
+
+        tabScroll.scrollTop =
+            destination;
+
+        return;
+
+    }
+
+    const duration = 500;
+
+    const startTime =
+        performance.now();
+
+    function frame(now) {
+
+        const progress = Math.min(
+            1,
+            (now - startTime) / duration
+        );
+
+        const eased =
+            1 - Math.pow(1 - progress, 4);
+
+        tabScroll.scrollTop =
+            start + difference * eased;
+
+        if (progress < 1) {
+
+            scrollAnimation =
+                requestAnimationFrame(frame);
+
+        } else {
+
+            scrollAnimation = null;
+
+        }
+
+    }
+
+    scrollAnimation =
+        requestAnimationFrame(frame);
+
+}
+
+/* PREVENT DESKTOP OVERSCROLL */
+
+tabScroll.addEventListener("wheel", event => {
+
+    userInteracted = true;
+
+    cancelScrollAnimation();
+
+    if (navigating) {
+
+        event.preventDefault();
+
+        return;
+
+    }
+
+    const atBottom =
+        tabScroll.scrollTop >=
+        getBottomLimit() - 1;
+
+    const atTop =
+        tabScroll.scrollTop <= 0;
+
+    if (
+        (atBottom && event.deltaY > 0) ||
+        (atTop && event.deltaY < 0)
+    ) {
+
+        event.preventDefault();
+
+    }
+
+}, { passive: false });
+
+/* ORIGINAL MOBILE RUBBER BAND PREVENTION */
+
+let previousTouchY = 0;
+
+tabScroll.addEventListener("touchstart", event => {
+
+    userInteracted = true;
+
+    cancelScrollAnimation();
+
+    if (event.touches.length) {
+
+        previousTouchY =
+            event.touches[0].clientY;
+
+    }
+
+}, { passive: true });
+
+tabScroll.addEventListener("touchmove", event => {
+
+    if (event.touches.length !== 1) return;
+
+    if (navigating) {
+
+        if (event.cancelable) {
+
+            event.preventDefault();
+
+        }
+
+        return;
+
+    }
+
+    const currentTouchY =
+        event.touches[0].clientY;
+
+    const difference =
+        previousTouchY - currentTouchY;
+
+    const atBottom =
+        tabScroll.scrollTop >=
+        getBottomLimit() - 1;
+
+    const atTop =
+        tabScroll.scrollTop <= 0;
+
+    if (
+        (atBottom && difference > 0) ||
+        (atTop && difference < 0)
+    ) {
+
+        if (event.cancelable) {
+
+            event.preventDefault();
+
+        }
+
+    }
+
+    previousTouchY = currentTouchY;
+
+}, { passive: false });
+
+["pointerdown", "keydown"].forEach(eventName => {
+
+    tabScroll.addEventListener(eventName, () => {
+
+        userInteracted = true;
+
+    });
+
+});
+
+/* SAVE SCROLL POSITION */
+
+function savePosition() {
+
+    try {
+
+        sessionStorage.setItem(
+            "undergarmentsTabScroll",
+            String(tabScroll.scrollTop)
+        );
+
+    } catch (error) {}
+
+}
+
+/* RESTORE SCROLL POSITION */
+
+function restorePosition() {
+
+    try {
+
+        const savedPosition =
+            sessionStorage.getItem(
+                "undergarmentsTabScroll"
+            );
+
+        if (
+            savedPosition !== null &&
+            Number.isFinite(Number(savedPosition))
+        ) {
+
+            tabScroll.scrollTop = Math.max(
+                0,
+                Math.min(
+                    Number(savedPosition),
+                    getBottomLimit()
+                )
+            );
+
+            return true;
+
+        }
+
+    } catch (error) {}
+
+    return false;
+
+}
+
+/* =========================================
+   ORIGINAL FIRST CLICK
+
+   TAB LIFTS WITHIN THE STACK
+   ========================================= */
+
+function handleTabClick(tab) {
+
+    if (
+        navigating ||
+        tab.classList.contains("closing")
+    ) return;
+
+    userInteracted = true;
+
+    if (selectedTab === tab) {
+
+        enterChapter(tab);
+
+        return;
+
+    }
+
+    lowerSelectedTab();
+
+    cancelScrollAnimation();
+
+    selectedTab = tab;
+
+    const rootStyle =
+        getComputedStyle(
+            document.documentElement
+        );
+
+    const desiredLift = parseFloat(
+        rootStyle.getPropertyValue(
+            "--lift-distance"
+        )
+    ) || 75;
+
+    const topClearance = parseFloat(
+        rootStyle.getPropertyValue(
+            "--top-clearance"
+        )
+    ) || 24;
+
+    const currentTop =
+        tab.offsetTop -
+        tabScroll.scrollTop;
+
+    const liftedTop =
+        currentTop - desiredLift;
+
+    const neededSpace = Math.max(
+        0,
+        topClearance - liftedTop
+    );
+
+    const targetScroll = Math.max(
+        0,
+        tabScroll.scrollTop - neededSpace
+    );
+
+    const finalTop =
+        tab.offsetTop - targetScroll;
+
+    const actualLift = Math.min(
+        desiredLift,
+        Math.max(
+            0,
+            finalTop - topClearance
+        )
+    );
+
+    tab.style.setProperty(
+        "--selected-offset",
+        -actualLift + "px"
+    );
+
+    tab.classList.add("selected");
+
+    tab.setAttribute(
+        "aria-pressed",
+        "true"
+    );
+
+    if (neededSpace > 0) {
+
+        animateScrollTo(targetScroll);
+
+    }
+
+}
+
+/* RETURN SELECTED TAB TO ORIGINAL POSITION */
+
+function lowerSelectedTab() {
+
+    if (!selectedTab) return;
+
+    selectedTab.classList.remove(
+        "selected"
+    );
+
+    selectedTab.setAttribute(
+        "aria-pressed",
+        "false"
+    );
+
+    selectedTab = null;
+
+}
+
+/* CLICK BLACK BACKGROUND TO DESELECT */
+
+tabScroll.addEventListener("click", event => {
+
+    if (navigating) return;
+
+    if (
+        !event.target.closest(".tab-surface") &&
+        !event.target.closest(".archive-tab")
+    ) {
+
+        cancelScrollAnimation();
+
+        lowerSelectedTab();
+
+    }
+
+});
+
+/* ESCAPE TO DESELECT */
+
+document.addEventListener("keydown", event => {
+
+    if (
+        event.key === "Escape" &&
+        !navigating
+    ) {
+
+        cancelScrollAnimation();
+
+        lowerSelectedTab();
+
+    }
+
+});
+
+/* ORIGINAL SECOND CLICK — ENTER CHAPTER */
+
+function enterChapter(tab) {
+
+    if (navigating) return;
+
+    navigating = true;
+
+    cancelScrollAnimation();
+
+    savePosition();
+
+    tab.classList.add("entering");
+
+    safariScreen.classList.add(
+        "fade-out"
+    );
+
+    navigationTimer = setTimeout(() => {
+
+        window.location.href =
+            tab.dataset.page;
+
+    }, reducedMotion ? 0 : 500);
+
+}
+
+/* ORIGINAL CLOSE INDIVIDUAL TAB */
+
+function closeTab(tab) {
+
+    if (
+        navigating ||
+        tab.classList.contains("closing")
+    ) return;
+
+    cancelScrollAnimation();
+
+    const previousScroll =
+        tabScroll.scrollTop;
+
+    if (selectedTab === tab) {
+
+        lowerSelectedTab();
+
+    }
+
+    tab.classList.add("closing");
+
+    setTimeout(() => {
+
+        tab.remove();
+
+        updateTabOrder();
+
+        setInitialPosition();
+
+        tabScroll.scrollTop = Math.min(
+            previousScroll,
+            getBottomLimit()
+        );
+
+        enforceScrollBoundary();
+
+    }, reducedMotion ? 0 : 500);
+
+}
+
+/* RESET WHEN RETURNING FROM CHAPTER */
+
+function resetSelection() {
+
+    clearTimeout(navigationTimer);
+
+    cancelScrollAnimation();
+
+    selectedTab = null;
+
+    navigating = false;
+
+    tabStack.querySelectorAll(".safari-tab")
+        .forEach(tab => {
+
+            tab.classList.remove(
+                "selected",
+                "entering"
+            );
+
+            tab.style.removeProperty(
+                "--selected-offset"
+            );
+
+            tab.setAttribute(
+                "aria-pressed",
+                "false"
+            );
+
+        });
+
+    archiveTab.classList.remove("entering");
+
+    safariScreen.classList.remove("fade-out");
+
+}
+
+/* ORIGINAL INITIAL OPENING POSITION */
+
+setInitialPosition();
+
+requestAnimationFrame(() => {
+
+    if (!userInteracted) {
+
+        setInitialPosition();
+
+    }
+
+    requestAnimationFrame(() => {
+
+        if (!userInteracted) {
+
+            setInitialPosition();
+
+        }
+
+        safariScreen.classList.add("ready");
+
+    });
+
+});
+
+/* ORIGINAL SAFARI LOAD CORRECTION */
+
+window.addEventListener("load", () => {
+
+    if (!userInteracted) {
+
+        setInitialPosition();
+
+    }
+
+});
+
+/* PRESERVE POSITION WHEN RETURNING */
+
+window.addEventListener("pageshow", event => {
+
+    resetSelection();
+
+    const navigationEntry =
+        performance.getEntriesByType(
+            "navigation"
+        )[0];
+
+    let returningFromArchive = false;
+
+    try {
+
+        const archiveReturn =
+            sessionStorage.getItem(
+                "undergarmentsArchiveReturn"
+            );
+
+        const previousPage =
+            document.referrer
+                ? new URL(document.referrer).pathname
+                : "";
+
+        returningFromArchive =
+
+            archiveReturn === "true" &&
+
+            (
+                event.persisted ||
+                navigationEntry?.type === "back_forward" ||
+                previousPage.endsWith("/page10.html")
+            );
+
+        sessionStorage.removeItem(
+            "undergarmentsArchiveReturn"
+        );
+
+    } catch (error) {}
+
+    const returning =
+        event.persisted ||
+        navigationEntry?.type === "back_forward" ||
+        returningFromArchive;
+
+    if (returning) {
+
+        userInteracted = true;
+
+        if (!event.persisted) {
+
+            setInitialPosition();
+
+        }
+
+        restorePosition();
+
+    } else if (!userInteracted) {
+
+        setInitialPosition();
+
+        requestAnimationFrame(() => {
+
+            if (!userInteracted) {
+
+                setInitialPosition();
+
+            }
+
+        });
+
+    }
+
+    enforceScrollBoundary();
+
+    safariScreen.classList.add("ready");
+
+});
+
+/* ORIGINAL RESPONSIVE POSITIONING */
+
+window.addEventListener("resize", () => {
+
+    if (navigating) return;
+
+    cancelScrollAnimation();
+
+    const previousScroll =
+        tabScroll.scrollTop;
+
+    const wasAtBottom =
+        previousScroll >=
+        getBottomLimit() - 2;
+
+    lowerSelectedTab();
+
+    setInitialPosition();
+
+    if (userInteracted && !wasAtBottom) {
+
+        tabScroll.scrollTop = Math.min(
+            previousScroll,
+            getBottomLimit()
+        );
+
+    }
+
+    enforceScrollBoundary();
+
+});
+
+/* PREVENT NATIVE IMAGE DRAGGING */
+
+document.addEventListener(
+    "dragstart",
+    event => event.preventDefault()
+);
+
+</script>
+
+</body>
+</html>

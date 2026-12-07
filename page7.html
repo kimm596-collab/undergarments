@@ -1,0 +1,4734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+
+<title>UNDERGARMENTS — CHAPTER 5</title>
+
+<link rel="preload" as="image" href="eh1.jpg">
+<link rel="preload" as="image" href="chapter5.jpg">
+<link rel="preload" as="image" href="eh2.jpg">
+<link rel="preload" as="image" href="eh3.jpg">
+<link rel="preload" as="image" href="m11.jpg">
+<link rel="preload" as="image" href="m22.jpg">
+<link rel="preload" as="image" href="m33.jpg">
+<link rel="preload" as="image" href="m44.jpg">
+<link rel="preload" as="image" href="m55.jpg">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    --pink: #e44692;
+    --bubble-pink: #c82d76;
+    --message-pink: #cb3b81;
+    --blue-outline: rgba(117,162,255,.85);
+
+    --tab-width: min(65vw,960px);
+    --expanded-width: min(72vw,1040px);
+    --tab-height: 52%;
+
+    --bubble-width: 72px;
+    --bubble-height: 38px;
+
+    --ios-font: "Helvetica Neue",Helvetica,Arial,sans-serif;
+
+    --visual-padding: 20px;
+    --visual-gap: 8px;
+    --visual-radius: 16px;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: #000;
+}
+
+body {
+    font-family: var(--ios-font);
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+}
+
+button, a {
+    font-family: inherit;
+}
+
+button {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+
+button:focus {
+    outline: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 1px solid var(--blue-outline);
+    outline-offset: 3px;
+}
+
+.screen {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: #000;
+}
+
+/* ORIGINAL BACK BUTTON */
+
+.back-link {
+    position: absolute;
+    top: 20px;
+    left: 22px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    color: var(--pink);
+    text-decoration: none;
+    font-size: 13px;
+
+    z-index: 350;
+}
+
+.back-link svg {
+    width: 13px;
+    height: 18px;
+}
+
+/* ORIGINAL TAB STACK */
+
+.stack {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+
+    width: var(--tab-width);
+
+    transform: translateX(-50%);
+}
+
+.photo-tab {
+    position: absolute;
+    left: 0;
+
+    width: 100%;
+    height: var(--tab-height);
+
+    cursor: grab;
+    touch-action: none;
+
+    user-select: none;
+    -webkit-user-select: none;
+
+    transform: translate3d(0,0,0);
+    transform-origin: center top;
+
+    transition:
+        transform .55s cubic-bezier(.22,1,.36,1),
+        opacity .35s ease;
+
+    filter: drop-shadow(
+        0 -2px 2px rgba(0,0,0,.3)
+    );
+}
+
+.photo-tab[data-index="0"] {
+    top: 0;
+    z-index: 1;
+}
+
+.photo-tab[data-index="1"] {
+    top: 33.333333%;
+    z-index: 2;
+}
+
+.photo-tab[data-index="2"] {
+    top: 66.666666%;
+    bottom: 0;
+    height: auto;
+    z-index: 3;
+}
+
+.tab-surface {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+    background: #bdbdbd;
+
+    clip-path: polygon(
+        0% 0%,
+        100% 0%,
+        94.2% 100%,
+        5.8% 100%
+    );
+
+    isolation: isolate;
+    pointer-events: none;
+}
+
+.photo-tab[data-index="2"] .tab-surface {
+    clip-path: polygon(
+        0% 0%,
+        100% 0%,
+        96.28% 100%,
+        3.72% 100%
+    );
+}
+
+.tab-image {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: 50% 50%;
+
+    transform: scale(1);
+    transform-origin: center center;
+
+    filter: contrast(1.08) saturate(1.04);
+
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* =========================================
+   KEEP LATEST TAB PHOTOGRAPH POSITIONS
+   ========================================= */
+
+/* EH1.JPG */
+
+.photo-tab[data-index="0"] .tab-image {
+    object-position: 50% 8%;
+    transform: scale(1);
+}
+
+/* CHAPTER5.JPG — LATEST 60% POSITION */
+
+.photo-tab[data-index="1"] .tab-image {
+    object-position: 50% 40%;
+    transform: scale(1);
+}
+
+/* EH2.JPG — UNCHANGED */
+
+.photo-tab[data-index="2"] .tab-image {
+    object-position: 50% 55%;
+    transform: scale(1);
+}
+
+/* ORIGINAL VINTAGE GLASS */
+
+.tab-glass {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,.16) 0%,
+        rgba(255,255,255,.04) 8%,
+        transparent 18%,
+        transparent 80%,
+        rgba(0,0,0,.10) 100%
+    );
+
+    pointer-events: none;
+    z-index: 2;
+}
+
+.tab-edge {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,.08),
+        transparent 9%,
+        transparent 91%,
+        rgba(0,0,0,.08)
+    );
+
+    pointer-events: none;
+    z-index: 3;
+}
+
+.tab-lines {
+    position: absolute;
+    inset: 0;
+
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0,0,0,.02) 0px,
+        rgba(0,0,0,.02) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+
+    pointer-events: none;
+    z-index: 4;
+}
+
+.tab-surface::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 1px;
+
+    background: rgba(255,255,255,.48);
+
+    z-index: 5;
+}
+
+/* ORIGINAL SMALL X */
+
+.tab-x {
+    position: absolute;
+    top: 1px;
+    left: 10px;
+
+    width: 24px;
+    height: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: rgba(28,28,28,.72);
+
+    z-index: 10;
+    pointer-events: none;
+}
+
+.tab-x svg {
+    width: 12px;
+    height: 12px;
+}
+
+/* ORIGINAL DRAGGING */
+
+.photo-tab.dragging {
+    cursor: grabbing;
+    transition: none;
+
+    z-index: 200 !important;
+
+    filter: drop-shadow(
+        0 18px 28px rgba(0,0,0,.6)
+    );
+}
+
+.photo-tab.returning {
+    z-index: 150 !important;
+}
+
+.photo-tab.absorbing {
+    opacity: 0;
+    pointer-events: none;
+
+    z-index: 230 !important;
+
+    transition:
+        transform .45s cubic-bezier(.4,0,.2,1),
+        opacity .4s ease;
+}
+
+/* ORIGINAL PINK TYPING BUBBLES */
+
+.typing-target {
+    position: absolute;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 106px;
+    height: 78px;
+
+    transform: translateY(-50%);
+
+    z-index: 80;
+    opacity: 0;
+
+    animation: bubbleArrival .6s ease forwards;
+}
+
+.typing-target[data-index="0"] {
+    top: 16.666666%;
+    right: calc(100% + 10px);
+    animation-delay: .45s;
+}
+
+.typing-target[data-index="1"] {
+    top: 50%;
+    left: calc(100% + 10px);
+    animation-delay: .85s;
+}
+
+.typing-target[data-index="2"] {
+    top: 83.333333%;
+    right: calc(100% + 10px);
+    animation-delay: 1.25s;
+}
+
+@keyframes bubbleArrival {
+    from {
+        opacity: 0;
+        transform: translateY(-50%) scale(.82);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(-50%) scale(1);
+    }
+}
+
+.typing-bubble {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    width: var(--bubble-width);
+    height: var(--bubble-height);
+
+    border-radius: 30px;
+
+    background: var(--bubble-pink);
+
+    opacity: 1;
+
+    transition:
+        opacity .4s ease,
+        transform .35s cubic-bezier(.22,1,.36,1),
+        box-shadow .25s ease;
+}
+
+.typing-bubble::before,
+.typing-bubble::after {
+    content: "";
+
+    position: absolute;
+
+    border-radius: 50%;
+    background: var(--bubble-pink);
+}
+
+.typing-bubble::before {
+    width: 12px;
+    height: 12px;
+    bottom: -4px;
+}
+
+.typing-bubble::after {
+    width: 6px;
+    height: 6px;
+    bottom: -10px;
+}
+
+.typing-target.left .typing-bubble::before {
+    right: 1px;
+}
+
+.typing-target.left .typing-bubble::after {
+    right: -5px;
+}
+
+.typing-target.right .typing-bubble::before {
+    left: 1px;
+}
+
+.typing-target.right .typing-bubble::after {
+    left: -5px;
+}
+
+.typing-dot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: rgba(255,235,246,.65);
+
+    animation: typingPulse 1.3s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: .17s;
+}
+
+.typing-dot:nth-child(3) {
+    animation-delay: .34s;
+}
+
+@keyframes typingPulse {
+    0%,60%,100% {
+        background: rgba(255,235,246,.35);
+        transform: scale(.9);
+    }
+
+    30% {
+        background: rgba(255,245,250,.98);
+        transform: scale(1.08);
+    }
+}
+
+.typing-target.receiving {
+    z-index: 240;
+}
+
+.typing-target.receiving .typing-bubble {
+    transform: scale(1.12);
+
+    box-shadow:
+        0 0 18px rgba(200,45,118,.25);
+}
+
+.typing-target.hovered .typing-bubble {
+    transform: scale(1.45);
+
+    box-shadow:
+        0 0 30px rgba(200,45,118,.5);
+}
+
+.typing-target.accepted .typing-bubble {
+    transform: scale(1.6);
+}
+
+.typing-target.message-open {
+    pointer-events: none;
+}
+
+.typing-target.message-open .typing-bubble {
+    opacity: 0;
+    transform: scale(.75);
+    box-shadow: none;
+}
+
+/* =========================================
+   SINGLE UNSENT ATTACHMENT — EH3.JPG
+   ORIGINAL PAGE5 / PAGE6 ICON
+   ========================================= */
+
+.unsent-attachment {
+    position: absolute;
+
+    right: clamp(14px,3.5vw,54px);
+    bottom: 28px;
+
+    width: 106px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+
+    z-index: 90;
+
+    transition:
+        opacity .65s ease,
+        transform .75s cubic-bezier(.22,1,.36,1),
+        visibility 0s;
+}
+
+.unsent-attachment.suspended {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(7px);
+
+    transition:
+        opacity .3s ease,
+        transform .35s ease,
+        visibility 0s linear .3s;
+}
+
+.attachment-thumbnail {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 4 / 3;
+
+    overflow: hidden;
+
+    background: #111;
+
+    border: 1px solid rgba(117,162,255,.75);
+
+    transform:
+        perspective(500px)
+        rotateX(-9deg);
+
+    box-shadow:
+        0 0 0 1px rgba(117,162,255,.18),
+        0 7px 14px rgba(0,0,0,.45);
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+}
+
+.attachment-thumbnail img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    filter: contrast(1.08) saturate(1.04);
+
+    pointer-events: none;
+
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.attachment-thumbnail::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        180deg,
+        rgba(255,255,255,.15),
+        transparent 25%,
+        transparent 85%,
+        rgba(0,0,0,.10)
+    );
+
+    pointer-events: none;
+}
+
+.attachment-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+
+    color: var(--pink);
+
+    font-family: var(--ios-font);
+    font-size: 11px;
+    font-weight: 400;
+
+    letter-spacing: .015em;
+
+    text-transform: lowercase;
+    white-space: nowrap;
+
+    transition: color .3s ease;
+}
+
+.attachment-label svg {
+    flex-shrink: 0;
+
+    width: 11px;
+    height: 13px;
+}
+
+.unsent-attachment:hover .attachment-thumbnail {
+    transform:
+        perspective(500px)
+        rotateX(-9deg)
+        translateY(-4px);
+
+    box-shadow:
+        0 0 0 1px rgba(117,162,255,.4),
+        0 0 16px rgba(117,162,255,.18);
+}
+
+.unsent-attachment:hover .attachment-label {
+    color: #ff85ba;
+}
+
+/* ORIGINAL EXPANDED PHOTOGRAPHS */
+
+.expanded-photo {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    background: transparent;
+
+    transform: none;
+    transform-origin: center center;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    z-index: 300;
+
+    border: 2px solid var(--blue-outline);
+
+    box-shadow:
+        0 0 0 1px rgba(117,162,255,.25),
+        0 18px 30px rgba(0,0,0,.65);
+
+    transition:
+        top .6s cubic-bezier(.22,1,.36,1),
+        left .6s cubic-bezier(.22,1,.36,1),
+        width .6s cubic-bezier(.22,1,.36,1),
+        height .6s cubic-bezier(.22,1,.36,1),
+        opacity .3s ease,
+        visibility 0s linear .6s;
+
+    overflow: hidden;
+}
+
+.expanded-photo.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transition-delay: 0s;
+}
+
+.expanded-photo > img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    background: #111;
+
+    filter: contrast(1.08) saturate(1.04);
+
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+
+    transform: none;
+}
+
+.expanded-photo::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        180deg,
+        rgba(255,255,255,.12),
+        transparent 14%,
+        transparent 85%,
+        rgba(0,0,0,.08)
+    );
+
+    pointer-events: none;
+    z-index: 2;
+}
+
+.expanded-photo::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0,0,0,.02) 0px,
+        rgba(0,0,0,.02) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+
+    pointer-events: none;
+    z-index: 3;
+}
+
+.expanded-photo-close {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    cursor: zoom-out;
+
+    z-index: 5;
+}
+
+.expanded-photo .tab-x {
+    color: #333;
+    z-index: 10;
+}
+
+/* ORIGINAL REVEAL UNSENT MESSAGE */
+
+.reveal-ui {
+    position: absolute;
+
+    left: 50%;
+    bottom: 12px;
+
+    transform: translateX(-50%);
+
+    z-index: 22;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity .35s ease,
+        visibility .35s ease;
+}
+
+.reveal-ui.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.reveal-button {
+    display: block;
+
+    padding: 5px 8px;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 0;
+
+    box-shadow: none;
+
+    color: var(--pink);
+
+    font-family: var(--ios-font);
+    font-size: 13px;
+    font-weight: 400;
+
+    letter-spacing: .015em;
+
+    text-transform: lowercase;
+    text-align: center;
+
+    text-shadow:
+        0 1px 3px rgba(0,0,0,.7);
+
+    white-space: nowrap;
+
+    transition: color .2s ease;
+}
+
+.reveal-button:hover {
+    color: #ff85ba;
+}
+
+/* =========================================
+   EH3.JPG — SINGLE ATTACHMENT WINDOW
+   ========================================= */
+
+.single-attachment-window {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    background: transparent;
+
+    border: 2px solid var(--blue-outline);
+
+    box-shadow:
+        0 0 0 1px rgba(117,162,255,.25),
+        0 18px 30px rgba(0,0,0,.65);
+
+    transform:
+        perspective(1600px)
+        rotateX(-3deg);
+
+    transform-origin: center center;
+
+    z-index: 310;
+
+    overflow: hidden;
+
+    transition:
+        top .65s cubic-bezier(.22,1,.36,1),
+        left .65s cubic-bezier(.22,1,.36,1),
+        width .65s cubic-bezier(.22,1,.36,1),
+        height .65s cubic-bezier(.22,1,.36,1),
+        opacity .35s ease,
+        visibility 0s linear .65s;
+}
+
+.single-attachment-window.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transition-delay: 0s;
+}
+
+.single-attachment-window > img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    background: #111;
+
+    filter: contrast(1.08) saturate(1.04);
+
+    pointer-events: none;
+
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.single-attachment-window::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0,0,0,.02) 0px,
+        rgba(0,0,0,.02) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+
+    pointer-events: none;
+
+    z-index: 2;
+}
+
+.single-attachment-close {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    cursor: zoom-out;
+
+    z-index: 30;
+}
+
+.single-attachment-close .tab-x {
+    color: rgba(35,35,35,.85);
+}
+
+/* ORIGINAL FLOATING PINK DRAFTS BOX */
+
+.floating-draft {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: min(32vw,460px);
+
+    display: flex;
+    flex-direction: column;
+
+    background: transparent;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateX(22px);
+
+    z-index: 400;
+
+    filter: drop-shadow(
+        0 12px 20px rgba(0,0,0,.28)
+    );
+
+    transition:
+        opacity .45s ease,
+        transform .55s cubic-bezier(.22,1,.36,1),
+        top .7s cubic-bezier(.22,1,.36,1),
+        visibility 0s linear .45s;
+}
+
+.floating-draft.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateX(0);
+
+    transition-delay: 0s;
+}
+
+/* ORIGINAL GLOSSY PINK HEADER */
+
+.drafts-topbar {
+    position: relative;
+
+    flex-shrink: 0;
+
+    width: 100%;
+    height: 56px;
+
+    border-radius: 12px 12px 0 0;
+
+    background: linear-gradient(
+        180deg,
+        #ed8ab9 0%,
+        #db609c 48%,
+        #c44485 50%,
+        #ac2c6c 100%
+    );
+
+    border: 1px solid #8c2859;
+    border-bottom: 1px solid #a32a65;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.26),
+        inset 0 -1px 0 rgba(0,0,0,.08);
+}
+
+.drafts-title {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%,-50%);
+
+    color: #000;
+
+    font-family: var(--ios-font);
+    font-size: 24px;
+    font-weight: 700;
+
+    letter-spacing: -.035em;
+    line-height: 1;
+
+    white-space: nowrap;
+
+    text-shadow:
+        0 1px 0 rgba(255,255,255,.12);
+}
+
+.drafts-count {
+    position: absolute;
+
+    top: 50%;
+    right: 17px;
+
+    transform: translateY(-50%);
+
+    color: #000;
+
+    font-size: 19px;
+    font-weight: 400;
+
+    letter-spacing: -.02em;
+}
+
+.drafts-back {
+    position: absolute;
+
+    top: 50%;
+    left: 10px;
+
+    transform: translateY(-50%);
+
+    width: 83px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding-left: 9px;
+
+    color: #000;
+
+    font-family: var(--ios-font);
+    font-size: 17px;
+    font-weight: 700;
+
+    letter-spacing: -.025em;
+
+    isolation: isolate;
+}
+
+.drafts-back svg {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: -1;
+}
+
+.drafts-back:active {
+    filter: brightness(.85);
+}
+
+/* ORIGINAL MESSAGE BODY */
+
+.drafts-message {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-height: 0;
+
+    background: var(--message-pink);
+
+    border-radius: 0 0 24px 24px;
+}
+
+.draft-bubble {
+    padding: 20px 23px 23px;
+
+    color: #fff7fb;
+
+    font-family: var(--ios-font);
+    font-size: 17px;
+    font-weight: 400;
+
+    line-height: 1.48;
+    letter-spacing: normal;
+
+    text-align: left;
+    white-space: normal;
+
+    overflow-wrap: anywhere;
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        rgba(0,0,0,.3)
+        transparent;
+
+    overscroll-behavior: contain;
+
+    border-radius: inherit;
+}
+
+.draft-bubble::-webkit-scrollbar {
+    width: 5px;
+}
+
+.draft-bubble::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.draft-bubble::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,.25);
+
+    border-radius: 10px;
+}
+
+/* ORIGINAL IMESSAGE BUBBLE TAIL */
+
+.drafts-message::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 3px;
+    left: -10px;
+
+    width: 28px;
+    height: 27px;
+
+    background: var(--message-pink);
+
+    clip-path: polygon(
+        100% 0,
+        100% 70%,
+        20% 100%,
+        0 94%,
+        48% 58%,
+        55% 0
+    );
+
+    pointer-events: none;
+}
+
+/* =========================================
+   UPDATED PHOTOGRAPHIC DRAFT 01
+
+   ALL IMAGES SQUARE
+   ALL IMAGES CENTER-CROPPED
+   ORIGINAL ROUNDED CORNERS
+   ========================================= */
+
+.draft-visual {
+    position: relative;
+
+    display: none;
+
+    width: 100%;
+    min-height: 0;
+
+    overflow: hidden;
+
+    background: var(--message-pink);
+
+    border-radius: 0 0 24px 24px;
+
+    transition:
+        height .7s cubic-bezier(.22,1,.36,1);
+}
+
+.floating-draft.visual-mode .draft-bubble {
+    display: none;
+}
+
+.floating-draft.visual-mode .draft-visual {
+    display: block;
+}
+
+.draft-visual-stage {
+    position: relative;
+
+    width: calc(
+        100% - var(--visual-padding) * 2
+    );
+
+    margin: var(--visual-padding) auto;
+
+    height: 0;
+
+    overflow: hidden;
+
+    border-radius: var(--visual-radius);
+
+    background: transparent;
+
+    isolation: isolate;
+
+    transition:
+        height .7s cubic-bezier(.22,1,.36,1);
+}
+
+/* SQUARE PHOTOGRAPH FRAMES */
+
+.draft-visual-frame {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: 1 / 1;
+
+    overflow: hidden;
+
+    border-radius: var(--visual-radius);
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition:
+        opacity .65s cubic-bezier(.4,0,.2,1),
+        top 1s cubic-bezier(.22,1,.36,1),
+        left 1s cubic-bezier(.22,1,.36,1),
+        width 1s cubic-bezier(.22,1,.36,1),
+        height 1s cubic-bezier(.22,1,.36,1);
+
+    -webkit-mask-image:
+        -webkit-radial-gradient(white,black);
+
+    mask-image:
+        radial-gradient(white,black);
+}
+
+/* ALL IMAGES CENTER-CROPPED INTO SQUARES */
+
+.draft-visual-frame img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: 50% 50%;
+
+    border-radius: inherit;
+
+    filter: contrast(1.08) saturate(1.04);
+
+    pointer-events: none;
+
+    user-select: none;
+    -webkit-user-drag: none;
+
+    transform: none;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.draft-visual-frame::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border-radius: inherit;
+
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0,0,0,.02) 0px,
+        rgba(0,0,0,.02) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+
+    pointer-events: none;
+}
+
+/* ORIGINAL CROSS DISSOLVE STATES */
+
+.draft-visual-frame.active {
+    opacity: 1;
+    z-index: 6;
+}
+
+.draft-visual-frame.underneath {
+    opacity: 1;
+    z-index: 5;
+}
+
+.draft-visual-frame.incoming {
+    opacity: 0;
+    z-index: 8;
+}
+
+.draft-visual-frame.dissolving {
+    opacity: 1;
+    z-index: 8;
+}
+
+/* =========================================
+   NEW FINAL OVERLAPPING COLLAGE
+
+   M11                 M22
+
+             M33
+
+   M44                 M55
+
+   ALL FIVE IMAGES EQUALLY SIZED
+   M33 OVERLAPS THE FOUR CORNER IMAGES
+   ========================================= */
+
+.draft-visual-stage.assembled
+.draft-visual-frame {
+    opacity: 1;
+
+    z-index: 2;
+
+    transition:
+        opacity .65s ease,
+        top 1s cubic-bezier(.22,1,.36,1),
+        left 1s cubic-bezier(.22,1,.36,1),
+        width 1s cubic-bezier(.22,1,.36,1),
+        height 1s cubic-bezier(.22,1,.36,1),
+        box-shadow .65s ease;
+}
+
+/* CENTER PHOTOGRAPH ON TOP */
+
+.draft-visual-stage.assembled
+.draft-visual-frame[data-index="2"] {
+    z-index: 10;
+
+    box-shadow:
+        0 0 0 2px var(--message-pink),
+        0 4px 10px rgba(0,0,0,.17);
+}
+
+/* KEEP LAST IMAGE VISIBLE DURING ASSEMBLY */
+
+.draft-visual-frame.assembly-background {
+    opacity: 1;
+    z-index: 1;
+
+    transition: opacity .45s ease;
+}
+
+.draft-visual-stage.assembled
+.draft-visual-frame.assembly-background {
+    z-index: 1;
+}
+
+.draft-visual-stage.assembled
+.draft-visual-frame.assembly-background.fading {
+    opacity: 0;
+
+    transition: opacity .45s ease;
+}
+
+/* ORIGINAL TABLET SETTINGS */
+
+@media (min-width:681px) and (max-width:1000px) {
+
+    :root {
+        --bubble-width: 58px;
+        --bubble-height: 33px;
+    }
+
+    .typing-target {
+        width: 70px;
+        height: 65px;
+    }
+
+    .typing-target[data-index="0"],
+    .typing-target[data-index="2"] {
+        right: calc(100% + 2px);
+    }
+
+    .typing-target[data-index="1"] {
+        left: calc(100% + 2px);
+    }
+
+    .floating-draft {
+        width: 37vw;
+    }
+
+    .draft-bubble {
+        font-size: 15px;
+        padding: 18px 19px;
+    }
+
+    .unsent-attachment {
+        width: 78px;
+        right: 10px;
+        bottom: 22px;
+    }
+
+    .attachment-label {
+        font-size: 9px;
+    }
+}
+
+/* ORIGINAL MOBILE SETTINGS */
+
+@media (max-width:680px) {
+
+    :root {
+        --tab-width: 74vw;
+        --expanded-width: 74vw;
+
+        --bubble-width: 42px;
+        --bubble-height: 27px;
+
+        --visual-padding: 15px;
+        --visual-gap: 6px;
+        --visual-radius: 12px;
+    }
+
+    .back-link {
+        top: 12px;
+        left: 10px;
+        font-size: 10px;
+    }
+
+    .back-link svg {
+        width: 9px;
+        height: 13px;
+    }
+
+    .tab-x {
+        left: 6px;
+    }
+
+    .typing-target {
+        width: 44px;
+        height: 55px;
+    }
+
+    .typing-target[data-index="0"],
+    .typing-target[data-index="2"] {
+        right: calc(100% + 1px);
+    }
+
+    .typing-target[data-index="1"] {
+        left: calc(100% + 1px);
+    }
+
+    .typing-bubble {
+        gap: 4px;
+    }
+
+    .typing-dot {
+        width: 5px;
+        height: 5px;
+    }
+
+    .typing-bubble::before {
+        width: 9px;
+        height: 9px;
+        bottom: -3px;
+    }
+
+    .typing-bubble::after {
+        width: 4px;
+        height: 4px;
+        bottom: -7px;
+    }
+
+    .reveal-ui {
+        bottom: 9px;
+    }
+
+    .reveal-button {
+        font-size: 11px;
+    }
+
+    .floating-draft {
+        width: 73vw;
+    }
+
+    .drafts-topbar {
+        height: 48px;
+    }
+
+    .drafts-title {
+        font-size: 21px;
+    }
+
+    .drafts-count {
+        font-size: 16px;
+        right: 12px;
+    }
+
+    .drafts-back {
+        width: 70px;
+        height: 30px;
+        font-size: 14px;
+    }
+
+    .draft-bubble {
+        font-size: 14px;
+        padding: 16px 18px;
+        line-height: 1.45;
+    }
+
+    .unsent-attachment {
+        width: 42px;
+        right: 5px;
+        bottom: 20px;
+
+        gap: 5px;
+    }
+
+    .attachment-label {
+        font-size: 9px;
+
+        line-height: 1.2;
+
+        white-space: normal;
+        text-align: center;
+    }
+
+    .attachment-label svg {
+        display: none;
+    }
+}
+
+@media (max-width:370px) {
+
+    :root {
+        --tab-width: 72vw;
+        --expanded-width: 72vw;
+
+        --bubble-width: 35px;
+        --bubble-height: 24px;
+    }
+
+    .typing-target {
+        width: 36px;
+    }
+
+    .reveal-button {
+        font-size: 10px;
+    }
+
+    .unsent-attachment {
+        width: 35px;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: .01ms !important;
+        animation-delay: 0ms !important;
+
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="screen" id="screen">
+
+    <!-- ORIGINAL BACK BUTTON -->
+
+    <a class="back-link" href="page2.html">
+
+        <svg viewBox="0 0 16 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <path d="M12 3L3 12l9 9"/>
+
+        </svg>
+
+        Back
+
+    </a>
+
+    <!-- ORIGINAL THREE PHOTO TABS -->
+
+    <div class="stack" id="stack"></div>
+
+    <!-- ONLY REMAINING UNSENT ATTACHMENT -->
+
+    <button class="unsent-attachment"
+            id="unsentAttachment"
+            type="button"
+            aria-label="Open unsent photograph"
+            aria-hidden="false"
+            tabindex="0">
+
+        <span class="attachment-thumbnail"
+              id="attachmentThumbnail">
+
+            <img src="eh3.jpg"
+                 alt="Unsent attachment"
+                 draggable="false">
+
+        </span>
+
+        <span class="attachment-label">
+
+            <svg viewBox="0 0 20 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.6"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <path d="M7 17L15 9
+                         C20 4 13 -2 9 3
+                         L2 11
+                         C-3 17 5 25 11 19
+                         L18 12"/>
+
+            </svg>
+
+            unsent attachment
+
+        </span>
+
+    </button>
+
+    <!-- MAIN EXPANDED PHOTOGRAPH -->
+
+    <div class="expanded-photo"
+         id="expandedPhoto"
+         aria-hidden="true"
+         inert>
+
+        <img id="expandedImage"
+             alt="Expanded photograph"
+             draggable="false">
+
+        <button class="expanded-photo-close"
+                id="expandedPhotoClose"
+                type="button"
+                aria-label="Close photograph">
+
+            <span class="tab-x">
+
+                <svg viewBox="0 0 16 16"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     stroke-linecap="round">
+
+                    <path d="M3 3L13 13M3 13L13 3"/>
+
+                </svg>
+
+            </span>
+
+        </button>
+
+        <div class="reveal-ui" id="revealUI">
+
+            <button class="reveal-button"
+                    id="revealButton"
+                    type="button">
+
+                click to reveal unsent message
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- EH3.JPG SINGLE ATTACHMENT -->
+
+    <div class="single-attachment-window"
+         id="singleAttachmentWindow"
+         aria-hidden="true"
+         inert>
+
+        <img src="eh3.jpg"
+             id="singleAttachmentImage"
+             alt="Unsent photograph"
+             draggable="false">
+
+        <button class="single-attachment-close"
+                id="singleAttachmentClose"
+                type="button"
+                aria-label="Close unsent photograph">
+
+            <span class="tab-x">
+
+                <svg viewBox="0 0 16 16"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     stroke-linecap="round">
+
+                    <path d="M3 3L13 13M3 13L13 3"/>
+
+                </svg>
+
+            </span>
+
+        </button>
+
+    </div>
+
+    <!-- ORIGINAL PINK DRAFTS BOX -->
+
+    <section class="floating-draft"
+             id="floatingDraft"
+             aria-label="Unsent message"
+             aria-hidden="true"
+             inert>
+
+        <header class="drafts-topbar">
+
+            <button class="drafts-back"
+                    id="draftsBack"
+                    type="button">
+
+                <svg viewBox="0 0 190 76"
+                     preserveAspectRatio="none"
+                     aria-hidden="true">
+
+                    <defs>
+
+                        <linearGradient id="backGradient"
+                                        x1="0"
+                                        y1="0"
+                                        x2="0"
+                                        y2="1">
+
+                            <stop offset="0%"
+                                  stop-color="#ed91bd"/>
+
+                            <stop offset="48%"
+                                  stop-color="#d86a9f"/>
+
+                            <stop offset="50%"
+                                  stop-color="#c04983"/>
+
+                            <stop offset="100%"
+                                  stop-color="#a92d68"/>
+
+                        </linearGradient>
+
+                    </defs>
+
+                    <path d="M2 38 L28 3 H175
+                             Q187 3 187 15
+                             V61
+                             Q187 73 175 73
+                             H28 Z"
+
+                          fill="url(#backGradient)"
+                          stroke="#85234f"
+                          stroke-width="3"/>
+
+                </svg>
+
+                Back
+
+            </button>
+
+            <div class="drafts-title">
+                Drafts
+            </div>
+
+            <div class="drafts-count"
+                 id="draftsCount">
+
+                01
+
+            </div>
+
+        </header>
+
+        <div class="drafts-message">
+
+            <!-- WRITTEN DRAFTS 02 AND 03 -->
+
+            <div class="draft-bubble"
+                 id="draftBubble"
+                 tabindex="0"></div>
+
+            <!-- SQUARE PHOTOGRAPHIC DRAFT 01 -->
+
+            <div class="draft-visual"
+                 id="draftVisual">
+
+                <div class="draft-visual-stage"
+                     id="draftVisualStage"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+/* MAIN PHOTOGRAPH ORDER */
+
+const photographs = [
+    "eh1.jpg",
+    "chapter5.jpg",
+    "eh2.jpg"
+];
+
+/* ORIGINAL DRAFT CONTENT */
+
+const drafts = [
+
+    {
+        type: "visual",
+
+        text: "",
+
+        images: [
+            "m11.jpg",
+            "m22.jpg",
+            "m33.jpg",
+            "m44.jpg",
+            "m55.jpg"
+        ]
+    },
+
+    {
+        type: "text",
+
+        text: `There was a period of time when I had difficulty grasping femininity. I was taught from an early age to act and dress modestly, to express myself in ways that would help me blend into the crowd, simply because I was a woman. But is that really what femininity is? We cover ourselves to avoid the catcalling, the slut-shaming, and the constant judgment, but when do we start living apart from all that shame? It’s funny if you think about it, because women are taught to see themselves through the male gaze, as if concealment is the only way to be prettified, respected, or considered desirable. I don’t fucking want that. The more I allowed myself to explore my own desires and pleasures, the more I fell in love with being a woman on my own terms. I’ll probably always feel vulnerable in my own skin, but perhaps that’s exactly what I need. Maybe femininity was never about protecting myself from being seen, but allowing myself to exist without shame.`,
+
+        images: []
+    },
+
+    {
+        type: "text",
+
+        text: `I had no idea what I wanted. I was, just, laying there and staring up at the ceiling. The entire time I was fixated on that one broken fan wheezing in the corner of the room, and all that sweat dripping off of him, honestly, you could say I was having the time of my life. Hell, I’m fucking with you. I still remember all of it so vividly to this day, but it’s nothing about the sex really. There wasn’t much foreplay happening either. So, it really wasn’t pleasurable. I was in an incredibly vulnerable state, yes, but besides the fact that I was naked, I was just, there. I thought to myself, if this is the average experience, where do all the fantasies, the sex dreams, the masturbating and arousement come from? There has to be more. We were fucking and then we were done with it, in what, ten minutes? I had to figure out what I needed, what turns me on, how to get intimate in bed, and all that led to me realizing that I had to learn how to be intimate with myself before anything else.`,
+
+        images: []
+    }
+
+];
+
+/* ELEMENTS */
+
+const screen =
+    document.getElementById("screen");
+
+const stack =
+    document.getElementById("stack");
+
+const expandedPhoto =
+    document.getElementById("expandedPhoto");
+
+const expandedImage =
+    document.getElementById("expandedImage");
+
+const expandedPhotoClose =
+    document.getElementById("expandedPhotoClose");
+
+const revealUI =
+    document.getElementById("revealUI");
+
+const revealButton =
+    document.getElementById("revealButton");
+
+const floatingDraft =
+    document.getElementById("floatingDraft");
+
+const draftsBack =
+    document.getElementById("draftsBack");
+
+const draftsCount =
+    document.getElementById("draftsCount");
+
+const draftBubble =
+    document.getElementById("draftBubble");
+
+const draftVisual =
+    document.getElementById("draftVisual");
+
+const draftVisualStage =
+    document.getElementById("draftVisualStage");
+
+const unsentAttachment =
+    document.getElementById("unsentAttachment");
+
+const attachmentThumbnail =
+    document.getElementById("attachmentThumbnail");
+
+const singleAttachmentWindow =
+    document.getElementById("singleAttachmentWindow");
+
+const singleAttachmentImage =
+    document.getElementById("singleAttachmentImage");
+
+const singleAttachmentClose =
+    document.getElementById("singleAttachmentClose");
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+/* ORIGINAL EXPANDED WIDTH */
+
+const expandedWidthMeasure =
+    document.createElement("div");
+
+expandedWidthMeasure.style.cssText = `
+    position:absolute;
+    width:var(--expanded-width);
+    height:0;
+    visibility:hidden;
+    pointer-events:none;
+`;
+
+screen.appendChild(expandedWidthMeasure);
+
+/* STATE */
+
+let expandedIndex = null;
+let draftsOpen = false;
+let attachmentOpen = false;
+let activeDrag = null;
+let transitioning = false;
+
+let expansionVersion = 0;
+let attachmentVersion = 0;
+
+let revealTimer = null;
+let absorptionTimer = null;
+
+const returnTimers = new WeakMap();
+
+const tabs = [];
+const targets = [];
+
+/* VISUAL DRAFT STATE */
+
+let visualVersion = 0;
+let visualTimers = [];
+
+let visualFrames = [];
+let visualIndex = 0;
+let visualAssembled = false;
+
+let visualBodyHeight = null;
+
+/* PRELOAD ALL PHOTOGRAPHIC DRAFT IMAGES */
+
+const preloadedVisualImages = new Map();
+
+function preloadImage(src) {
+
+    if (preloadedVisualImages.has(src)) {
+
+        return preloadedVisualImages.get(src);
+    }
+
+    const image = new Image();
+
+    image.loading = "eager";
+    image.decoding = "async";
+
+    const ready = new Promise(resolve => {
+
+        image.addEventListener(
+
+            "load",
+
+            async () => {
+
+                if (
+                    typeof image.decode === "function"
+                ) {
+
+                    try {
+                        await image.decode();
+                    } catch (error) {}
+                }
+
+                resolve();
+            },
+
+            { once:true }
+        );
+
+        image.addEventListener(
+
+            "error",
+
+            resolve,
+
+            { once:true }
+        );
+    });
+
+    image.src = src;
+
+    const entry = { image, ready };
+
+    preloadedVisualImages.set(
+        src,
+        entry
+    );
+
+    return entry;
+}
+
+drafts.forEach(draft => {
+
+    draft.images.forEach(preloadImage);
+});
+
+/* ORIGINAL SMALL X ICON */
+
+const closeIcon = `
+
+    <span class="tab-x">
+
+        <svg viewBox="0 0 16 16"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5"
+             stroke-linecap="round">
+
+            <path d="M3 3L13 13M3 13L13 3"/>
+
+        </svg>
+
+    </span>
+
+`;
+
+/* CREATE ORIGINAL PHOTO TABS */
+
+photographs.forEach((src,index) => {
+
+    const tab =
+        document.createElement("button");
+
+    tab.type = "button";
+    tab.className = "photo-tab";
+
+    tab.dataset.index = index;
+
+    tab.setAttribute(
+        "aria-label",
+        `Open photograph ${index + 1} or drag toward its message`
+    );
+
+    tab.innerHTML = `
+
+        <div class="tab-surface">
+
+            <img class="tab-image"
+                 src="${src}"
+                 alt=""
+                 draggable="false"
+                 loading="eager">
+
+            <div class="tab-glass"></div>
+
+            <div class="tab-edge"></div>
+
+            <div class="tab-lines"></div>
+
+            ${closeIcon}
+
+        </div>
+
+    `;
+
+    stack.appendChild(tab);
+
+    tabs.push(tab);
+});
+
+/* CREATE ORIGINAL TYPING BUBBLES */
+
+photographs.forEach((src,index) => {
+
+    const target =
+        document.createElement("button");
+
+    target.type = "button";
+
+    target.className =
+        "typing-target " +
+        (
+            index % 2 === 0
+                ? "left"
+                : "right"
+        );
+
+    target.dataset.index =
+        index;
+
+    target.setAttribute(
+        "aria-label",
+        `Reveal unsent message ${index + 1}`
+    );
+
+    target.innerHTML = `
+
+        <span class="typing-bubble">
+
+            <span class="typing-dot"></span>
+
+            <span class="typing-dot"></span>
+
+            <span class="typing-dot"></span>
+
+        </span>
+
+    `;
+
+    stack.appendChild(target);
+
+    targets.push(target);
+});
+
+/* ATTACHMENT VISIBILITY */
+
+function updateAttachmentVisibility() {
+
+    const suspended =
+        expandedIndex !== null ||
+        draftsOpen ||
+        attachmentOpen;
+
+    unsentAttachment.classList.toggle(
+        "suspended",
+        suspended
+    );
+
+    unsentAttachment.inert =
+        suspended;
+
+    unsentAttachment.tabIndex =
+        suspended ? -1 : 0;
+
+    unsentAttachment.setAttribute(
+        "aria-hidden",
+        suspended ? "true" : "false"
+    );
+}
+
+/* ORIGINAL INDIVIDUAL BUBBLE VISIBILITY */
+
+function updateTypingBubbleVisibility() {
+
+    targets.forEach((target,index) => {
+
+        const messageIsOpen =
+            draftsOpen &&
+            expandedIndex === index;
+
+        target.classList.toggle(
+            "message-open",
+            messageIsOpen
+        );
+
+        const unavailable =
+            messageIsOpen ||
+            attachmentOpen;
+
+        target.inert =
+            unavailable;
+
+        target.setAttribute(
+            "aria-hidden",
+            unavailable ? "true" : "false"
+        );
+
+        target.tabIndex =
+            unavailable ? -1 : 0;
+    });
+
+    updateAttachmentVisibility();
+}
+
+updateTypingBubbleVisibility();
+
+/* ORIGINAL NATURAL PHOTO DIMENSIONS */
+
+function getNaturalDimensions(
+    image,
+    heightMargin = 112
+) {
+
+    if (
+        !image ||
+        !image.naturalWidth ||
+        !image.naturalHeight
+    ) return null;
+
+    const viewportWidth =
+        screen.clientWidth;
+
+    const viewportHeight =
+        screen.clientHeight;
+
+    const maxWidth = Math.min(
+        expandedWidthMeasure.clientWidth,
+        viewportWidth * .88
+    );
+
+    const maxHeight = Math.max(
+
+        60,
+
+        Math.min(
+            viewportHeight * .88,
+            viewportHeight - heightMargin
+        )
+    );
+
+    const aspectRatio =
+        image.naturalWidth /
+        image.naturalHeight;
+
+    const width = Math.min(
+        maxWidth,
+        maxHeight * aspectRatio
+    );
+
+    const height =
+        width / aspectRatio;
+
+    return {
+
+        width,
+        height,
+
+        left:
+            (viewportWidth - width) / 2,
+
+        top:
+            (viewportHeight - height) / 2
+    };
+}
+
+function applyDimensions(
+    element,
+    dimensions
+) {
+
+    if (!dimensions) return;
+
+    element.style.width =
+        dimensions.width + "px";
+
+    element.style.height =
+        dimensions.height + "px";
+
+    element.style.left =
+        dimensions.left + "px";
+
+    element.style.top =
+        dimensions.top + "px";
+}
+
+function getExpandedDimensions(index) {
+
+    const image =
+        tabs[index]?.querySelector(".tab-image");
+
+    return getNaturalDimensions(image);
+}
+
+function positionExpandedPhoto(index) {
+
+    applyDimensions(
+
+        expandedPhoto,
+
+        getExpandedDimensions(index)
+    );
+}
+
+/* ORIGINAL DRAFT BOX AVAILABLE HEIGHT */
+
+function getAvailableDraftHeight() {
+
+    const viewportHeight =
+        screen.clientHeight;
+
+    const mobile =
+        screen.clientWidth <= 680;
+
+    const headerHeight =
+        floatingDraft
+        .querySelector(".drafts-topbar")
+        .offsetHeight;
+
+    return Math.max(
+
+        60,
+
+        mobile
+
+            ? viewportHeight * .76 - headerHeight
+
+            : viewportHeight - headerHeight - 64
+    );
+}
+
+function fitDraftText() {
+
+    const availableHeight =
+        getAvailableDraftHeight();
+
+    draftBubble.style.fontSize = "";
+
+    draftBubble.style.lineHeight = "";
+
+    draftBubble.style.height = "auto";
+
+    draftBubble.style.maxHeight =
+        availableHeight + "px";
+
+    draftBubble.style.overflowY =
+        "auto";
+
+    draftVisual.style.maxHeight =
+        availableHeight + "px";
+}
+
+/* ORIGINAL DRAFT POSITION */
+
+function positionDraft() {
+
+    if (
+        expandedIndex === null ||
+        attachmentOpen
+    ) return;
+
+    const viewportWidth =
+        screen.clientWidth;
+
+    const viewportHeight =
+        screen.clientHeight;
+
+    const mobile =
+        viewportWidth <= 680;
+
+    fitDraftText();
+
+    const messageWidth =
+        floatingDraft.offsetWidth;
+
+    const originalRightSpacing =
+        viewportWidth * .08 + 55;
+
+    const rightSpacing = mobile
+
+        ? 14
+
+        : originalRightSpacing -
+          (
+              expandedIndex === 0 ? 20 :
+              expandedIndex === 2 ? 45 :
+              0
+          );
+
+    const left = Math.max(
+
+        14,
+
+        viewportWidth -
+        messageWidth -
+        rightSpacing
+    );
+
+    floatingDraft.style.left =
+        left + "px";
+
+    const headerHeight =
+        floatingDraft
+        .querySelector(".drafts-topbar")
+        .offsetHeight;
+
+    const panelHeight =
+
+        floatingDraft.classList.contains("visual-mode") &&
+        visualBodyHeight !== null
+
+            ? headerHeight + visualBodyHeight
+
+            : floatingDraft.offsetHeight;
+
+    let top = mobile
+
+        ? viewportHeight - panelHeight - 24
+
+        : (viewportHeight - panelHeight) / 2;
+
+    top = Math.max(
+
+        18,
+
+        Math.min(
+            viewportHeight - panelHeight - 18,
+            top
+        )
+    );
+
+    floatingDraft.style.top =
+        top + "px";
+}
+
+/* =========================================
+   SQUARE VISUAL DRAFT DIMENSIONS
+   ========================================= */
+
+function getVisualPadding() {
+
+    return parseFloat(
+
+        getComputedStyle(draftVisual)
+        .getPropertyValue("--visual-padding")
+
+    ) || 20;
+}
+
+function getVisualGap() {
+
+    return parseFloat(
+
+        getComputedStyle(draftVisual)
+        .getPropertyValue("--visual-gap")
+
+    ) || 8;
+}
+
+function getVisualArea() {
+
+    const padding =
+        getVisualPadding();
+
+    const width = Math.max(
+
+        20,
+
+        floatingDraft.offsetWidth -
+        padding * 2
+    );
+
+    const maxHeight = Math.max(
+
+        20,
+
+        getAvailableDraftHeight() -
+        padding * 2
+    );
+
+    return {
+        padding,
+        width,
+        maxHeight
+    };
+}
+
+/* =========================================
+   EVERY SINGLE IMAGE HAS THE SAME SQUARE SIZE
+
+   NO CHANGES IN BOX HEIGHT BETWEEN IMAGES
+   ========================================= */
+
+function getSingleVisualLayout() {
+
+    const area =
+        getVisualArea();
+
+    const size = Math.min(
+        area.width,
+        area.maxHeight
+    );
+
+    return {
+
+        width: size,
+
+        height: size,
+
+        left:
+            (area.width - size) / 2,
+
+        top: 0
+    };
+}
+
+function applyFrameLayout(
+    frame,
+    layout
+) {
+
+    frame.style.width =
+        layout.width + "px";
+
+    frame.style.height =
+        layout.height + "px";
+
+    frame.style.left =
+        layout.left + "px";
+
+    frame.style.top =
+        layout.top + "px";
+}
+
+/* ORIGINAL AUTO-RESIZING PINK BOX */
+
+function setVisualStageHeight(
+    height,
+    immediate = false
+) {
+
+    const padding =
+        getVisualPadding();
+
+    if (immediate) {
+
+        draftVisual.style.transition =
+            "none";
+
+        draftVisualStage.style.transition =
+            "none";
+
+        floatingDraft.style.transition =
+            "none";
+    }
+
+    visualBodyHeight =
+        height + padding * 2;
+
+    draftVisualStage.style.height =
+        height + "px";
+
+    draftVisual.style.height =
+        visualBodyHeight + "px";
+
+    positionDraft();
+
+    if (immediate) {
+
+        void draftVisual.offsetWidth;
+
+        draftVisual.style.transition = "";
+
+        draftVisualStage.style.transition = "";
+
+        floatingDraft.style.transition = "";
+    }
+}
+
+/* CENTER ALL FIVE SQUARE IMAGES */
+
+function layoutSingleVisual(
+    index,
+    immediate = false
+) {
+
+    if (!visualFrames[index]) return;
+
+    const layout =
+        getSingleVisualLayout();
+
+    visualFrames.forEach(frame => {
+
+        if (immediate) {
+
+            frame.style.transition =
+                "none";
+        }
+
+        applyFrameLayout(
+            frame,
+            layout
+        );
+    });
+
+    setVisualStageHeight(
+        layout.height,
+        immediate
+    );
+
+    if (immediate) {
+
+        void draftVisualStage.offsetWidth;
+
+        visualFrames.forEach(frame => {
+
+            frame.style.transition = "";
+        });
+    }
+}
+
+/* =========================================
+   NEW OVERLAPPING FIVE-SQUARE COLLAGE
+
+   M11                 M22
+
+             M33
+
+   M44                 M55
+
+   ALL PHOTOGRAPHS ARE EQUALLY SIZED
+   CENTER PHOTOGRAPH OVERLAPS FOUR CORNERS
+   ========================================= */
+
+function getOverlappingCollageLayout() {
+
+    const area =
+        getVisualArea();
+
+    const gap =
+        getVisualGap();
+
+    const compositionSize = Math.min(
+        area.width,
+        area.maxHeight
+    );
+
+    /* FOUR CORNER SQUARES */
+
+    const squareSize =
+        (compositionSize - gap) / 2;
+
+    const offsetX =
+        (area.width - compositionSize) / 2;
+
+    const farEdge =
+        compositionSize - squareSize;
+
+    const center =
+        (compositionSize - squareSize) / 2;
+
+    const positions = [
+
+        /* M11 — TOP LEFT */
+
+        {
+            left: offsetX,
+            top: 0
+        },
+
+        /* M22 — TOP RIGHT */
+
+        {
+            left: offsetX + farEdge,
+            top: 0
+        },
+
+        /* M33 — CENTER, ON TOP */
+
+        {
+            left: offsetX + center,
+            top: center
+        },
+
+        /* M44 — BOTTOM LEFT */
+
+        {
+            left: offsetX,
+            top: farEdge
+        },
+
+        /* M55 — BOTTOM RIGHT */
+
+        {
+            left: offsetX + farEdge,
+            top: farEdge
+        }
+
+    ];
+
+    const layouts =
+        visualFrames.map((frame,index) => {
+
+            const position =
+                positions[index];
+
+            return {
+
+                frame,
+
+                width:
+                    squareSize,
+
+                height:
+                    squareSize,
+
+                left:
+                    position.left,
+
+                top:
+                    position.top
+            };
+        });
+
+    return {
+
+        layouts,
+
+        height:
+            compositionSize
+    };
+}
+
+/* APPLY THE OVERLAPPING COLLAGE */
+
+function layoutOverlappingCollage(
+    immediate = false
+) {
+
+    const result =
+        getOverlappingCollageLayout();
+
+    result.layouts.forEach(layout => {
+
+        if (immediate) {
+
+            layout.frame.style.transition =
+                "none";
+        }
+
+        applyFrameLayout(
+            layout.frame,
+            layout
+        );
+    });
+
+    setVisualStageHeight(
+        result.height,
+        immediate
+    );
+
+    if (immediate) {
+
+        void draftVisualStage.offsetWidth;
+
+        result.layouts.forEach(layout => {
+
+            layout.frame.style.transition =
+                "";
+        });
+    }
+}
+
+/* ORIGINAL VISUAL DRAFT RESET */
+
+function stopVisualAnimation() {
+
+    visualVersion++;
+
+    visualTimers.forEach(timer => {
+
+        clearTimeout(timer);
+    });
+
+    visualTimers = [];
+}
+
+function resetVisualDraft() {
+
+    stopVisualAnimation();
+
+    draftVisualStage.classList.remove(
+        "assembled"
+    );
+
+    draftVisualStage.replaceChildren();
+
+    draftVisualStage.style.height =
+        "0px";
+
+    draftVisual.style.height =
+        "";
+
+    visualFrames = [];
+
+    visualIndex = 0;
+
+    visualAssembled = false;
+
+    visualBodyHeight = null;
+}
+
+function scheduleVisualStep(
+    callback,
+    delay,
+    version
+) {
+
+    const timer = setTimeout(() => {
+
+        if (
+            !draftsOpen ||
+            version !== visualVersion
+        ) return;
+
+        callback();
+
+    },reducedMotion ? 0 : delay);
+
+    visualTimers.push(timer);
+}
+
+/* PREPARE M11 AS THE FIRST SQUARE IMAGE */
+
+function prepareVisualDraft(index) {
+
+    resetVisualDraft();
+
+    const images =
+        drafts[index].images;
+
+    if (!images.length) return;
+
+    images.forEach((src,imageIndex) => {
+
+        const frame =
+            document.createElement("div");
+
+        frame.className =
+            "draft-visual-frame";
+
+        frame.dataset.index =
+            imageIndex;
+
+        frame.dataset.src =
+            src;
+
+        frame.style.transition =
+            "none";
+
+        const cached =
+            preloadedVisualImages.get(src);
+
+        const image = cached
+
+            ? cached.image.cloneNode(false)
+
+            : document.createElement("img");
+
+        image.src = src;
+
+        image.alt =
+            `Photographic draft ${imageIndex + 1}`;
+
+        image.draggable = false;
+
+        image.loading = "eager";
+
+        frame.appendChild(image);
+
+        if (imageIndex === 0) {
+
+            frame.classList.add(
+                "active"
+            );
+
+            frame.style.opacity =
+                "1";
+        }
+
+        draftVisualStage.appendChild(
+            frame
+        );
+
+        visualFrames.push(frame);
+    });
+
+    layoutSingleVisual(0,true);
+
+    void draftVisualStage.offsetWidth;
+
+    visualFrames.forEach(frame => {
+
+        frame.style.transition =
+            "";
+    });
+
+    visualFrames[0].style.opacity =
+        "";
+}
+
+/* =========================================
+   ORIGINAL 650MS CROSS DISSOLVE
+
+   ALL PHOTOGRAPHS REMAIN SQUARE
+   AND CENTERED IN THE SAME POSITION
+   ========================================= */
+
+function flipVisualFrame(
+    index,
+    version
+) {
+
+    if (
+        !draftsOpen ||
+        visualAssembled ||
+        version !== visualVersion
+    ) return;
+
+    const current =
+        visualFrames[visualIndex];
+
+    const next =
+        visualFrames[index];
+
+    if (!current || !next) return;
+
+    visualFrames.forEach(frame => {
+
+        if (
+            frame !== current &&
+            frame !== next
+        ) {
+
+            frame.style.transition =
+                "none";
+
+            frame.classList.remove(
+                "active",
+                "incoming",
+                "underneath",
+                "dissolving"
+            );
+
+            void frame.offsetWidth;
+
+            frame.style.transition =
+                "";
+        }
+    });
+
+    current.classList.remove(
+        "active",
+        "incoming",
+        "dissolving"
+    );
+
+    current.classList.add(
+        "underneath"
+    );
+
+    next.style.transition =
+        "none";
+
+    next.classList.remove(
+        "active",
+        "underneath",
+        "dissolving"
+    );
+
+    next.classList.add(
+        "incoming"
+    );
+
+    applyFrameLayout(
+
+        next,
+
+        getSingleVisualLayout()
+    );
+
+    void next.offsetWidth;
+
+    next.style.transition =
+        "";
+
+    requestAnimationFrame(() => {
+
+        if (
+            !draftsOpen ||
+            version !== visualVersion
+        ) return;
+
+        next.classList.remove(
+            "incoming"
+        );
+
+        next.classList.add(
+            "dissolving"
+        );
+
+        scheduleVisualStep(() => {
+
+            next.style.transition =
+                "none";
+
+            current.style.transition =
+                "none";
+
+            next.classList.remove(
+                "incoming",
+                "dissolving"
+            );
+
+            next.classList.add(
+                "active"
+            );
+
+            current.classList.remove(
+                "active",
+                "underneath",
+                "dissolving"
+            );
+
+            void draftVisualStage.offsetWidth;
+
+            next.style.transition =
+                "";
+
+            current.style.transition =
+                "";
+
+            visualIndex =
+                index;
+
+        },690,version);
+    });
+}
+
+/* =========================================
+   FINAL OVERLAPPING COLLAGE ASSEMBLY
+
+   THE FOUR OUTER PHOTOS MOVE TO CORNERS
+   M33 REMAINS IN THE CENTER
+
+   ALL FIVE STAY SQUARE
+   ========================================= */
+
+function assembleVisualCollage(version) {
+
+    if (
+        !draftsOpen ||
+        version !== visualVersion ||
+        !visualFrames.length ||
+        visualAssembled
+    ) return;
+
+    visualAssembled =
+        true;
+
+    if (reducedMotion) {
+
+        visualFrames.forEach(frame => {
+
+            frame.classList.remove(
+                "active",
+                "incoming",
+                "underneath",
+                "dissolving"
+            );
+        });
+
+        draftVisualStage.classList.add(
+            "assembled"
+        );
+
+        layoutOverlappingCollage(true);
+
+        return;
+    }
+
+    const lastFrame =
+        visualFrames[visualIndex];
+
+    const background =
+        lastFrame.cloneNode(true);
+
+    background.className =
+        "draft-visual-frame assembly-background";
+
+    background.removeAttribute(
+        "data-index"
+    );
+
+    background.style.transition =
+        "none";
+
+    draftVisualStage.prepend(
+        background
+    );
+
+    void draftVisualStage.offsetWidth;
+
+    background.style.transition =
+        "";
+
+    visualFrames.forEach(frame => {
+
+        frame.classList.remove(
+            "active",
+            "incoming",
+            "underneath",
+            "dissolving"
+        );
+    });
+
+    draftVisualStage.classList.add(
+        "assembled"
+    );
+
+    layoutOverlappingCollage(false);
+
+    scheduleVisualStep(() => {
+
+        background.classList.add(
+            "fading"
+        );
+
+    },600,version);
+
+    scheduleVisualStep(() => {
+
+        background.remove();
+
+    },1050,version);
+}
+
+/* =========================================
+   ORIGINAL PAGE6 PLAYBACK SPEED
+
+   650MS INITIAL HOLD
+   1000MS FRAME INTERVAL
+   650MS CROSS DISSOLVE
+
+   M11 → M22 → M33 → M44 → M55
+
+   THEN OVERLAPPING SQUARE COLLAGE
+   ========================================= */
+
+function startVisualSequence(index) {
+
+    if (!visualFrames.length) return;
+
+    const version =
+        visualVersion;
+
+    const imageReadiness =
+        drafts[index].images.map(src => {
+
+            return preloadedVisualImages.get(src)?.ready
+                || Promise.resolve();
+        });
+
+    Promise.all(imageReadiness).then(() => {
+
+        if (
+            !draftsOpen ||
+            expandedIndex !== index ||
+            version !== visualVersion
+        ) return;
+
+        layoutSingleVisual(0,true);
+
+        if (reducedMotion) {
+
+            assembleVisualCollage(
+                version
+            );
+
+            return;
+        }
+
+        const firstHold =
+            650;
+
+        const frameDuration =
+            1000;
+
+        for (
+            let frameIndex = 1;
+            frameIndex < visualFrames.length;
+            frameIndex++
+        ) {
+
+            scheduleVisualStep(
+
+                () => flipVisualFrame(
+                    frameIndex,
+                    version
+                ),
+
+                firstHold +
+                (frameIndex - 1) *
+                frameDuration,
+
+                version
+            );
+        }
+
+        const assemblyTime =
+            firstHold +
+            Math.max(
+                0,
+                visualFrames.length - 2
+            ) *
+            frameDuration +
+            1050;
+
+        scheduleVisualStep(
+
+            () => assembleVisualCollage(
+                version
+            ),
+
+            assemblyTime,
+
+            version
+        );
+    });
+}
+
+/* OPEN DRAFT */
+
+function openDraft(index) {
+
+    if (
+        attachmentOpen ||
+        !Number.isInteger(index) ||
+        index < 0 ||
+        index >= drafts.length
+    ) return;
+
+    if (expandedIndex !== index) {
+
+        openPhoto(
+            index,
+            false,
+            true
+        );
+
+        return;
+    }
+
+    clearTimeout(revealTimer);
+
+    draftsOpen =
+        true;
+
+    revealUI.classList.remove(
+        "show"
+    );
+
+    floatingDraft.dataset.index =
+        index;
+
+    draftsCount.textContent =
+        String(index + 1).padStart(2,"0");
+
+    const draft =
+        drafts[index];
+
+    resetVisualDraft();
+
+    if (draft.type === "visual") {
+
+        floatingDraft.classList.add(
+            "visual-mode"
+        );
+
+        draftBubble.textContent =
+            "";
+
+        prepareVisualDraft(
+            index
+        );
+
+    } else {
+
+        floatingDraft.classList.remove(
+            "visual-mode"
+        );
+
+        draftBubble.textContent =
+            draft.text;
+
+        draftBubble.scrollTop =
+            0;
+    }
+
+    floatingDraft.style.transition =
+        "none";
+
+    positionDraft();
+
+    void floatingDraft.offsetWidth;
+
+    floatingDraft.style.transition =
+        "";
+
+    floatingDraft.inert =
+        false;
+
+    floatingDraft.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+    floatingDraft.classList.add(
+        "show"
+    );
+
+    updateTypingBubbleVisibility();
+
+    if (
+        draft.type === "visual" &&
+        draft.images.length
+    ) {
+
+        startVisualSequence(
+            index
+        );
+    }
+}
+
+/* CLOSE DRAFT */
+
+function closeDraft(
+    restoreReveal = true
+) {
+
+    draftsOpen =
+        false;
+
+    stopVisualAnimation();
+
+    floatingDraft.classList.remove(
+        "show"
+    );
+
+    if (
+        floatingDraft.contains(
+            document.activeElement
+        )
+    ) {
+
+        document.activeElement.blur();
+    }
+
+    floatingDraft.inert =
+        true;
+
+    floatingDraft.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    if (
+        restoreReveal &&
+        expandedIndex !== null
+    ) {
+
+        revealUI.classList.add(
+            "show"
+        );
+    }
+
+    updateTypingBubbleVisibility();
+}
+
+/* ORIGINAL EXPANDED MAIN PHOTO OPENING */
+
+function openPhoto(
+    index,
+    keyboard = false,
+    revealImmediately = false
+) {
+
+    if (
+        activeDrag ||
+        transitioning ||
+        attachmentOpen
+    ) return;
+
+    clearTimeout(revealTimer);
+
+    closeDraft(false);
+
+    const version =
+        ++expansionVersion;
+
+    const image =
+        tabs[index].querySelector(
+            ".tab-image"
+        );
+
+    if (!image.naturalWidth) {
+
+        if (image.complete) return;
+
+        image.addEventListener(
+
+            "load",
+
+            () => {
+
+                if (
+                    version !== expansionVersion ||
+                    attachmentOpen
+                ) return;
+
+                openPhoto(
+                    index,
+                    keyboard,
+                    revealImmediately
+                );
+            },
+
+            { once:true }
+        );
+
+        return;
+    }
+
+    expandedIndex =
+        index;
+
+    expandedPhoto.dataset.index =
+        index;
+
+    updateAttachmentVisibility();
+
+    revealUI.classList.remove(
+        "show"
+    );
+
+    const originalRect =
+        tabs[index].getBoundingClientRect();
+
+    expandedImage.src =
+        photographs[index];
+
+    expandedImage.alt =
+        `Expanded photograph ${index + 1}`;
+
+    expandedPhoto.style.transition =
+        "none";
+
+    expandedPhoto.style.transform =
+        "none";
+
+    applyDimensions(
+        expandedPhoto,
+        originalRect
+    );
+
+    expandedPhoto.classList.add(
+        "show"
+    );
+
+    expandedPhoto.inert =
+        false;
+
+    expandedPhoto.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+    void expandedPhoto.offsetWidth;
+
+    expandedPhoto.style.transition =
+        "";
+
+    requestAnimationFrame(() => {
+
+        if (
+            version !== expansionVersion
+        ) return;
+
+        positionExpandedPhoto(
+            index
+        );
+
+        if (keyboard) {
+
+            expandedPhotoClose.focus({
+                preventScroll:true
+            });
+        }
+
+        revealTimer = setTimeout(() => {
+
+            if (
+                version !== expansionVersion ||
+                expandedIndex !== index ||
+                attachmentOpen
+            ) return;
+
+            if (revealImmediately) {
+
+                openDraft(
+                    index
+                );
+
+            } else {
+
+                revealUI.classList.add(
+                    "show"
+                );
+            }
+
+        },reducedMotion ? 0 : 600);
+    });
+}
+
+/* ORIGINAL MAIN PHOTO CLOSING */
+
+function closePhoto(
+    immediate = false
+) {
+
+    clearTimeout(revealTimer);
+
+    expansionVersion++;
+
+    closeDraft(false);
+
+    revealUI.classList.remove(
+        "show"
+    );
+
+    if (expandedIndex === null) {
+
+        updateAttachmentVisibility();
+
+        return;
+    }
+
+    const index =
+        expandedIndex;
+
+    expandedIndex =
+        null;
+
+    updateTypingBubbleVisibility();
+
+    const originalRect =
+        tabs[index].getBoundingClientRect();
+
+    if (immediate) {
+
+        expandedPhoto.style.transition =
+            "none";
+    }
+
+    applyDimensions(
+        expandedPhoto,
+        originalRect
+    );
+
+    expandedPhoto.classList.remove(
+        "show"
+    );
+
+    if (
+        expandedPhoto.contains(
+            document.activeElement
+        )
+    ) {
+
+        document.activeElement.blur();
+    }
+
+    expandedPhoto.inert =
+        true;
+
+    expandedPhoto.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    if (immediate) {
+
+        void expandedPhoto.offsetWidth;
+
+        expandedPhoto.style.transition =
+            "";
+    }
+}
+
+/* EH3.JPG — ONLY UNSENT ATTACHMENT */
+
+function positionSingleAttachment() {
+
+    const mobile =
+        screen.clientWidth <= 680;
+
+    applyDimensions(
+
+        singleAttachmentWindow,
+
+        getNaturalDimensions(
+            singleAttachmentImage,
+            mobile ? 80 : 112
+        )
+    );
+}
+
+function openAttachment() {
+
+    if (
+        activeDrag ||
+        transitioning ||
+        attachmentOpen ||
+        expandedIndex !== null
+    ) return;
+
+    if (!singleAttachmentImage.naturalWidth) {
+
+        if (
+            singleAttachmentImage.complete
+        ) return;
+
+        const pendingVersion =
+            ++attachmentVersion;
+
+        singleAttachmentImage.addEventListener(
+
+            "load",
+
+            () => {
+
+                if (
+                    pendingVersion !== attachmentVersion
+                ) return;
+
+                openAttachment();
+            },
+
+            { once:true }
+        );
+
+        return;
+    }
+
+    const version =
+        ++attachmentVersion;
+
+    const originalRect =
+        attachmentThumbnail.getBoundingClientRect();
+
+    attachmentOpen =
+        true;
+
+    singleAttachmentWindow.style.transition =
+        "none";
+
+    applyDimensions(
+
+        singleAttachmentWindow,
+
+        originalRect
+    );
+
+    singleAttachmentWindow.classList.add(
+        "show"
+    );
+
+    singleAttachmentWindow.inert =
+        false;
+
+    singleAttachmentWindow.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+    void singleAttachmentWindow.offsetWidth;
+
+    singleAttachmentWindow.style.transition =
+        "";
+
+    updateTypingBubbleVisibility();
+
+    requestAnimationFrame(() => {
+
+        if (
+            version !== attachmentVersion ||
+            !attachmentOpen
+        ) return;
+
+        positionSingleAttachment();
+    });
+}
+
+function closeAttachment(
+    immediate = false
+) {
+
+    if (!attachmentOpen) return;
+
+    attachmentVersion++;
+
+    attachmentOpen =
+        false;
+
+    updateTypingBubbleVisibility();
+
+    const originalRect =
+        attachmentThumbnail.getBoundingClientRect();
+
+    if (immediate) {
+
+        singleAttachmentWindow.style.transition =
+            "none";
+    }
+
+    applyDimensions(
+
+        singleAttachmentWindow,
+
+        originalRect
+    );
+
+    singleAttachmentWindow.classList.remove(
+        "show"
+    );
+
+    if (
+        singleAttachmentWindow.contains(
+            document.activeElement
+        )
+    ) {
+
+        document.activeElement.blur();
+    }
+
+    singleAttachmentWindow.inert =
+        true;
+
+    singleAttachmentWindow.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    if (immediate) {
+
+        void singleAttachmentWindow.offsetWidth;
+
+        singleAttachmentWindow.style.transition =
+            "";
+    }
+}
+
+/* ORIGINAL CLICK EVENTS */
+
+expandedPhotoClose.addEventListener(
+
+    "click",
+
+    event => {
+
+        event.stopPropagation();
+
+        closePhoto();
+    }
+);
+
+revealButton.addEventListener(
+
+    "click",
+
+    event => {
+
+        event.stopPropagation();
+
+        if (expandedIndex === null) return;
+
+        openDraft(
+            expandedIndex
+        );
+    }
+);
+
+draftsBack.addEventListener(
+
+    "click",
+
+    event => {
+
+        event.stopPropagation();
+
+        closeDraft(true);
+
+        if (expandedIndex !== null) {
+
+            revealButton.focus({
+                preventScroll:true
+            });
+        }
+    }
+);
+
+unsentAttachment.addEventListener(
+
+    "click",
+
+    event => {
+
+        event.stopPropagation();
+
+        openAttachment();
+    }
+);
+
+singleAttachmentClose.addEventListener(
+
+    "click",
+
+    event => {
+
+        event.stopPropagation();
+
+        closeAttachment();
+    }
+);
+
+/* ORIGINAL DRAG INTERACTION */
+
+function moveTab(
+    tab,
+    x,
+    y,
+    scale = 1
+) {
+
+    tab.style.transform =
+        `translate3d(${x}px,${y}px,0) scale(${scale})`;
+}
+
+function clearTargets() {
+
+    targets.forEach(target => {
+
+        target.classList.remove(
+            "receiving",
+            "hovered",
+            "accepted"
+        );
+    });
+}
+
+function returnTab(tab) {
+
+    clearTimeout(
+        returnTimers.get(tab)
+    );
+
+    tab.classList.remove(
+        "dragging",
+        "absorbing"
+    );
+
+    tab.classList.add(
+        "returning"
+    );
+
+    moveTab(
+        tab,
+        0,
+        0
+    );
+
+    const timer = setTimeout(() => {
+
+        tab.classList.remove(
+            "returning"
+        );
+
+    },reducedMotion ? 0 : 580);
+
+    returnTimers.set(
+        tab,
+        timer
+    );
+}
+
+/* ORIGINAL BUBBLE CONTACT DETECTION */
+
+function photographTouchesBubble(
+    drag,
+    dx,
+    dy
+) {
+
+    const index =
+        drag.index;
+
+    const bubble =
+        targets[index].querySelector(
+            ".typing-bubble"
+        );
+
+    const bubbleRect =
+        bubble.getBoundingClientRect();
+
+    const photoRect =
+        drag.originalRect;
+
+    const isLeft =
+        index % 2 === 0;
+
+    const minimumMovement =
+        window.innerWidth <= 680 ? 12 : 20;
+
+    const correctDirection = isLeft
+
+        ? dx < -minimumMovement
+
+        : dx > minimumMovement;
+
+    if (!correctDirection) return false;
+
+    const bubbleCenterY =
+        bubbleRect.top +
+        bubbleRect.height / 2;
+
+    const movedTop =
+        photoRect.top + dy;
+
+    const movedBottom =
+        photoRect.bottom + dy;
+
+    if (
+        bubbleCenterY < movedTop - 28 ||
+        bubbleCenterY > movedBottom + 28
+    ) return false;
+
+    const relativeY = Math.max(
+
+        0,
+
+        Math.min(
+            1,
+
+            (bubbleCenterY - movedTop) /
+            photoRect.height
+        )
+    );
+
+    const slant =
+        index === 2 ? .0372 : .058;
+
+    const inset =
+        photoRect.width *
+        slant *
+        relativeY;
+
+    const movedLeft =
+        photoRect.left +
+        dx +
+        inset;
+
+    const movedRight =
+        photoRect.right +
+        dx -
+        inset;
+
+    const tolerance =
+        window.innerWidth <= 680 ? 20 : 36;
+
+    return (
+
+        movedLeft <=
+            bubbleRect.right + tolerance &&
+
+        movedRight >=
+            bubbleRect.left - tolerance
+    );
+}
+
+/* ORIGINAL PHOTO ABSORPTION */
+
+function absorbPhotograph(
+    tab,
+    index,
+    originalRect
+) {
+
+    if (transitioning) return;
+
+    transitioning =
+        true;
+
+    clearTargets();
+
+    targets[index].classList.add(
+        "accepted"
+    );
+
+    const bubbleRect =
+        targets[index]
+        .querySelector(".typing-bubble")
+        .getBoundingClientRect();
+
+    const finalScale =
+        .08;
+
+    const destinationX =
+        bubbleRect.left +
+        bubbleRect.width / 2 -
+        originalRect.left -
+        originalRect.width / 2;
+
+    const destinationY =
+        bubbleRect.top +
+        bubbleRect.height / 2 -
+        originalRect.top -
+        originalRect.height *
+        finalScale / 2;
+
+    tab.classList.remove(
+        "dragging"
+    );
+
+    tab.classList.add(
+        "absorbing"
+    );
+
+    void tab.offsetWidth;
+
+    moveTab(
+
+        tab,
+
+        destinationX,
+
+        destinationY,
+
+        finalScale
+    );
+
+    absorptionTimer = setTimeout(() => {
+
+        tab.style.transition =
+            "none";
+
+        tab.classList.remove(
+            "absorbing",
+            "dragging",
+            "returning"
+        );
+
+        moveTab(
+            tab,
+            0,
+            0
+        );
+
+        void tab.offsetWidth;
+
+        tab.style.transition =
+            "";
+
+        clearTargets();
+
+        transitioning =
+            false;
+
+        openPhoto(
+            index,
+            false,
+            true
+        );
+
+    },reducedMotion ? 0 : 450);
+}
+
+/* ORIGINAL CLICK AND DRAG EVENTS */
+
+tabs.forEach((tab,index) => {
+
+    tab.addEventListener(
+
+        "pointerdown",
+
+        event => {
+
+            if (
+                transitioning ||
+                activeDrag ||
+                event.button !== 0
+            ) return;
+
+            event.preventDefault();
+
+            if (attachmentOpen) {
+
+                closeAttachment(true);
+            }
+
+            if (expandedIndex !== null) {
+
+                closePhoto(true);
+            }
+
+            clearTimeout(
+                returnTimers.get(tab)
+            );
+
+            tab.classList.remove(
+                "returning"
+            );
+
+            tab.style.transition =
+                "none";
+
+            moveTab(
+                tab,
+                0,
+                0
+            );
+
+            const originalRect =
+                tab.getBoundingClientRect();
+
+            tab.style.transition =
+                "";
+
+            activeDrag = {
+
+                tab,
+
+                index,
+
+                pointerId:
+                    event.pointerId,
+
+                startX:
+                    event.clientX,
+
+                startY:
+                    event.clientY,
+
+                originalRect,
+
+                distance: 0,
+
+                dragging: false
+            };
+
+            tab.setPointerCapture(
+                event.pointerId
+            );
+        }
+    );
+
+    tab.addEventListener(
+
+        "pointermove",
+
+        event => {
+
+            if (
+                !activeDrag ||
+                activeDrag.tab !== tab ||
+                activeDrag.pointerId !== event.pointerId
+            ) return;
+
+            const dx =
+                event.clientX -
+                activeDrag.startX;
+
+            const dy =
+                event.clientY -
+                activeDrag.startY;
+
+            activeDrag.distance = Math.max(
+
+                activeDrag.distance,
+
+                Math.hypot(dx,dy)
+            );
+
+            if (
+                activeDrag.distance < 8
+            ) return;
+
+            event.preventDefault();
+
+            if (!activeDrag.dragging) {
+
+                activeDrag.dragging =
+                    true;
+
+                tab.classList.add(
+                    "dragging"
+                );
+
+                targets[index].classList.add(
+                    "receiving"
+                );
+            }
+
+            moveTab(
+                tab,
+                dx,
+                dy
+            );
+
+            targets[index].classList.toggle(
+
+                "hovered",
+
+                photographTouchesBubble(
+                    activeDrag,
+                    dx,
+                    dy
+                )
+            );
+        }
+    );
+
+    tab.addEventListener(
+
+        "pointerup",
+
+        event => {
+
+            if (
+                !activeDrag ||
+                activeDrag.tab !== tab ||
+                activeDrag.pointerId !== event.pointerId
+            ) return;
+
+            const drag =
+                activeDrag;
+
+            const dx =
+                event.clientX -
+                drag.startX;
+
+            const dy =
+                event.clientY -
+                drag.startY;
+
+            activeDrag =
+                null;
+
+            if (
+                tab.hasPointerCapture(
+                    event.pointerId
+                )
+            ) {
+
+                tab.releasePointerCapture(
+                    event.pointerId
+                );
+            }
+
+            if (
+                !drag.dragging &&
+                Math.hypot(dx,dy) < 8
+            ) {
+
+                clearTargets();
+
+                moveTab(
+                    tab,
+                    0,
+                    0
+                );
+
+                openPhoto(index);
+
+                return;
+            }
+
+            if (
+                photographTouchesBubble(
+                    drag,
+                    dx,
+                    dy
+                )
+            ) {
+
+                absorbPhotograph(
+
+                    tab,
+
+                    index,
+
+                    drag.originalRect
+                );
+
+            } else {
+
+                clearTargets();
+
+                returnTab(
+                    tab
+                );
+            }
+        }
+    );
+
+    function cancelDrag() {
+
+        if (
+            !activeDrag ||
+            activeDrag.tab !== tab
+        ) return;
+
+        activeDrag =
+            null;
+
+        clearTargets();
+
+        returnTab(tab);
+    }
+
+    tab.addEventListener(
+        "pointercancel",
+        cancelDrag
+    );
+
+    tab.addEventListener(
+        "lostpointercapture",
+        cancelDrag
+    );
+
+    tab.addEventListener(
+
+        "keydown",
+
+        event => {
+
+            if (
+                event.key === "Enter" ||
+                event.key === " "
+            ) {
+
+                event.preventDefault();
+
+                if (!event.repeat) {
+
+                    if (attachmentOpen) {
+
+                        closeAttachment(true);
+                    }
+
+                    openPhoto(
+                        index,
+                        true
+                    );
+                }
+            }
+        }
+    );
+});
+
+/* ORIGINAL TYPING BUBBLE CLICKS */
+
+targets.forEach((target,index) => {
+
+    target.addEventListener(
+
+        "click",
+
+        () => {
+
+            if (
+                attachmentOpen ||
+                transitioning ||
+                activeDrag
+            ) return;
+
+            if (
+                expandedIndex === index
+            ) {
+
+                openDraft(index);
+
+            } else {
+
+                openPhoto(
+
+                    index,
+
+                    false,
+
+                    true
+                );
+            }
+        }
+    );
+});
+
+/* ORIGINAL CLICK OUTSIDE TO CLOSE */
+
+screen.addEventListener(
+
+    "click",
+
+    event => {
+
+        if (attachmentOpen) {
+
+            const insideAttachment =
+
+                event.target.closest(
+                    ".single-attachment-window"
+                ) ||
+
+                event.target.closest(
+                    ".unsent-attachment"
+                );
+
+            if (!insideAttachment) {
+
+                closeAttachment();
+            }
+
+            return;
+        }
+
+        const clickedOutside =
+
+            !event.target.closest(
+                ".expanded-photo"
+            ) &&
+
+            !event.target.closest(
+                ".floating-draft"
+            ) &&
+
+            !event.target.closest(
+                ".single-attachment-window"
+            ) &&
+
+            !event.target.closest(
+                "button"
+            ) &&
+
+            !event.target.closest(
+                "a"
+            );
+
+        if (!clickedOutside) return;
+
+        if (
+            expandedIndex !== null
+        ) {
+
+            closePhoto();
+        }
+    }
+);
+
+/* ORIGINAL ESCAPE KEY */
+
+window.addEventListener(
+
+    "keydown",
+
+    event => {
+
+        if (
+            event.key !== "Escape"
+        ) return;
+
+        if (attachmentOpen) {
+
+            closeAttachment();
+
+        } else if (draftsOpen) {
+
+            closeDraft(true);
+
+        } else if (
+            expandedIndex !== null
+        ) {
+
+            closePhoto();
+        }
+    }
+);
+
+/* RESPONSIVE POSITIONING */
+
+window.addEventListener(
+
+    "resize",
+
+    () => {
+
+        if (attachmentOpen) {
+
+            positionSingleAttachment();
+        }
+
+        if (
+            expandedIndex !== null
+        ) {
+
+            positionExpandedPhoto(
+                expandedIndex
+            );
+
+            if (draftsOpen) {
+
+                if (
+                    floatingDraft.classList.contains(
+                        "visual-mode"
+                    )
+                ) {
+
+                    if (visualAssembled) {
+
+                        layoutOverlappingCollage(
+                            true
+                        );
+
+                    } else if (
+                        visualFrames.length
+                    ) {
+
+                        layoutSingleVisual(
+
+                            visualIndex,
+
+                            true
+                        );
+                    }
+                }
+
+                positionDraft();
+            }
+        }
+
+        updateTypingBubbleVisibility();
+    }
+);
+
+if (
+    document.fonts &&
+    document.fonts.ready
+) {
+
+    document.fonts.ready.then(() => {
+
+        if (draftsOpen) {
+
+            positionDraft();
+        }
+    });
+}
+
+/* ORIGINAL PAGE RESET */
+
+window.addEventListener(
+
+    "pagehide",
+
+    () => {
+
+        clearTimeout(
+            revealTimer
+        );
+
+        clearTimeout(
+            absorptionTimer
+        );
+
+        stopVisualAnimation();
+
+        attachmentVersion++;
+
+        closeAttachment(
+            true
+        );
+
+        closePhoto(
+            true
+        );
+
+        resetVisualDraft();
+
+        activeDrag =
+            null;
+
+        transitioning =
+            false;
+
+        tabs.forEach(tab => {
+
+            clearTimeout(
+                returnTimers.get(tab)
+            );
+
+            tab.style.transition =
+                "none";
+
+            tab.classList.remove(
+                "dragging",
+                "absorbing",
+                "returning"
+            );
+
+            moveTab(
+                tab,
+                0,
+                0
+            );
+
+            void tab.offsetWidth;
+
+            tab.style.transition =
+                "";
+        });
+
+        clearTargets();
+
+        updateTypingBubbleVisibility();
+    }
+);
+
+window.addEventListener(
+
+    "pageshow",
+
+    () => {
+
+        updateTypingBubbleVisibility();
+    }
+);
+
+/* PREVENT NATIVE IMAGE DRAGGING */
+
+document.addEventListener(
+
+    "dragstart",
+
+    event => event.preventDefault()
+);
+
+</script>
+
+</body>
+</html>

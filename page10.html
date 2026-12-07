@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+
+<title>UNDERGARMENTS — Drafts</title>
+
+<link rel="prefetch" href="page11.html">
+<link rel="prefetch" href="./archive-text.png?v=2">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    --pink: #e44692;
+    --bubble-pink: #c82d76;
+    --message-pink: #cb3b81;
+    --writing-pink: #bd3077;
+    --white: #fff7fb;
+
+    --ios-font:
+        "Helvetica Neue",
+        Helvetica,
+        Arial,
+        sans-serif;
+
+    --motion: cubic-bezier(.22,1,.36,1);
+
+    --header-gradient: linear-gradient(
+        180deg,
+        #ed8ab9 0%,
+        #db609c 48%,
+        #c44485 50%,
+        #ac2c6c 100%
+    );
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+
+    background: #000;
+
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+body {
+    font-family: var(--ios-font);
+    color: var(--white);
+
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+a {
+    font-family: inherit;
+}
+
+button {
+    border: none;
+    padding: 0;
+
+    background: transparent;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 1px solid var(--pink);
+    outline-offset: 4px;
+}
+
+/* =========================================
+   BLACK SCREEN
+   ========================================= */
+
+.screen {
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    overflow: hidden;
+
+    background: #000;
+
+    opacity: 0;
+
+    transition: opacity .45s ease;
+}
+
+.screen.ready {
+    opacity: 1;
+}
+
+.screen.leaving {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* =========================================
+   ORIGINAL BACK LINK
+   ========================================= */
+
+.back-link {
+    position: absolute;
+
+    top: 20px;
+    left: 22px;
+
+    display: inline-flex;
+
+    align-items: center;
+    gap: 6px;
+
+    color: var(--pink);
+
+    font-size: 13px;
+
+    z-index: 100;
+}
+
+.back-link svg {
+    width: 13px;
+    height: 18px;
+}
+
+/* =========================================
+   ORIGINAL CENTERED DRAFT WINDOW
+   ========================================= */
+
+.compose-stage {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 65px 20px;
+
+    overflow-y: auto;
+}
+
+.draft-window {
+    position: relative;
+
+    width: min(36vw,460px);
+
+    min-width: 340px;
+
+    flex-shrink: 0;
+
+    background: var(--message-pink);
+
+    border-radius: 12px 12px 24px 24px;
+
+    filter: drop-shadow(
+        0 12px 20px rgba(0,0,0,.28)
+    );
+
+    opacity: 0;
+
+    transform: translateY(15px);
+
+    transition:
+        opacity .55s ease,
+        transform .65s var(--motion);
+}
+
+.screen.ready .draft-window {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+/* =========================================
+   ORIGINAL VINTAGE IOS TOPBAR
+   ========================================= */
+
+.drafts-topbar {
+    position: relative;
+
+    width: 100%;
+    height: 56px;
+
+    flex-shrink: 0;
+
+    background: var(--header-gradient);
+
+    border: 1px solid #8c2859;
+    border-bottom: 1px solid #a32a65;
+
+    border-radius: 12px 12px 0 0;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.26),
+        inset 0 -1px 0 rgba(0,0,0,.08);
+}
+
+.drafts-title {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%,-50%);
+
+    color: #000;
+
+    font-size: 24px;
+    font-weight: 700;
+
+    letter-spacing: -.035em;
+    line-height: 1;
+
+    white-space: nowrap;
+
+    text-shadow:
+        0 1px 0 rgba(255,255,255,.12);
+}
+
+/* =========================================
+   ORIGINAL VINTAGE BACK BUTTON
+   ========================================= */
+
+.drafts-back {
+    position: absolute;
+
+    top: 50%;
+    left: 10px;
+
+    transform: translateY(-50%);
+
+    width: 83px;
+    height: 35px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding-left: 9px;
+
+    color: #000;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    letter-spacing: -.025em;
+
+    isolation: isolate;
+}
+
+.drafts-back svg {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: -1;
+}
+
+.drafts-back:active {
+    filter: brightness(.85);
+}
+
+/* =========================================
+   ORIGINAL PINK MAIL ICON
+   ========================================= */
+
+.mail-icon {
+    position: absolute;
+
+    top: 50%;
+    right: 15px;
+
+    transform: translateY(-50%);
+
+    width: 43px;
+    height: 31px;
+
+    pointer-events: none;
+}
+
+.mail-icon svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    filter: drop-shadow(
+        0 2px 1px rgba(100,12,55,.28)
+    );
+}
+
+/* =========================================
+   ORIGINAL DRAFTS BODY
+   ========================================= */
+
+.drafts-body {
+    position: relative;
+
+    width: 100%;
+
+    padding: 21px 23px 23px;
+
+    background: var(--message-pink);
+
+    border-radius: 0 0 24px 24px;
+}
+
+/* =========================================
+   TO AND PLACE
+   ========================================= */
+
+.draft-fields {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    width: 100%;
+
+    margin-bottom: 18px;
+}
+
+.draft-field-row {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    min-height: 30px;
+
+    color: var(--white);
+
+    font-size: 17px;
+
+    line-height: 1.5;
+}
+
+.draft-field-label {
+    flex-shrink: 0;
+
+    font-weight: 400;
+}
+
+.draft-field-input {
+    flex: 1;
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 3px 0;
+
+    border: none;
+    outline: none;
+
+    border-radius: 0;
+
+    background: transparent;
+
+    color: var(--white);
+
+    font-size: 17px;
+    font-weight: 400;
+
+    line-height: 1.5;
+
+    caret-color: var(--white);
+
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.draft-field-input::placeholder {
+    color: rgba(255,247,251,.48);
+    opacity: 1;
+}
+
+.draft-field-icon {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-shrink: 0;
+
+    width: 31px;
+
+    gap: 4px;
+
+    color: #090509;
+
+    pointer-events: none;
+}
+
+.draft-field-icon svg:first-child {
+    width: 18px;
+    height: 18px;
+}
+
+.draft-field-icon svg:last-child {
+    width: 9px;
+    height: 9px;
+}
+
+/* =========================================
+   ORIGINAL MESSAGE WRITING AREA
+   ========================================= */
+
+.message-input {
+    display: block;
+
+    width: 100%;
+
+    height: 225px;
+    min-height: 140px;
+
+    max-height: 40dvh;
+
+    padding: 13px 12px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    outline: none;
+
+    background: var(--writing-pink);
+
+    color: var(--white);
+
+    font-size: 17px;
+    font-weight: 400;
+
+    line-height: 1.48;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    resize: none;
+
+    caret-color: var(--white);
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    box-shadow:
+        inset 0 1px 3px rgba(92,10,49,.10),
+        0 1px 0 rgba(255,255,255,.07);
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        rgba(0,0,0,.22) transparent;
+}
+
+.message-input::placeholder {
+    color: rgba(255,247,251,.48);
+    opacity: 1;
+}
+
+/* =========================================
+   ORIGINAL SEND TO ARCHIVE BUTTON
+   ========================================= */
+
+.send-button {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    min-height: 44px;
+
+    margin-top: 17px;
+
+    padding: 10px 15px;
+
+    border: 1px solid rgba(121,25,74,.25);
+
+    border-radius: 9px;
+
+    background: linear-gradient(
+        180deg,
+        #ac316d 0%,
+        #9d205d 55%,
+        #941a55 100%
+    );
+
+    color: var(--white);
+
+    font-size: 16px;
+    font-weight: 400;
+
+    text-align: center;
+
+    text-shadow:
+        0 1px 1px rgba(0,0,0,.15);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.10);
+
+    transition:
+        filter .2s ease,
+        transform .25s var(--motion);
+}
+
+.send-button:hover {
+    filter: brightness(1.07);
+}
+
+.send-button:active {
+    transform: scale(.98);
+    filter: brightness(.95);
+}
+
+.send-button:disabled {
+    cursor: default;
+    pointer-events: none;
+}
+
+/* =========================================
+   VALIDATION
+   ========================================= */
+
+.form-error {
+    display: none;
+
+    margin-top: 12px;
+
+    color: var(--white);
+
+    font-size: 12px;
+    font-weight: 400;
+
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+.form-error.show {
+    display: block;
+}
+
+/* =========================================
+   ORIGINAL PINK BUBBLE TAIL
+   ========================================= */
+
+.draft-window::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 3px;
+    left: -10px;
+
+    width: 28px;
+    height: 27px;
+
+    background: var(--message-pink);
+
+    clip-path: polygon(
+        100% 0,
+        100% 70%,
+        20% 100%,
+        0 94%,
+        48% 58%,
+        55% 0
+    );
+
+    pointer-events: none;
+}
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (min-width:681px) and (max-width:1000px) {
+
+    .draft-window {
+        width: min(49vw,460px);
+
+        min-width: 320px;
+    }
+
+}
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width:680px) {
+
+    .back-link {
+        top: 12px;
+        left: 10px;
+
+        font-size: 10px;
+    }
+
+    .back-link svg {
+        width: 9px;
+        height: 13px;
+    }
+
+    .compose-stage {
+        padding: 55px 20px;
+    }
+
+    .draft-window {
+        width: min(84vw,410px);
+
+        min-width: 0;
+    }
+
+    .drafts-topbar {
+        height: 48px;
+    }
+
+    .drafts-title {
+        font-size: 21px;
+    }
+
+    .drafts-back {
+        width: 70px;
+        height: 30px;
+
+        font-size: 14px;
+    }
+
+    .mail-icon {
+        width: 35px;
+        height: 26px;
+
+        right: 12px;
+    }
+
+    .drafts-body {
+        padding: 17px 18px 19px;
+    }
+
+    .draft-field-row {
+        font-size: 16px;
+    }
+
+    .draft-field-input {
+        font-size: 16px;
+    }
+
+    .message-input {
+        height: 205px;
+
+        font-size: 16px;
+
+        padding: 12px 11px;
+    }
+
+    .send-button {
+        min-height: 42px;
+
+        font-size: 15px;
+
+        margin-top: 15px;
+    }
+
+}
+
+/* =========================================
+   SHORT SCREENS
+   ========================================= */
+
+@media (max-height:650px) {
+
+    .compose-stage {
+        padding-top: 45px;
+
+        padding-bottom: 25px;
+    }
+
+    .message-input {
+        height: 150px;
+
+        min-height: 100px;
+    }
+
+}
+
+@media (max-height:480px) {
+
+    .compose-stage {
+        align-items: flex-start;
+    }
+
+    .message-input {
+        height: 110px;
+    }
+
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+
+        transition-duration: .01ms !important;
+
+        transition-delay: 0ms !important;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main class="screen" id="screen">
+
+    <!-- ORIGINAL BACK LINK -->
+
+    <a class="back-link"
+       href="page2.html">
+
+        <svg viewBox="0 0 16 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+
+            <path d="M12 3L3 12l9 9"/>
+
+        </svg>
+
+        Back
+
+    </a>
+
+    <!-- ORIGINAL CENTERED DRAFT WINDOW -->
+
+    <section class="compose-stage">
+
+        <div class="draft-window"
+             id="draftWindow">
+
+            <header class="drafts-topbar">
+
+                <!-- ORIGINAL BACK BUTTON -->
+
+                <a class="drafts-back"
+                   href="page2.html">
+
+                    <svg viewBox="0 0 190 76"
+                         preserveAspectRatio="none"
+                         aria-hidden="true">
+
+                        <defs>
+
+                            <linearGradient
+                                id="backGradient"
+                                x1="0%"
+                                y1="0%"
+                                x2="0%"
+                                y2="100%">
+
+                                <stop offset="0%"
+                                      stop-color="#ed91bd"/>
+
+                                <stop offset="48%"
+                                      stop-color="#d86a9f"/>
+
+                                <stop offset="50%"
+                                      stop-color="#c04983"/>
+
+                                <stop offset="100%"
+                                      stop-color="#a92d68"/>
+
+                            </linearGradient>
+
+                        </defs>
+
+                        <path
+                            d="M2 38 L28 3 H175
+                               Q187 3 187 15
+                               V61 Q187 73 175 73
+                               H28 Z"
+
+                            fill="url(#backGradient)"
+                            stroke="#85234f"
+                            stroke-width="3"/>
+
+                    </svg>
+
+                    Back
+
+                </a>
+
+                <div class="drafts-title">
+
+                    Drafts
+
+                </div>
+
+                <!-- ORIGINAL PINK ENVELOPE -->
+
+                <span class="mail-icon"
+                      aria-hidden="true">
+
+                    <svg viewBox="0 0 60 42">
+
+                        <defs>
+
+                            <linearGradient
+                                id="mailBody"
+                                x1="0%"
+                                y1="0%"
+                                x2="0%"
+                                y2="100%">
+
+                                <stop offset="0%"
+                                      stop-color="#ed80b6"/>
+
+                                <stop offset="48%"
+                                      stop-color="#db599e"/>
+
+                                <stop offset="100%"
+                                      stop-color="#b82d75"/>
+
+                            </linearGradient>
+
+                            <linearGradient
+                                id="mailFlap"
+                                x1="0%"
+                                y1="0%"
+                                x2="0%"
+                                y2="100%">
+
+                                <stop offset="0%"
+                                      stop-color="#f29bc6"/>
+
+                                <stop offset="100%"
+                                      stop-color="#d74d94"/>
+
+                            </linearGradient>
+
+                            <linearGradient
+                                id="mailBottom"
+                                x1="0%"
+                                y1="0%"
+                                x2="0%"
+                                y2="100%">
+
+                                <stop offset="0%"
+                                      stop-color="#df71aa"/>
+
+                                <stop offset="100%"
+                                      stop-color="#c33b82"/>
+
+                            </linearGradient>
+
+                        </defs>
+
+                        <rect x="3"
+                              y="6"
+                              width="54"
+                              height="34"
+                              rx="4"
+                              fill="#801548"
+                              opacity=".24"/>
+
+                        <rect x="3"
+                              y="3"
+                              width="54"
+                              height="34"
+                              rx="4"
+                              fill="url(#mailBody)"/>
+
+                        <path d="M4 7L30 24L4 34Z"
+                              fill="#c74088"
+                              opacity=".48"/>
+
+                        <path d="M56 7L30 24L56 34Z"
+                              fill="#b92e75"
+                              opacity=".35"/>
+
+                        <path
+                            d="M5 34 L27 17
+                               Q30 14 33 17 L55 34
+                               Q55 37 52 37 H8
+                               Q5 37 5 34Z"
+
+                            fill="url(#mailBottom)"/>
+
+                        <path
+                            d="M5 5 H55 L33 27
+                               Q30 30 27 27Z"
+
+                            fill="#96245d"
+                            opacity=".18"/>
+
+                        <path
+                            d="M5 4 H55 L33 24
+                               Q30 27 27 24Z"
+
+                            fill="url(#mailFlap)"/>
+
+                    </svg>
+
+                </span>
+
+            </header>
+
+            <!-- ORIGINAL MESSAGE WRITING FORM -->
+
+            <form class="drafts-body"
+                  id="draftForm"
+                  novalidate>
+
+                <div class="draft-fields">
+
+                    <!-- TO -->
+
+                    <div class="draft-field-row">
+
+                        <label class="draft-field-label"
+                               for="recipientInput">
+
+                            To:
+
+                        </label>
+
+                        <input
+                            class="draft-field-input"
+                            id="recipientInput"
+                            name="recipient"
+                            type="text"
+                            placeholder=""
+                            autocomplete="off"
+                            maxlength="100"
+                            required>
+
+                        <span class="draft-field-icon"
+                              aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <defs>
+
+                                    <clipPath id="personCircle">
+
+                                        <circle cx="12"
+                                                cy="12"
+                                                r="9.2"/>
+
+                                    </clipPath>
+
+                                </defs>
+
+                                <circle cx="12"
+                                        cy="12"
+                                        r="9.2"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.9"/>
+
+                                <circle cx="12"
+                                        cy="9.4"
+                                        r="3.2"
+                                        fill="currentColor"/>
+
+                                <path
+                                    d="M5.5 21 V18.9
+                                       C5.5 15.8 8.4 14.3 12 14.3
+                                       C15.6 14.3 18.5 15.8 18.5 18.9
+                                       V21Z"
+
+                                    fill="currentColor"
+                                    clip-path="url(#personCircle)"/>
+
+                            </svg>
+
+                            <svg viewBox="0 0 12 12"
+                                 fill="none">
+
+                                <path
+                                    d="M2 4L6 8L10 4"
+
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"/>
+
+                            </svg>
+
+                        </span>
+
+                    </div>
+
+                    <!-- PLACE -->
+
+                    <div class="draft-field-row">
+
+                        <label class="draft-field-label"
+                               for="placeInput">
+
+                            Place:
+
+                        </label>
+
+                        <input
+                            class="draft-field-input"
+                            id="placeInput"
+                            name="place"
+                            type="text"
+                            placeholder=""
+                            autocomplete="off"
+                            maxlength="200">
+
+                        <span class="draft-field-icon"
+                              aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <path
+                                    d="M12 22
+                                       C10.5 20.2 4.3 14.7 4.3 10.1
+                                       A7.7 7.7 0 0 1 19.7 10.1
+                                       C19.7 14.7 13.5 20.2 12 22Z"
+
+                                    fill="currentColor"/>
+
+                                <circle cx="12"
+                                        cy="10"
+                                        r="3.2"
+                                        fill="#cb3b81"/>
+
+                            </svg>
+
+                            <svg viewBox="0 0 12 12"
+                                 fill="none">
+
+                                <path
+                                    d="M2 4L6 8L10 4"
+
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"/>
+
+                            </svg>
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- ORIGINAL UNSENT MESSAGE -->
+
+                <textarea
+                    class="message-input"
+                    id="messageInput"
+                    name="message"
+                    aria-label="Your unsent message"
+                    placeholder=""
+                    maxlength="10000"
+                    spellcheck="false"
+                    required></textarea>
+
+                <!-- DIRECT SEND TO ARCHIVE -->
+
+                <button
+                    class="send-button"
+                    id="sendButton"
+                    type="submit">
+
+                    Send to Archive
+
+                </button>
+
+                <div
+                    class="form-error"
+                    id="formError"
+                    role="alert">
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+/* =========================================
+   ELEMENTS
+   ========================================= */
+
+const $ = id => document.getElementById(id);
+
+const screen = $("screen");
+
+const draftForm = $("draftForm");
+
+const recipientInput = $("recipientInput");
+
+const placeInput = $("placeInput");
+
+const messageInput = $("messageInput");
+
+const sendButton = $("sendButton");
+
+const formError = $("formError");
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+/* =========================================
+   PAGE10 AND PAGE11 CONNECTION
+
+   THE SAME STORAGE KEYS USED BY
+   THE EXISTING MESSAGE ARCHIVE.
+   ========================================= */
+
+const STORAGE_KEY =
+    "undergarments-letter-archive-v1";
+
+const ARRIVAL_KEY =
+    "undergarments-latest-message";
+
+const ARRIVAL_DATA_KEY =
+    "undergarments-pending-arrival-v2";
+
+let submitting = false;
+
+let navigating = false;
+
+let navigationTimer = null;
+
+/* =========================================
+   CREATE UNIQUE MESSAGE ID
+   ========================================= */
+
+function createMessageId() {
+
+    if (
+        window.crypto &&
+        typeof window.crypto.randomUUID === "function"
+    ) {
+
+        return "draft-" + window.crypto.randomUUID();
+
+    }
+
+    return (
+        "draft-"
+        + Date.now().toString(36)
+        + "-"
+        + Math.random().toString(36).slice(2)
+    );
+
+}
+
+/* =========================================
+   LOAD ALL PREVIOUSLY SAVED MESSAGES
+   ========================================= */
+
+function loadArchive() {
+
+    const raw = localStorage.getItem(
+        STORAGE_KEY
+    );
+
+    if (!raw) {
+
+        return [];
+
+    }
+
+    const saved = JSON.parse(raw);
+
+    if (Array.isArray(saved)) {
+
+        return saved;
+
+    }
+
+    if (
+        saved &&
+        typeof saved === "object"
+    ) {
+
+        return [saved];
+
+    }
+
+    return [];
+
+}
+
+/* =========================================
+   FORM VALIDATION
+   ========================================= */
+
+function showError(message,input) {
+
+    formError.textContent = message;
+
+    formError.classList.add("show");
+
+    if (input) {
+
+        input.focus({
+            preventScroll:true
+        });
+
+    }
+
+}
+
+function clearError() {
+
+    formError.textContent = "";
+
+    formError.classList.remove("show");
+
+}
+
+[
+    recipientInput,
+    placeInput,
+    messageInput
+].forEach(input => {
+
+    input.addEventListener(
+        "input",
+        clearError
+    );
+
+});
+
+/* =========================================
+   SAVE THE MESSAGE AND ARRIVAL INFORMATION
+
+   PAGE11 WILL USE THIS INFORMATION TO:
+
+   1. IDENTIFY THE NEW MESSAGE.
+   2. PLACE IT IN THE EXACT CENTER.
+   3. BEGIN ABOVE THE OTHER GLASS TABS.
+   4. PLAY THE DOWNWARD LANDING ANIMATION.
+   5. SETTLE INTO THE NORMAL TAB HEIGHT.
+
+   THE ANIMATION ITSELF RUNS IN PAGE11.
+   ========================================= */
+
+function saveMessageForArchive(newMessage) {
+
+    const archive = loadArchive();
+
+    const updatedArchive = [
+        ...archive,
+        newMessage
+    ];
+
+    const previousArrival =
+        sessionStorage.getItem(ARRIVAL_KEY);
+
+    const previousArrivalData =
+        sessionStorage.getItem(ARRIVAL_DATA_KEY);
+
+    const arrivalData = {
+
+        id: newMessage.id,
+
+        animation: "plop",
+
+        source: "page10.html",
+
+        destination: "page11.html",
+
+        position: "center",
+
+        lift: 180,
+
+        hold: 1100,
+
+        duration: 1150,
+
+        timestamp: Date.now()
+
+    };
+
+    try {
+
+        /*
+           THE ORIGINAL ARRIVAL ID.
+
+           THIS REMAINS COMPATIBLE WITH
+           THE CURRENT PAGE11.HTML.
+        */
+
+        sessionStorage.setItem(
+
+            ARRIVAL_KEY,
+
+            String(newMessage.id)
+
+        );
+
+        /*
+           ADDITIONAL ARRIVAL INFORMATION
+           FOR THE IMPROVED PAGE11 ANIMATION.
+        */
+
+        sessionStorage.setItem(
+
+            ARRIVAL_DATA_KEY,
+
+            JSON.stringify(arrivalData)
+
+        );
+
+        /*
+           SAVE THE MESSAGE ONLY ONCE.
+        */
+
+        localStorage.setItem(
+
+            STORAGE_KEY,
+
+            JSON.stringify(updatedArchive)
+
+        );
+
+    } catch (error) {
+
+        /*
+           RESTORE THE PREVIOUS ARRIVAL
+           INFORMATION IF SAVING FAILS.
+        */
+
+        try {
+
+            if (previousArrival === null) {
+
+                sessionStorage.removeItem(
+                    ARRIVAL_KEY
+                );
+
+            } else {
+
+                sessionStorage.setItem(
+                    ARRIVAL_KEY,
+                    previousArrival
+                );
+
+            }
+
+            if (previousArrivalData === null) {
+
+                sessionStorage.removeItem(
+                    ARRIVAL_DATA_KEY
+                );
+
+            } else {
+
+                sessionStorage.setItem(
+                    ARRIVAL_DATA_KEY,
+                    previousArrivalData
+                );
+
+            }
+
+        } catch (restoreError) {}
+
+        throw error;
+
+    }
+
+}
+
+/* =========================================
+   BUILD THE DIRECT ARCHIVE DESTINATION
+
+   THE MESSAGE ID IS ALSO INCLUDED
+   IN THE URL AS A SECOND WAY FOR
+   PAGE11 TO FIND THE NEW MESSAGE.
+
+   THE MESSAGE TEXT, RECIPIENT AND PLACE
+   ARE NOT INCLUDED IN THE URL.
+   ========================================= */
+
+function getArchiveDestination(messageId) {
+
+    const destination = new URL(
+
+        "page11.html",
+
+        window.location.href
+
+    );
+
+    destination.searchParams.set(
+
+        "arrival",
+
+        String(messageId)
+
+    );
+
+    return destination.href;
+
+}
+
+/* =========================================
+   DIRECT TRANSITION
+
+   NO CONFIRMATION SCREEN.
+   NO SUCCESS MESSAGE.
+   NO WRITE ANOTHER DRAFT SCREEN.
+
+   PAGE10 FADES DIRECTLY INTO PAGE11.
+   ========================================= */
+
+function navigateToArchive(messageId) {
+
+    const destination =
+        getArchiveDestination(messageId);
+
+    screen.classList.add("leaving");
+
+    clearTimeout(navigationTimer);
+
+    navigationTimer = window.setTimeout(() => {
+
+        window.location.assign(destination);
+
+    }, reducedMotion ? 0 : 400);
+
+}
+
+/* =========================================
+   SEND TO ARCHIVE
+   ========================================= */
+
+draftForm.addEventListener(
+
+    "submit",
+
+    event => {
+
+        event.preventDefault();
+
+        if (submitting || navigating) {
+
+            return;
+
+        }
+
+        clearError();
+
+        const recipient =
+            recipientInput.value.trim();
+
+        const place =
+            placeInput.value.trim();
+
+        const message =
+            messageInput.value.trim();
+
+        /* VALIDATE RECIPIENT */
+
+        if (!recipient) {
+
+            showError(
+
+                "Please enter a recipient.",
+
+                recipientInput
+
+            );
+
+            return;
+
+        }
+
+        /* VALIDATE MESSAGE */
+
+        if (!message) {
+
+            showError(
+
+                "Please write a message.",
+
+                messageInput
+
+            );
+
+            return;
+
+        }
+
+        /* CREATE THE ACTUAL SUBMISSION */
+
+        const newMessage = {
+
+            id: createMessageId(),
+
+            recipient: recipient,
+
+            place: place || "somewhere",
+
+            message: message,
+
+            example: false,
+
+            timestamp: Date.now()
+
+        };
+
+        /*
+           PREVENT REPEATED SUBMISSIONS
+           WHILE SAVING.
+        */
+
+        submitting = true;
+
+        sendButton.disabled = true;
+
+        try {
+
+            saveMessageForArchive(
+                newMessage
+            );
+
+        } catch (error) {
+
+            console.error(
+
+                "Could not save the message:",
+
+                error
+
+            );
+
+            submitting = false;
+
+            sendButton.disabled = false;
+
+            showError(
+
+                "Your message could not be saved. Please try again."
+
+            );
+
+            return;
+
+        }
+
+        /*
+           THE MESSAGE HAS NOW BEEN SAVED.
+
+           LOCK THE FORM DURING THE
+           DIRECT PAGE TRANSITION.
+        */
+
+        navigating = true;
+
+        recipientInput.readOnly = true;
+
+        placeInput.readOnly = true;
+
+        messageInput.readOnly = true;
+
+        if (
+            document.activeElement
+            instanceof HTMLElement
+        ) {
+
+            document.activeElement.blur();
+
+        }
+
+        /*
+           GO STRAIGHT TO PAGE11.
+
+           PAGE11 RECEIVES THE MESSAGE ID
+           BEFORE ITS FIRST VISIBLE FRAME.
+        */
+
+        navigateToArchive(
+            newMessage.id
+        );
+
+    }
+
+);
+
+/* =========================================
+   ORIGINAL BACK NAVIGATION
+   ========================================= */
+
+document.querySelectorAll(
+
+    ".back-link, .drafts-back"
+
+).forEach(link => {
+
+    link.addEventListener(
+
+        "click",
+
+        event => {
+
+            if (
+
+                event.metaKey ||
+
+                event.ctrlKey ||
+
+                event.shiftKey ||
+
+                event.altKey
+
+            ) {
+
+                return;
+
+            }
+
+            event.preventDefault();
+
+            if (submitting || navigating) {
+
+                return;
+
+            }
+
+            navigating = true;
+
+            screen.classList.add("leaving");
+
+            clearTimeout(navigationTimer);
+
+            navigationTimer = window.setTimeout(() => {
+
+                window.location.href = link.href;
+
+            }, reducedMotion ? 0 : 400);
+
+        }
+
+    );
+
+});
+
+/* =========================================
+   ORIGINAL INITIAL FADE IN
+   ========================================= */
+
+requestAnimationFrame(() => {
+
+    requestAnimationFrame(() => {
+
+        screen.classList.add("ready");
+
+    });
+
+});
+
+/* =========================================
+   RESTORE PAGE10 WHEN RETURNING
+
+   PREVENT SAFARI FROM RESTORING A
+   DISABLED OR FADED-OUT FORM.
+   ========================================= */
+
+window.addEventListener(
+
+    "pageshow",
+
+    () => {
+
+        clearTimeout(navigationTimer);
+
+        navigationTimer = null;
+
+        if (submitting) {
+
+            draftForm.reset();
+
+        }
+
+        submitting = false;
+
+        navigating = false;
+
+        sendButton.disabled = false;
+
+        recipientInput.readOnly = false;
+
+        placeInput.readOnly = false;
+
+        messageInput.readOnly = false;
+
+        clearError();
+
+        screen.classList.remove("leaving");
+
+        screen.classList.add("ready");
+
+    }
+
+);
+
+</script>
+
+</body>
+
+</html>
