@@ -423,16 +423,20 @@ a:focus-visible {
     transform: scale(1.6);
 }
 
-/* FIX: HIDE THE CORRESPONDING BUBBLE WHEN ITS MESSAGE OPENS */
+/* HIDE THE BUBBLE BELONGING TO THE OPEN MESSAGE */
 
 .typing-target.message-open {
-    pointer-events: none;
+    pointer-events: none !important;
 }
 
-.typing-target.message-open .typing-bubble {
-    opacity: 0;
-    transform: scale(.75);
-    box-shadow: none;
+.typing-target.message-open .typing-bubble,
+.typing-target.message-open .typing-bubble::before,
+.typing-target.message-open .typing-bubble::after {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: scale(.6) !important;
+    box-shadow: none !important;
+    transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s !important;
 }
 
 .typing-target.message-open .typing-dot {
@@ -1217,6 +1221,8 @@ a:focus-visible {
 </main>
 
 <script>
+    console.log("page3 build: bubble-hide v3");
+document.title = "IT WAS NEVER JUST ABOUT SEX (v3)";
 
 const photographs = [
     "chapter1.jpg",
@@ -1490,8 +1496,6 @@ photographs.forEach((src,index) => {
 
 });
 
-/* FIX: HIDE ONLY THE BUBBLE ASSOCIATED WITH THE OPEN MESSAGE */
-
 function updateTypingBubbleVisibility() {
 
     targets.forEach((target,index) => {
@@ -1500,10 +1504,13 @@ function updateTypingBubbleVisibility() {
             draftsOpen &&
             expandedIndex === index;
 
-        target.classList.toggle(
-            "message-open",
-            messageIsOpen
-        );
+        const bubble = target.querySelector(".typing-bubble");
+
+        target.classList.toggle("message-open", messageIsOpen);
+
+        bubble.style.opacity = messageIsOpen ? "0" : "";
+        bubble.style.visibility = messageIsOpen ? "hidden" : "";
+        bubble.style.transform = messageIsOpen ? "scale(.6)" : "";
 
         target.inert = messageIsOpen;
 
@@ -1512,8 +1519,7 @@ function updateTypingBubbleVisibility() {
             messageIsOpen ? "true" : "false"
         );
 
-        target.tabIndex =
-            messageIsOpen ? -1 : 0;
+        target.tabIndex = messageIsOpen ? -1 : 0;
 
     });
 
