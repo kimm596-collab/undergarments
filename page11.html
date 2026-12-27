@@ -2351,40 +2351,20 @@ function buildArchive() {
 
     const submissions = loadSubmissions();
 
+    /* only the message that was just submitted */
     const incoming = submissions.find(
-
         entry => entry.id === arrivalId
-
     );
 
-    const middle = Math.floor(
-        mixed.length / 2
-    );
-
-    const existing = [
-
-        ...mixed.slice(0,middle),
-
-        ...submissions.filter(
-
-            entry => entry.id !== arrivalId
-
-        ),
-
-        ...mixed.slice(middle)
-
-    ];
+    /* everything else is just your original code messages */
+    const existing = [...mixed];
 
     if (incoming) {
 
         existing.splice(
-
             Math.floor(existing.length / 2),
-
             0,
-
             incoming
-
         );
 
     }
